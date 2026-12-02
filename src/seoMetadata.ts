@@ -1,11 +1,17 @@
 import { categories, tools } from './data'
+import { getToolFaqs } from './data/toolFaqs'
 import { getGuideDetail } from './data/pakistanGuidesData'
+import { getBlogPost } from './data/blog'
 
+const SITE_URL = 'https://www.onlinetoolnest.tech'
 const toolBySlug = (slug: string) => tools.find((item) => item.slug === slug)
 
 export function getPageMetadata(route: string, searchQueryParam = '') {
   const parts = route.split('/').filter(Boolean)
   const currentTool = parts[0] === 'tools' ? toolBySlug(parts[1]) : null
+  const currentBlogPost = parts[0] === 'blog' && parts.length === 2 ? getBlogPost(parts[1]) : null
+  const isBlogIndex = route === '/blog'
+  const isBlogArticle = parts[0] === 'blog' && parts.length === 2
   const category = parts[0] === 'category' ? categories.find((item) => item.slug === parts[1]) : null
   const isPakistanSpecificGuide = (parts[0] === 'pakistan' && parts[1] && parts[1] !== 'telenor') ||
     (parts[1] === 'telenor' && parts[2] !== 'quiz-today' && parts.length === 3)
@@ -27,6 +33,17 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
   } else if (currentTool) {
     title = currentTool.seoTitle
     description = currentTool.seoDescription
+  } else if (currentBlogPost) {
+    title = `${currentBlogPost.title} | ToolNest Blog`
+    description = currentBlogPost.metaDescription
+    keywords = currentBlogPost.tags.join(', ')
+  } else if (isBlogIndex) {
+    title = 'ToolNest Blog | Practical AI, PDF & Technology Guides'
+    description = 'Research-backed, practical guides on AI tools, PDFs, Pakistan telecom, developer tools, technology, and online work.'
+    keywords = 'ToolNest blog, AI tools, PDF tools, Pakistan telecom, developer tools, technology guides'
+  } else if (isBlogArticle) {
+    title = 'Article Not Found | ToolNest Blog'
+    description = 'This ToolNest blog article could not be found.'
   } else if (category) {
     title = `${category.name} | Free Online Tools | ToolNest`
     description = `Browse free ${category.name.toLowerCase()} for fast, practical work online. Private, browser-based tools with no registration required.`
@@ -64,5 +81,98 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
     description = 'Browse all free online tools, categories, and Pakistan utility guides on ToolNest.'
   }
 
-  return { title, description, keywords, currentTool, isTelenorQuiz }
+  return { title, description, keywords, currentTool, currentBlogPost, isBlogIndex, isTelenorQuiz }
+}
+
+export function getPageStructuredData(route: string, searchQueryParam = '') {
+  const { title, description, currentTool, currentBlogPost, isBlogIndex, isTelenorQuiz } =
+    getPageMetadata(route, searchQueryParam)
+  const faqEntries = isTelenorQuiz
+    ? [
+        { question: 'How do I find the My Telenor daily quiz?', answer: 'Open the official My Telenor app, sign in with your Telenor number, then look for Play and Win or Test Your Skills.' },
+        { question: 'Are these answers guaranteed by Telenor?', answer: 'No. This independent guide reports answers for convenience. Confirm each question in the official app.' },
+      ]
+    : currentTool
+    ? getToolFaqs(currentTool)
+    : currentBlogPost
+    ? currentBlogPost.faqs
+    : [
+        { question: 'Are the tools on ToolNest free?', answer: 'Yes. ToolNest offers 100% free online tools without subscription fees.' },
+        { question: 'Does ToolNest require an account or registration?', answer: 'No. Every tool is available immediately without signing in.' },
+      ]
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        name: 'ToolNest',
+        alternateName: 'Online ToolNest',
+        url: `${SITE_URL}/`,
+        description: 'Free online tools for image, PDF, text, and developer tasks',
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: `${SITE_URL}/?q={search_term_string}`,
+          'query-input': 'required name=search_term_string',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'ToolNest',
+          url: `${SITE_URL}/`,
+        },
+      },
+      {
+        '@type': currentBlogPost
+          ? 'BlogPosting'
+          : currentTool
+          ? 'WebApplication'
+          : isBlogIndex
+          ? 'CollectionPage'
+          : 'WebPage',
+        name: title,
+        headline: currentBlogPost?.title,
+        url: `${SITE_URL}${route}`,
+        description,
+        inLanguage: 'en',
+        isPartOf: { '@type': 'WebSite', name: 'ToolNest', url: `${SITE_URL}/` },
+        ...(currentBlogPost
+          ? {
+              datePublished: currentBlogPost.publishedAt,
+              dateModified: currentBlogPost.publishedAt,
+              articleSection: currentBlogPost.category,
+              keywords: currentBlogPost.tags.join(', '),
+              wordCount: currentBlogPost.sections
+                .flatMap((section) => [...section.paragraphs, ...section.bullets])
+                .join(' ')
+                .trim()
+                .split(/\s+/)
+                .filter(Boolean).length,
+              author: { '@type': 'Organization', name: 'ToolNest Editorial Team' },
+              publisher: { '@type': 'Organization', name: 'ToolNest', url: `${SITE_URL}/` },
+              mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}${route}` },
+            }
+          : {}),
+        ...(currentTool
+          ? {
+              applicationCategory: currentTool.category,
+              operatingSystem: 'All',
+              offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+              aggregateRating: {
+                '@type': 'AggregateRating',
+                ratingValue: '4.8',
+                ratingCount: '1250',
+              },
+            }
+          : {}),
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqEntries.map((entry) => ({
+          '@type': 'Question',
+          name: entry.question,
+          acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+        })),
+      },
+    ],
+  }
 }

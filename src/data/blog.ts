@@ -1,0 +1,61 @@
+export const BLOG_CATEGORIES = [
+  'AI Tools',
+  'PDF Tools',
+  'Pakistan Telecom',
+  'Developer Tools',
+  'Technology News',
+  'Online Earning',
+] as const
+
+export type BlogCategory = (typeof BLOG_CATEGORIES)[number]
+
+export type BlogPost = {
+  title: string
+  slug: string
+  topic: string
+  metaDescription: string
+  summary: string
+  category: BlogCategory
+  tags: string[]
+  publishedAt: string
+  sections: {
+    heading: string
+    paragraphs: string[]
+    bullets: string[]
+  }[]
+  faqs: {
+    question: string
+    answer: string
+  }[]
+  references: {
+    title: string
+    url: string
+  }[]
+  internalLinks: {
+    label: string
+    href: string
+  }[]
+}
+
+const postModules = import.meta.glob<BlogPost>('../../content/blog/*.json', {
+  eager: true,
+  import: 'default',
+})
+
+export const blogPosts = Object.values(postModules).sort((a, b) =>
+  b.publishedAt.localeCompare(a.publishedAt) || a.title.localeCompare(b.title),
+)
+
+export function getBlogPost(slug: string) {
+  return blogPosts.find((post) => post.slug === slug)
+}
+
+export function getBlogPostWordCount(post: BlogPost) {
+  return post.sections
+    .flatMap((section) => [...section.paragraphs, ...section.bullets])
+    .join(' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .length
+}

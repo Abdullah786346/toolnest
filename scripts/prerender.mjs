@@ -28,40 +28,19 @@ const server = await createServer({
 })
 
 try {
-  const [{ default: App }, { getPageMetadata }, template] = await Promise.all([
+  const [{ default: App }, { getPageMetadata, getPageStructuredData }, template] = await Promise.all([
     server.ssrLoadModule('/src/App.tsx'),
     server.ssrLoadModule('/src/seoMetadata.ts'),
     readFile(path.join(distDirectory, 'index.html'), 'utf8'),
   ])
 
   for (const route of routes) {
-    const { title, description, keywords, currentTool } = getPageMetadata(route)
+    const { title, description, keywords, currentBlogPost } = getPageMetadata(route)
     const appHtml = renderToString(
       createElement(MemoryRouter, { initialEntries: [route] }, createElement(App)),
     )
     const canonicalUrl = `${siteUrl}${route}`
-    const schema = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'WebSite',
-          name: 'ToolNest',
-          url: `${siteUrl}/`,
-        },
-        {
-          '@type': currentTool ? 'WebApplication' : 'WebPage',
-          name: title,
-          url: canonicalUrl,
-          description,
-          isPartOf: { '@type': 'WebSite', name: 'ToolNest', url: `${siteUrl}/` },
-          ...(currentTool ? {
-            applicationCategory: currentTool.category,
-            operatingSystem: 'All',
-            offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-          } : {}),
-        },
-      ],
-    }
+    const schema = getPageStructuredData(route)
 
     const html = template
       .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
@@ -72,6 +51,9 @@ try {
       .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${escapeHtml(title)}$2`)
       .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${escapeHtml(description)}$2`)
       .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${canonicalUrl}$2`)
+      .replace(/(<meta property="og:type" content=")[^"]*(")/, `$1${currentBlogPost ? 'article' : 'website'}$2`)
+      .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${escapeHtml(title)}$2`)
+      .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${escapeHtml(description)}$2`)
       .replace(
         /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
         `<script type="application/ld+json">${JSON.stringify(schema)}</script>`,
