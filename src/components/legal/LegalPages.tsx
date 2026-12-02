@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Mail, Shield, CheckCircle, Send, Globe, ShieldCheck, HelpCircle, FileText, Smartphone } from 'lucide-react'
 import { tools, categories } from '../../data'
+import { blogPosts } from '../../data/blog'
 import { PROVIDERS, GUIDE_TYPES } from '../../data/pakistanGuidesData'
 import { useToast } from '../common/Toast'
 
@@ -397,6 +398,16 @@ export function SitemapPage() {
                 </Link>
               ))
             )}
+          </div>
+        </div>
+
+        <div className="sitemap-card">
+          <h2><FileText size={20} className="text-emerald" /> ToolNest Blog ({blogPosts.length})</h2>
+          <div className="sitemap-links-grid">
+            <Link to="/blog" style={{ fontWeight: 600 }}>All Blog Articles</Link>
+            {blogPosts.map((post) => (
+              <Link to={`/blog/${post.slug}`} key={post.slug}>{post.title}</Link>
+            ))}
           </div>
         </div>
       </div>

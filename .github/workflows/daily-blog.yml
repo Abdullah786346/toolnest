@@ -1,0 +1,55 @@
+name: Daily ToolNest Blog
+
+on:
+  schedule:
+    - cron: '0 8 * * *'
+    - cron: '0 16 * * *'
+
+concurrency:
+  group: daily-blog-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate up to two articles for today
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+        run: node scripts/generate-blog.mjs
+
+      - name: Build and prerender the site
+        run: npm run build
+
+      - name: Commit and push published articles
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/blog public/sitemap.xml
+          if git diff --cached --quiet; then
+            echo "No new articles or sitemap changes to commit."
+          else
+            git commit -m "Publish ToolNest blog articles for $(date -u +%F)"
+            git push origin HEAD:main
+          fi

@@ -5,13 +5,13 @@ import { categories, providers, tools, type Tool } from './data'
 import { PROVIDERS, GUIDE_TYPES } from './data/pakistanGuidesData'
 import { ToolDispatcher } from './components/tools/ToolDispatcher'
 import { ToolArticle } from './components/seo/ToolArticle'
-import { getToolFaqs } from './data/toolFaqs'
 import { ToastProvider } from './components/common/Toast'
 import { CommandPalette } from './components/common/CommandPalette'
 import { ToolFeedback } from './components/common/ToolFeedback'
 import { PakistanGuidePage } from './components/guides/PakistanGuidePage'
+import { BlogArticlePage, BlogIndexPage } from './components/blog/BlogPages'
 import { AboutPage, ContactPage, DisclaimerPage, PrivacyPolicyPage, SitemapPage, TermsPage } from './components/legal/LegalPages'
-import { getPageMetadata } from './seoMetadata'
+import { getPageMetadata, getPageStructuredData } from './seoMetadata'
 import './App.css'
 
 const SITE_URL = 'https://www.onlinetoolnest.tech'
@@ -68,7 +68,7 @@ function App() {
 
   // SEO & Dynamic Metadata Effect
   useEffect(() => {
-    const { title, description, keywords, currentTool, isTelenorQuiz } = getPageMetadata(route, searchQueryParam)
+    const { title, description, keywords, currentBlogPost } = getPageMetadata(route, searchQueryParam)
 
     document.title = title
 
@@ -87,73 +87,17 @@ function App() {
     const metaOgDesc = document.querySelector('meta[property="og:description"]')
     if (metaOgDesc) metaOgDesc.setAttribute('content', description)
 
+    const metaOgType = document.querySelector('meta[property="og:type"]')
+    if (metaOgType) metaOgType.setAttribute('content', currentBlogPost ? 'article' : 'website')
+
     const metaOgUrl = document.querySelector('meta[property="og:url"]')
     if (metaOgUrl) metaOgUrl.setAttribute('content', `${SITE_URL}${route}`)
 
-    // Schema.org Graph
-    const faqEntries = isTelenorQuiz
-      ? [
-          { question: 'How do I find the My Telenor daily quiz?', answer: 'Open the official My Telenor app, sign in with your Telenor number, then look for Play and Win or Test Your Skills.' },
-          { question: 'Are these answers guaranteed by Telenor?', answer: 'No. This independent guide reports answers for convenience. Confirm each question in the official app.' }
-        ]
-      : currentTool
-      ? getToolFaqs(currentTool)
-      : [
-          { question: 'Are the tools on ToolNest free?', answer: 'Yes. ToolNest offers 100% free online tools without subscription fees.' },
-          { question: 'Does ToolNest require an account or registration?', answer: 'No. Every tool is available immediately without signing in.' },
-        ]
+    const twitterTitle = document.querySelector('meta[name="twitter:title"]')
+    if (twitterTitle) twitterTitle.setAttribute('content', title)
 
-    const schema = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'WebSite',
-          name: 'ToolNest',
-          alternateName: 'Online ToolNest',
-          url: `${SITE_URL}/`,
-          description: 'Free online tools for image, PDF, text, and developer tasks',
-          potentialAction: {
-            '@type': 'SearchAction',
-            target: `${SITE_URL}/?q={search_term_string}`,
-            'query-input': 'required name=search_term_string'
-          },
-          publisher: {
-            '@type': 'Organization',
-            name: 'ToolNest',
-            url: `${SITE_URL}/`
-          }
-        },
-        {
-          '@type': currentTool ? 'WebApplication' : 'WebPage',
-          name: title,
-          url: `${SITE_URL}${route}`,
-          description: description,
-          inLanguage: 'en',
-          isPartOf: { '@type': 'WebSite', name: 'ToolNest', url: `${SITE_URL}/` },
-          ...(currentTool ? {
-            applicationCategory: currentTool.category,
-            operatingSystem: 'All',
-            offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-            aggregateRating: {
-              '@type': 'AggregateRating',
-              ratingValue: '4.8',
-              ratingCount: '1250'
-            }
-          } : {})
-        },
-        {
-          '@type': 'FAQPage',
-          mainEntity: faqEntries.map((entry) => ({
-            '@type': 'Question',
-            name: entry.question,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: entry.answer
-            }
-          }))
-        }
-      ]
-    }
+    const twitterDescription = document.querySelector('meta[name="twitter:description"]')
+    if (twitterDescription) twitterDescription.setAttribute('content', description)
 
     let script = document.querySelector('#toolnest-schema') as HTMLScriptElement | null
     if (!script) {
@@ -162,7 +106,7 @@ function App() {
       script.type = 'application/ld+json'
       document.head.appendChild(script)
     }
-    script.textContent = JSON.stringify(schema)
+    script.textContent = JSON.stringify(getPageStructuredData(route, searchQueryParam))
   }, [route, searchQueryParam])
 
   // Page Routing Logic
@@ -198,6 +142,10 @@ function App() {
     page = <DisclaimerPage />
   } else if (route === '/sitemap') {
     page = <SitemapPage />
+  } else if (route === '/blog') {
+    page = <BlogIndexPage />
+  } else if (pathParts[0] === 'blog') {
+    page = pathParts.length === 2 ? <BlogArticlePage slug={pathParts[1]} /> : <NotFound />
   }
 
   return (
@@ -216,6 +164,7 @@ function App() {
               <Link to="/category/text-tools">Text Tools</Link>
               <Link to="/pakistan">Pakistan</Link>
               <Link to="/popular">Popular</Link>
+              <Link to="/blog">Blog</Link>
               <Link to="/about">About</Link>
             </nav>
             <div className="header-actions">
@@ -950,6 +899,7 @@ function Footer() {
             <Link to="/privacy">Privacy Policy</Link>
             <Link to="/terms">Terms of Service</Link>
             <Link to="/sitemap">Sitemap</Link>
+            <Link to="/blog">Blog</Link>
           </div>
         </div>
       </div>
