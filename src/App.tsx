@@ -397,21 +397,6 @@ function Home() {
         <AdSlot label="Advertisement" />
       </div>
 
-      <section className="section">
-        <SectionHeading eyebrow="FEATURED TOOL" title="Extract Text from Images Online" />
-        <div className="featured-guide" style={{ background: 'var(--green-light)', borderColor: '#bce1ce', padding: '24px 28px' }}>
-          <div>
-            <strong style={{ fontSize: '18px', display: 'block', marginBottom: '6px' }}>Image to Text Converter (Free Online)</strong>
-            <span style={{ fontSize: '15px', color: 'var(--muted)' }}>
-              Extract editable text from JPG, PNG, and other images privately in your browser.
-            </span>
-          </div>
-          <Link to="/tools/image-to-text" className="button button-primary">
-            Extract Text Now <ArrowRight size={16} />
-          </Link>
-        </div>
-      </section>
-
       <section className="section category-section">
         <SectionHeading eyebrow="EXPLORE BY NEED" title="Browse tool categories" />
         <div className="category-grid">

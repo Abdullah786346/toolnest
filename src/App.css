@@ -2742,31 +2742,6 @@ em {
   margin: 6px 0 0;
 }
 
-.featured-guide {
-  display: flex;
-  justify-content: space-between;
-  gap: 18px;
-  align-items: center;
-  margin: 0 0 30px;
-  padding: 20px 24px;
-  border: 1px solid var(--green);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--green) 8%, var(--surface));
-}
-
-.featured-guide strong {
-  color: var(--green);
-  font-size: 16px;
-}
-
-.featured-guide span {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
 .quiz-answer-list {
   display: grid;
   gap: 12px;
