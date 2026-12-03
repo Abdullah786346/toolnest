@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Mail, Shield, CheckCircle, Send, Globe, ShieldCheck, HelpCircle, FileText } from 'lucide-react'
 import { tools, categories } from '../../data'
 import { blogPosts } from '../../data/blog'
+import { workflows } from '../../data/workflows'
 import { useToast } from '../common/Toast'
 
 export function ContactPage() {
@@ -339,6 +340,8 @@ export function SitemapPage() {
           <div className="sitemap-links-grid">
             <Link to="/">Home</Link>
             <Link to="/popular">Popular Tools</Link>
+            <Link to="/workflows">Workflows</Link>
+            {workflows.map(({ slug, title }) => <Link key={slug} to={`/workflows/${slug}`}>{title}</Link>)}
             <Link to="/about">About Us</Link>
             <Link to="/contact">Contact Us</Link>
             <Link to="/privacy">Privacy Policy</Link>

@@ -1,6 +1,7 @@
 import { categories, tools } from './data'
 import { getToolFaqs } from './data/toolFaqs'
 import { getBlogPost } from './data/blog'
+import { workflows } from './data/workflows'
 import { publicPaths, SITE_URL } from './siteRoutes'
 const toolBySlug = (slug: string) => tools.find((item) => item.slug === slug)
 
@@ -11,6 +12,7 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
   const isBlogIndex = route === '/blog'
   const isBlogArticle = parts[0] === 'blog' && parts.length === 2
   const category = parts[0] === 'category' ? categories.find((item) => item.slug === parts[1]) : null
+  const workflow = parts[0] === 'workflows' ? workflows.find(({ slug }) => slug === parts[1]) : undefined
   const isImageToText = currentTool?.slug === 'image-to-text'
   const isSearchRoute = route === '/search' || Boolean(searchQueryParam)
 
@@ -47,6 +49,12 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
   } else if (category) {
     title = `${category.name} | Free Online Tools | AiloTools`
     description = `Browse free ${category.name.toLowerCase()} for fast, practical work online. Private, browser-based tools with no registration required.`
+  } else if (workflow) {
+    title = `${workflow.title} | AiloTools`
+    description = workflow.description
+  } else if (route === '/workflows') {
+    title = 'Photo and Text Workflows | AiloTools'
+    description = 'Browse practical online workflows for extracting text, preparing photos, cleaning lists, and checking word counts.'
   } else if (route === '/popular') {
     title = 'Popular Free Online Tools | AiloTools'
     description = 'Explore popular free online tools for images, text, PDFs, and developer tasks.'

@@ -8,6 +8,8 @@ import { ToastProvider } from './components/common/Toast'
 import { CommandPalette } from './components/common/CommandPalette'
 import { ToolFeedback } from './components/common/ToolFeedback'
 import { blogPosts } from './data/blog'
+import { workflows } from './data/workflows'
+import { WorkflowPage, WorkflowsPage } from './components/workflows/WorkflowPages'
 import { BlogArticlePage, BlogIndexPage } from './components/blog/BlogPages'
 import { AboutPage, ContactPage, DisclaimerPage, PrivacyPolicyPage, SitemapPage, TermsPage } from './components/legal/LegalPages'
 import { getPageMetadata, getPageStructuredData } from './seoMetadata'
@@ -21,6 +23,7 @@ const primaryLinks = [
   { to: '/category/pdf-tools', label: 'PDF Tools' },
   { to: '/category/text-tools', label: 'Text Tools' },
   { to: '/popular', label: 'Popular' },
+  { to: '/workflows', label: 'Workflows' },
   { to: '/blog', label: 'Blog' },
   { to: '/about', label: 'About' },
 ]
@@ -165,6 +168,11 @@ function App() {
     page = <PopularPage />
   } else if (pathParts[0] === 'category' && pathParts[1]) {
     page = <CategoryPage slug={pathParts[1]} />
+  } else if (route === '/workflows') {
+    page = <WorkflowsPage />
+  } else if (pathParts[0] === 'workflows') {
+    const workflow = workflows.find(({ slug }) => slug === pathParts[1])
+    page = workflow ? <WorkflowPage workflow={workflow} /> : <NotFound />
   } else if (route === '/about') {
     page = <AboutPage />
   } else if (route === '/contact') {
@@ -630,6 +638,7 @@ function Footer() {
             <Link to="/category/pdf-tools">PDF Tools</Link>
             <Link to="/category/image-tools">Image Tools</Link>
             <Link to="/category/developer-tools">Developer Tools</Link>
+            <Link to="/workflows">Workflows</Link>
           </div>
           <div>
             <strong>Company</strong>
