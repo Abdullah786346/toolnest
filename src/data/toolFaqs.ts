@@ -10,7 +10,7 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
     {
       question: 'How do I convert an image to text online for free?',
       answer:
-        'Upload your image (JPG, PNG, WebP, GIF, or BMP) to ToolNest Image to Text Converter. The browser engine processes the optical characters locally and displays the extracted text in an editable text workspace.',
+        'Upload your image (JPG, PNG, or WebP) to ToolNest Image to Text Converter. The browser engine processes the optical characters locally and displays the extracted text in an editable text workspace.',
     },
     {
       question: 'Does this Image to Text Converter upload my photos to any server?',

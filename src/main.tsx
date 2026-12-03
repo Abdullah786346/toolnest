@@ -11,7 +11,7 @@ const app = (
   </StrictMode>
 )
 
-if (rootElement.hasChildNodes()) {
+if (rootElement.hasChildNodes() && !new URLSearchParams(window.location.search).get('q')) {
   hydrateRoot(rootElement, app)
 } else {
   createRoot(rootElement).render(app)

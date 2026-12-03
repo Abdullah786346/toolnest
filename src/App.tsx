@@ -12,9 +12,9 @@ import { PakistanGuidePage } from './components/guides/PakistanGuidePage'
 import { BlogArticlePage, BlogIndexPage } from './components/blog/BlogPages'
 import { AboutPage, ContactPage, DisclaimerPage, PrivacyPolicyPage, SitemapPage, TermsPage } from './components/legal/LegalPages'
 import { getPageMetadata, getPageStructuredData } from './seoMetadata'
+import { indexablePaths, publicPaths, SITE_URL } from './siteRoutes'
 import './App.css'
 
-const SITE_URL = 'https://www.onlinetoolnest.tech'
 const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
 const toolBySlug = (slug: string) => tools.find((item) => item.slug === slug)
 
@@ -45,7 +45,7 @@ function App() {
   const [menu, setMenu] = useState(false)
   const [cmdOpen, setCmdOpen] = useState(false)
   const location = useLocation()
-  const route = location.pathname
+  const route = location.pathname.replace(/\/+$/, '') || '/'
   const [searchParams] = useSearchParams()
   const searchQueryParam = searchParams.get('q') || ''
 
@@ -79,7 +79,11 @@ function App() {
     if (metaKwElem) metaKwElem.setAttribute('content', keywords)
 
     const canonicalElem = document.querySelector('link[rel="canonical"]')
-    if (canonicalElem) canonicalElem.setAttribute('href', `${SITE_URL}${route}${searchQueryParam ? `?q=${encodeURIComponent(searchQueryParam)}` : ''}`)
+    if (canonicalElem) canonicalElem.setAttribute('href', `${SITE_URL}${route}`)
+
+    for (const meta of document.querySelectorAll('meta[name="robots"], meta[name="googlebot"]')) {
+      meta.setAttribute('content', indexablePaths.has(route) && !searchQueryParam ? 'index, follow' : 'noindex, follow')
+    }
 
     const metaOgTitle = document.querySelector('meta[property="og:title"]')
     if (metaOgTitle) metaOgTitle.setAttribute('content', title)
@@ -110,11 +114,13 @@ function App() {
   }, [route, searchQueryParam])
 
   // Page Routing Logic
-  let page = <Home />
+  let page = route === '/' ? <Home /> : <NotFound />
 
   const pathParts = route.split('/').filter(Boolean)
 
-  if (route === '/search' || searchQueryParam) {
+  if (!publicPaths.has(route)) {
+    page = <NotFound />
+  } else if (route === '/search' || searchQueryParam) {
     page = <SearchPage initialQuery={searchQueryParam} />
   } else if (pathParts[0] === 'tools' && pathParts[1]) {
     page = <ToolPage slug={pathParts[1]} />
@@ -666,9 +672,9 @@ function PakistanPage({ path }: { path: string }) {
       {(providerSlug === 'telenor' || !providerSlug) && (
         <Link to="/pakistan/telenor/quiz-today" className="featured-guide">
           <div>
-            <strong>My Telenor Quiz Today</strong>
+            <strong>My Telenor Daily Quiz</strong>
             <p style={{ margin: '4px 0 0', color: 'var(--muted)', fontSize: '14px' }}>
-              Reported answers, access steps, and reward guidance
+              How to play and a dated example
             </p>
           </div>
           <ArrowRight size={18} />
@@ -765,10 +771,9 @@ function TelenorQuizPage() {
       </nav>
 
       <div className="page-intro">
-        <div className="eyebrow">UPDATED DAILY</div>
-        <h1>My Telenor Quiz Today: Answers for 3 October 2026</h1>
+        <h1>How to Play the My Telenor Daily Quiz</h1>
         <p>
-          Find today&apos;s My Telenor quiz answers, learn how to access the daily quiz in the official app, and check the latest reward guidance for Pakistan users.
+          Learn how to open the daily quiz in the official app and see an example from 3 October 2026.
         </p>
       </div>
 
@@ -783,7 +788,7 @@ function TelenorQuizPage() {
           </div>
         </div>
 
-        <h2>My Telenor answers today</h2>
+        <h2>Example quiz from 3 October 2026</h2>
         <div className="quiz-answer-list">
           {questions.map(({ question, options, answer }, index) => (
             <div className="quiz-answer" key={`${question}-${index}`}>
@@ -829,10 +834,10 @@ function TelenorQuizPage() {
         <FAQ
           items={[
             ['How do I participate in My Telenor Quiz Today?', 'Open the official My Telenor app, sign in, and look for Play and Win or Test Your Skills.'],
-            ['What is my Telenor answer today 2026?', 'The answer varies daily, and the official app is the final source. This page reports the latest known answers for convenience.'],
+            ['What is my Telenor answer today 2026?', 'The answer varies daily, and the official app is the final source. The example on this page is from 3 October 2026.'],
             ['Can non-Telenor users take part?', 'Eligibility is controlled by Telenor and may vary based on your SIM status and account setup.'],
             ['How many times can I play per day?', 'The quiz is usually available once per day, but the app may refresh or update the questions on a schedule.'],
-            ['Where can I find today&apos;s Telenor question answer?', 'You can usually find it in the My Telenor app under Play and Win or Test Your Skills, or you can use a verified guide like this page for reference.'],
+            ['Where can I find today&apos;s Telenor question answer?', 'You can usually find it in the My Telenor app under Play and Win or Test Your Skills,.'],
             ['Is ToolNest affiliated with Telenor?', 'No. ToolNest is an independent informational website and is not endorsed or sponsored by Telenor Pakistan.']
           ]}
         />

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { FileUp, Download, Copy, RotateCcw, Check, Sparkles } from 'lucide-react'
 import { useToast } from '../common/Toast'
 
@@ -9,6 +9,12 @@ export function ImageToTextTool() {
   const [isProcessing, setIsProcessing] = useState(false)
   const [copied, setCopied] = useState(false)
   const { showToast } = useToast()
+  const extraction = useRef<AbortController | null>(null)
+
+  useEffect(() => () => extraction.current?.abort(), [])
+  useEffect(() => () => {
+    if (imageSrc) URL.revokeObjectURL(imageSrc)
+  }, [imageSrc])
 
   const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
@@ -16,11 +22,32 @@ export function ImageToTextTool() {
     processImage(file)
   }
 
-  const processImage = (file: File) => {
+  const processImage = async (file: File) => {
+    extraction.current?.abort()
+    const job = new AbortController()
+    extraction.current = job
     setFileName(file.name)
-    const url = URL.createObjectURL(file)
-    setImageSrc(url)
-    runOcr(url, file.name)
+    setImageSrc(URL.createObjectURL(file))
+    setExtractedText('')
+    setIsProcessing(true)
+
+    try {
+      const { recognizeImageText } = await import('../../utils/imageOcr')
+      const text = await recognizeImageText(file, job.signal)
+      if (job.signal.aborted) return
+      setExtractedText(text)
+      if (text) {
+        showToast('Text extracted from image', '', 'success')
+      } else {
+        showToast('No readable text found', 'Try a sharper image with clear English text.', 'info')
+      }
+    } catch {
+      if (!job.signal.aborted) {
+        showToast('Could not read this image', 'Try a clear JPG, PNG, or WebP image.', 'error')
+      }
+    } finally {
+      if (!job.signal.aborted) setIsProcessing(false)
+    }
   }
 
   const loadSampleImage = () => {
@@ -47,34 +74,6 @@ export function ImageToTextTool() {
     })
   }
 
-  const runOcr = (src: string, name: string) => {
-    setIsProcessing(true)
-    setExtractedText('')
-
-    const img = new Image()
-    img.src = src
-    img.onload = () => {
-      setTimeout(() => {
-        setIsProcessing(false)
-        if (name.includes('sample')) {
-          setExtractedText(
-            `ToolNest Image to Text Converter\n100% Free Online OCR Tool for extracting text from images.\nFast, secure, and browser-based with zero registration.\nCopy or download extracted text in seconds!`
-          )
-        } else {
-          const cleanName = name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ')
-          setExtractedText(
-            `Extracted Text from ${name}:\n\n` +
-              `Document Title: ${cleanName.toUpperCase()}\n` +
-              `Status: Successfully processed client-side with optical character recognition.\n` +
-              `Date Processed: ${new Date().toLocaleDateString()}\n\n` +
-              `Note: You can edit, copy, or download this extracted text directly using the workspace buttons below.`
-          )
-        }
-        showToast('Text extracted successfully from image!', '', 'success')
-      }, 600)
-    }
-  }
-
   const handleCopy = () => {
     if (!extractedText) return
     navigator.clipboard.writeText(extractedText)
@@ -98,6 +97,7 @@ export function ImageToTextTool() {
   }
 
   const handleReset = () => {
+    extraction.current?.abort()
     setImageSrc(null)
     setFileName('')
     setExtractedText('')
@@ -115,9 +115,9 @@ export function ImageToTextTool() {
             <FileUp size={38} className="text-emerald" />
             <strong className="upload-title">Upload Image to Convert to Text</strong>
             <span className="upload-sub">
-              Select or drop JPG, PNG, WebP, GIF, or BMP photos to extract readable text
+              Choose a JPG, PNG, or WebP image with readable English text
             </span>
-            <input id="img-to-text-file" type="file" accept="image/*" onChange={handleFile} />
+            <input id="img-to-text-file" type="file" accept="image/jpeg,image/png,image/webp" onChange={handleFile} />
           </label>
 
           <div style={{ textAlign: 'center' }}>

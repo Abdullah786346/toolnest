@@ -2,8 +2,7 @@ import { categories, tools } from './data'
 import { getToolFaqs } from './data/toolFaqs'
 import { getGuideDetail } from './data/pakistanGuidesData'
 import { getBlogPost } from './data/blog'
-
-const SITE_URL = 'https://www.onlinetoolnest.tech'
+import { publicPaths, SITE_URL } from './siteRoutes'
 const toolBySlug = (slug: string) => tools.find((item) => item.slug === slug)
 
 export function getPageMetadata(route: string, searchQueryParam = '') {
@@ -13,8 +12,7 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
   const isBlogIndex = route === '/blog'
   const isBlogArticle = parts[0] === 'blog' && parts.length === 2
   const category = parts[0] === 'category' ? categories.find((item) => item.slug === parts[1]) : null
-  const isPakistanSpecificGuide = (parts[0] === 'pakistan' && parts[1] && parts[1] !== 'telenor') ||
-    (parts[1] === 'telenor' && parts[2] !== 'quiz-today' && parts.length === 3)
+  const isPakistanSpecificGuide = parts[0] === 'pakistan' && parts.length === 3
   const isTelenorQuiz = route === '/pakistan/telenor/quiz-today'
   const isImageToText = currentTool?.slug === 'image-to-text'
   const isSearchRoute = route === '/search' || Boolean(searchQueryParam)
@@ -23,12 +21,15 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
   let description = 'Free online image, PDF, text, and developer tools, plus Pakistan utility guides for telecom services.'
   let keywords = 'free online tools, image to text, image compressor, pdf compressor, pdf merger, jpg to pdf, word counter, text sorter, json formatter, json validator'
 
-  if (isSearchRoute) {
+  if (!publicPaths.has(route)) {
+    title = 'Page Not Found | ToolNest'
+    description = 'This ToolNest page could not be found.'
+  } else if (isSearchRoute) {
     title = `Search Results for "${searchQueryParam}" | ToolNest`
     description = `Find free online tools and Pakistan utility guides matching "${searchQueryParam}" on ToolNest.`
   } else if (isImageToText) {
     title = 'Image to Text Converter Online Free - Extract Text from Image | ToolNest'
-    description = 'Convert image to text online for free with ToolNest. Extract text from JPG, PNG, WebP, and photos instantly in your browser. 100% free OCR tool with no signup required.'
+    description = 'Convert image to text online for free with ToolNest. Extract English text from JPG, PNG, and WebP images in your browser. 100% free OCR tool with no signup required.'
     keywords = 'image to text, image to text converter, image to text converter online free, extract text from image, ocr online, picture to text, photo to text'
   } else if (currentTool) {
     title = currentTool.seoTitle
@@ -48,8 +49,8 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
     title = `${category.name} | Free Online Tools | ToolNest`
     description = `Browse free ${category.name.toLowerCase()} for fast, practical work online. Private, browser-based tools with no registration required.`
   } else if (isTelenorQuiz) {
-    title = 'My Telenor App Question Today: Quiz Answers | ToolNest'
-    description = 'Looking for the My Telenor app question today? See reported quiz answers, access steps, and reward guidance.'
+    title = 'How to Play the My Telenor Daily Quiz | ToolNest'
+    description = 'Learn where to find the daily quiz in the My Telenor app, how to play and how to check available rewards.'
   } else if (isPakistanSpecificGuide) {
     const guideObj = getGuideDetail(parts[1], parts[2] || 'balance-check')
     title = guideObj.seoTitle
@@ -90,7 +91,7 @@ export function getPageStructuredData(route: string, searchQueryParam = '') {
   const faqEntries = isTelenorQuiz
     ? [
         { question: 'How do I find the My Telenor daily quiz?', answer: 'Open the official My Telenor app, sign in with your Telenor number, then look for Play and Win or Test Your Skills.' },
-        { question: 'Are these answers guaranteed by Telenor?', answer: 'No. This independent guide reports answers for convenience. Confirm each question in the official app.' },
+        { question: 'Are these answers guaranteed by Telenor?', answer: 'Questions change daily. The example is from 3 October 2026. Check the current questions in the official app.' },
       ]
     : currentTool
     ? getToolFaqs(currentTool)
@@ -157,11 +158,6 @@ export function getPageStructuredData(route: string, searchQueryParam = '') {
               applicationCategory: currentTool.category,
               operatingSystem: 'All',
               offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-              aggregateRating: {
-                '@type': 'AggregateRating',
-                ratingValue: '4.8',
-                ratingCount: '1250',
-              },
             }
           : {}),
       },
