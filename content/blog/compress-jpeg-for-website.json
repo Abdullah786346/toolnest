@@ -1,0 +1,79 @@
+{
+  "title": "How to Compress JPEG Images for Your Website",
+  "slug": "compress-jpeg-for-website",
+  "topic": "compress JPEG for website",
+  "metaDescription": "Learn how to compress JPEG images for your website, compare file sizes, and choose a quality setting that keeps important details clear.",
+  "summary": "A smaller JPEG can make a photo cheaper to download. Here’s how to reduce its file size and check that it still looks right where it will appear.",
+  "category": "AI Tools",
+  "tags": [
+    "compress JPEG for website",
+    "reduce image file size",
+    "JPEG quality",
+    "website image compression",
+    "image dimensions"
+  ],
+  "publishedAt": "2026-12-03",
+  "sections": [
+    {
+      "heading": "Start with the image’s job",
+      "paragraphs": [
+        "A full-width product photo has to show more detail than a card thumbnail. Before compressing it, check where it will appear on desktop and mobile. Keep the original file so you can make a fresh export if you need a larger version later."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Check dimensions and file size separately",
+      "paragraphs": [
+        "Dimensions describe how many pixels the image contains. File size describes how much data the browser needs to download. Lowering JPEG quality reduces file size while keeping the same pixel dimensions in ToolNest. If the source photo is much larger than the space it needs to fill, crop or resize a copy in your image editor before compressing it."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Compress a photo in ToolNest",
+      "paragraphs": [
+        "Use the Image Compressor linked below to choose a local file. ToolNest processes the image in the browser and exports a JPEG. Start at the default quality setting of 75, then use the preview and the original and compressed size readings to decide whether to adjust it."
+      ],
+      "bullets": [
+        "Look for visible changes around faces, product edges, and smooth areas such as sky or painted walls.",
+        "Lower quality a little if the file is still large and the preview looks clear. Raise it if you see blocky patches or blurred detail.",
+        "Download the version you want and open it at the size visitors will actually see."
+      ]
+    },
+    {
+      "heading": "When a different format makes sense",
+      "paragraphs": [
+        "JPEG is useful for photographs with many colors and gradual changes in tone. If a logo or graphic needs transparency, keep a format that supports it, such as PNG or WebP. The ToolNest compressor outputs JPEG, which cannot preserve transparent areas. For screenshots with small text, compare the JPEG against your original and keep whichever version makes the text easier to read at a suitable file size."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Check the result on your page",
+      "paragraphs": [
+        "After replacing a photo, load the page on a phone and look at the full image and any important details. Check the file size again if your publishing system creates its own copies. If the compressed version is larger than a source that already looks good, keep the smaller original."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Will compressing a JPEG change its dimensions?",
+      "answer": "ToolNest keeps the source pixel dimensions. Adjust the dimensions in an image editor first if the source is larger than your page needs."
+    },
+    {
+      "question": "Can I compress a PNG with this tool?",
+      "answer": "You can select a PNG, but the download is a JPEG. Keep the PNG or use a format that supports transparency if the transparent background matters."
+    }
+  ],
+  "references": [
+    {
+      "title": "MDN image format guide",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"
+    }
+  ],
+  "internalLinks": [
+    {
+      "label": "Compress a photo with the ToolNest Image Compressor",
+      "href": "/tools/image-compressor"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "title": "How to Extract Text from a Screenshot With OCR",
+  "slug": "extract-text-from-screenshot",
+  "topic": "extract text from screenshot",
+  "metaDescription": "Learn how to extract English text from a screenshot with browser-based OCR, improve the image, and check the result before you copy it.",
+  "summary": "OCR turns the visible words in a screenshot into editable text. This guide shows how to get a cleaner result and check details such as numbers and punctuation.",
+  "category": "AI Tools",
+  "tags": [
+    "extract text from screenshot",
+    "image to text",
+    "screenshot OCR",
+    "copy text from an image",
+    "English OCR"
+  ],
+  "publishedAt": "2026-12-03",
+  "sections": [
+    {
+      "heading": "When screenshot OCR helps",
+      "paragraphs": [
+        "Use OCR when you can read the words in an image but cannot select them. It can help you recover an error message from a screenshot, copy a short quote from a slide, or save a list from an image. The recognition engine works from visible pixels, so the clarity of the screenshot affects the result."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Prepare a readable screenshot",
+      "paragraphs": [
+        "If the page is still available, zoom in before taking a new screenshot so the characters are larger. Crop away menus, sidebars, and other text that you want the tool to ignore. Keep the full width of each line you need so you do not accidentally cut off letters at the edges.",
+        "For a screenshot made of text and interface graphics, try keeping the PNG original. Repeated JPEG compression can add blur around sharp characters. If you have two columns, extract one column at a time when reading order matters."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Convert the image to editable text",
+      "paragraphs": [
+        "Open the ToolNest Image to Text Converter below and choose a JPG, PNG, or WebP file. The tool recognizes English text in your browser. Wait for the result, then edit it in the text area. You can copy the corrected result or download it as a text file.",
+        "If the result is empty, try a sharper crop with larger characters and stronger contrast. English is the supported recognition language, so use an OCR tool for the appropriate language when the image contains other scripts."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Review characters that carry meaning",
+      "paragraphs": [
+        "Compare names, URLs, dates, prices, and identifiers against the screenshot. Letters such as O can be confused with zero, and lowercase l can look like the digit 1. For a copied error message or code snippet, also check punctuation and indentation. OCR delivers plain text, so tables and complex layouts may need manual cleanup."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Choose where to use the result",
+      "paragraphs": [
+        "Copy a short result directly into a note or document. For a long result, download the text file first and proofread it alongside the original. Keep the screenshot available until you’ve checked any detail that would be difficult to reconstruct later."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can screenshot OCR read small text?",
+      "answer": "It depends on how many clear pixels form each character. If you can, zoom in on the original page and take a new screenshot."
+    },
+    {
+      "question": "Does ToolNest retain the original layout?",
+      "answer": "The editable result is plain text. Review line breaks, column order, and spacing against the original image."
+    }
+  ],
+  "references": [
+    {
+      "title": "Tesseract documentation on improving OCR quality",
+      "url": "https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html"
+    }
+  ],
+  "internalLinks": [
+    {
+      "label": "Extract text with the ToolNest Image to Text Converter",
+      "href": "/tools/image-to-text"
+    },
+    {
+      "label": "Learn how real-time AI processes incoming data",
+      "href": "/blog/what-is-real-time-ai"
+    }
+  ]
+}
