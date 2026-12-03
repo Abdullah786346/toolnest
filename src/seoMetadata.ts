@@ -25,8 +25,10 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
     title = 'Page Not Found | KaamKit'
     description = 'This KaamKit page could not be found.'
   } else if (isSearchRoute) {
-    title = `Search Results for "${searchQueryParam}" | KaamKit`
-    description = `Find free online tools and Pakistan utility guides matching "${searchQueryParam}" on KaamKit.`
+    title = searchQueryParam ? `Search Results for "${searchQueryParam}" | KaamKit` : 'All Tools | KaamKit'
+    description = searchQueryParam
+      ? `Find free online tools and Pakistan utility guides matching "${searchQueryParam}" on KaamKit.`
+      : 'Browse all KaamKit tools for images, PDFs, text, and code.'
   } else if (isImageToText) {
     title = 'Image to Text Converter Online Free - Extract Text from Image | KaamKit'
     description = 'Convert image to text online for free with KaamKit. Extract English text from JPG, PNG, and WebP images in your browser. 100% free OCR tool with no signup required.'

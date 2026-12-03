@@ -303,8 +303,7 @@ function SearchPage({ initialQuery }: { initialQuery: string }) {
       </nav>
 
       <div className="page-intro">
-        <div className="eyebrow">SEARCH TOOLNEST</div>
-        <h1>Search Results {query ? `for "${query}"` : ''}</h1>
+        <h1>{query ? `Search results for "${query}"` : 'All Tools'}</h1>
         <p>Explore online tools, file converters, and Pakistan utility guides.</p>
       </div>
 
@@ -425,18 +424,23 @@ function Home() {
       <section className="hero tool-hero" aria-labelledby="home-title">
         <h1 className="home-title" id="home-title">Free Online Tools for Images, PDF, Text &amp; Code</h1>
         <div className="hero-grid" aria-hidden="true" />
-        <nav className="hero-tools" aria-label="Quick access tools">
-          {heroTools.map(({ slug, name, icon: Icon }) => (
-            <Link className="hero-tool" data-tool={slug} key={slug} to={`/tools/${slug}`}>
-              <span className="hero-tool-icon" aria-hidden="true"><Icon size={30} strokeWidth={1.75} /></span>
-              <span className="hero-tool-copy">
-                <strong>{slug === 'image-to-text' ? 'Image to Text' : name}</strong>
-                <span>{heroToolSummaries.get(slug)}</span>
-              </span>
-              <ArrowRight className="hero-tool-arrow" size={15} aria-hidden="true" />
-            </Link>
-          ))}
-        </nav>
+        <div className="hero-tool-panel">
+          <nav className="hero-tools" aria-label="Quick access tools">
+            {heroTools.map(({ slug, name, icon: Icon }) => (
+              <Link className="hero-tool" data-tool={slug} key={slug} to={`/tools/${slug}`}>
+                <span className="hero-tool-icon" aria-hidden="true"><Icon size={30} strokeWidth={1.75} /></span>
+                <span className="hero-tool-copy">
+                  <strong>{slug === 'image-to-text' ? 'Image to Text' : name}</strong>
+                  <span>{heroToolSummaries.get(slug)}</span>
+                </span>
+                <ArrowRight className="hero-tool-arrow" size={15} aria-hidden="true" />
+              </Link>
+            ))}
+          </nav>
+          <Link to="/search" className="button button-dark hero-more-tools">
+            More tools <ArrowRight size={17} aria-hidden="true" />
+          </Link>
+        </div>
       </section>
 
       {/* Responsive AdSlot */}
