@@ -459,15 +459,6 @@ function Home() {
         </div>
       </section>
 
-      <section className="section">
-        <SectionHeading eyebrow="START HERE" title="Popular free online tools" />
-        <div className="tool-grid">
-          {tools.filter((tool) => tool.popular).map((tool) => (
-            <ToolCard key={tool.slug} tool={tool} />
-          ))}
-        </div>
-      </section>
-
       <section className="section category-section">
         <SectionHeading eyebrow="EXPLORE BY NEED" title="Browse tool categories" />
         <div className="category-grid">
