@@ -413,8 +413,14 @@ function PopularPage() {
   )
 }
 
-const heroToolSlugs = new Set(['image-to-text', 'jpg-to-pdf', 'image-compressor', 'word-counter', 'json-formatter'])
-const heroTools = tools.filter(({ slug }) => heroToolSlugs.has(slug))
+const heroToolSummaries = new Map([
+  ['image-to-text', 'Copy text from photos and screenshots.'],
+  ['jpg-to-pdf', 'Turn photos into a PDF.'],
+  ['image-compressor', 'Reduce image file size.'],
+  ['word-counter', 'Count words and characters.'],
+  ['json-formatter', 'Make JSON easier to read.'],
+])
+const heroTools = tools.filter(({ slug }) => heroToolSummaries.has(slug))
 
 function Home() {
   return (
@@ -426,7 +432,10 @@ function Home() {
           {heroTools.map(({ slug, name, icon: Icon }) => (
             <Link className="hero-tool" data-tool={slug} key={slug} to={`/tools/${slug}`}>
               <span className="hero-tool-icon" aria-hidden="true"><Icon size={30} strokeWidth={1.75} /></span>
-              <span>{slug === 'image-to-text' ? 'Image to Text' : name}</span>
+              <span className="hero-tool-copy">
+                <strong>{slug === 'image-to-text' ? 'Image to Text' : name}</strong>
+                <span>{heroToolSummaries.get(slug)}</span>
+              </span>
               <ArrowRight className="hero-tool-arrow" size={15} aria-hidden="true" />
             </Link>
           ))}
