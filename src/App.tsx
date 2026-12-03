@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
-import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowRight, Check, ChevronDown, FileSearch, Menu, Moon, Search, ShieldCheck, Sparkles, Sun, X, Smartphone } from 'lucide-react'
 import { categories, providers, tools, type Tool } from './data'
 import { PROVIDERS, GUIDE_TYPES } from './data/pakistanGuidesData'
@@ -16,6 +16,17 @@ import { indexablePaths, publicPaths, SITE_URL } from './siteRoutes'
 import './App.css'
 
 const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+const primaryLinks = [
+  { to: '/', label: 'All Tools' },
+  { to: '/tools/image-to-text', label: 'Image to Text' },
+  { to: '/category/pdf-tools', label: 'PDF Tools' },
+  { to: '/category/text-tools', label: 'Text Tools' },
+  { to: '/pakistan', label: 'Pakistan' },
+  { to: '/popular', label: 'Popular' },
+  { to: '/blog', label: 'Blog' },
+  { to: '/about', label: 'About' },
+]
+
 const toolBySlug = (slug: string) => tools.find((item) => item.slug === slug)
 
 const THEME_CHANGE_EVENT = 'toolnest-theme-change'
@@ -44,6 +55,9 @@ function App() {
   const [dark, setDark] = useTheme()
   const [menu, setMenu] = useState(false)
   const [cmdOpen, setCmdOpen] = useState(false)
+  const headerRef = useRef<HTMLElement>(null)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const firstNavLinkRef = useRef<HTMLAnchorElement>(null)
   const location = useLocation()
   const route = location.pathname.replace(/\/+$/, '') || '/'
   const [searchParams] = useSearchParams()
@@ -53,12 +67,37 @@ function App() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
+        setMenu(false)
         setCmdOpen((prev) => !prev)
       }
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [])
+
+  useEffect(() => {
+    if (!menu) return
+
+    firstNavLinkRef.current?.focus()
+    const dismissOutside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) {
+        setMenu(false)
+      }
+    }
+    const dismissOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenu(false)
+        menuButtonRef.current?.focus()
+      }
+    }
+
+    document.addEventListener('pointerdown', dismissOutside)
+    document.addEventListener('keydown', dismissOnEscape)
+    return () => {
+      document.removeEventListener('pointerdown', dismissOutside)
+      document.removeEventListener('keydown', dismissOnEscape)
+    }
+  }, [menu])
 
   // Scroll to top on route change
   useEffect(() => {
@@ -157,37 +196,45 @@ function App() {
   return (
     <ToastProvider>
       <div className="app-shell">
-        <header className="site-header">
+        <header ref={headerRef} className="site-header">
           <div className="header-inner">
-            <Link to="/" className="brand">
-              <span className="brand-mark"><Sparkles size={18} /></span>
-              tool<span>nest</span>
+            <Link to="/" className="brand" aria-label="ToolNest home" onClick={() => setMenu(false)}>
+              <span className="brand-mark" aria-hidden="true"><Sparkles size={18} /></span>
+              <span className="brand-wordmark">tool<span>nest</span></span>
             </Link>
-            <nav className={`main-nav ${menu ? 'open' : ''}`}>
-              <Link to="/">All Tools</Link>
-              <Link to="/tools/image-to-text">Image to Text</Link>
-              <Link to="/category/pdf-tools">PDF Tools</Link>
-              <Link to="/category/text-tools">Text Tools</Link>
-              <Link to="/pakistan">Pakistan</Link>
-              <Link to="/popular">Popular</Link>
-              <Link to="/blog">Blog</Link>
-              <Link to="/about">About</Link>
+            <nav id="primary-navigation" aria-label="Main navigation" className={`main-nav${menu ? ' open' : ''}`}>
+              {primaryLinks.map(({ to, label }, index) => (
+                <NavLink key={to} to={to} end={to === '/'} ref={index === 0 ? firstNavLinkRef : undefined} onClick={() => setMenu(false)}>
+                  {label}
+                </NavLink>
+              ))}
             </nav>
             <div className="header-actions">
               <button
                 type="button"
                 className="header-search-btn"
-                onClick={() => setCmdOpen(true)}
+                onClick={() => {
+                  setMenu(false)
+                  setCmdOpen(true)
+                }}
                 aria-label="Search tools"
               >
                 <Search size={18} />
                 <span>Search tools...</span>
                 <kbd>⌘ K</kbd>
               </button>
-              <button className="icon-btn" onClick={() => setDark(!dark)} aria-label="Toggle theme">
+              <button type="button" className="icon-btn" onClick={() => setDark(!dark)} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
                 {dark ? <Sun size={19} /> : <Moon size={19} />}
               </button>
-              <button className="icon-btn menu-btn" onClick={() => setMenu(!menu)} aria-label="Menu">
+              <button
+                ref={menuButtonRef}
+                type="button"
+                className="icon-btn menu-btn"
+                onClick={() => setMenu((open) => !open)}
+                aria-label={menu ? 'Close menu' : 'Open menu'}
+                aria-expanded={menu}
+                aria-controls="primary-navigation"
+              >
                 {menu ? <X size={22} /> : <Menu size={22} />}
               </button>
             </div>
