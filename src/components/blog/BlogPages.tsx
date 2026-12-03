@@ -28,7 +28,7 @@ export function BlogIndexPage() {
         <div className="eyebrow">THE TOOLNEST BLOG</div>
         <h1>Practical guides for your digital work</h1>
         <p>
-          Helpful, researched articles on AI, PDFs, developer tools, Pakistan telecom, technology,
+          Helpful, researched articles on AI, PDFs, developer tools, technology,
           and online work.
         </p>
       </div>

@@ -1,7 +1,6 @@
 export const BLOG_CATEGORIES = [
   'AI Tools',
   'PDF Tools',
-  'Pakistan Telecom',
   'Developer Tools',
   'Technology News',
   'Online Earning',

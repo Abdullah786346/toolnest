@@ -10,10 +10,6 @@
     {"src": "^/(popular|about|contact|privacy|terms|disclaimer|sitemap|search)$", "dest": "/$1/index.html", "check": true},
     {"src": "^/category/([^/]+)$", "dest": "/category/$1/index.html", "check": true},
     {"src": "^/tools/([^/]+)$", "dest": "/tools/$1/index.html", "check": true},
-    {"src": "^/pakistan$", "dest": "/pakistan/index.html", "check": true},
-    {"src": "^/pakistan/(telenor|jazz|zong|ufone)$", "dest": "/pakistan/$1/index.html", "check": true},
-    {"src": "^/pakistan/telenor/quiz-today$", "dest": "/pakistan/telenor/quiz-today/index.html", "check": true},
-    {"src": "^/pakistan/(telenor|jazz|zong|ufone)/(balance-check|internet-mb-check|number-check|package-information|app-guides|codes|internet-settings|customer-support)$", "dest": "/pakistan/$1/$2/index.html", "check": true},
     {"handle": "error"},
     {"src": "^/.*$", "dest": "/404.html", "status": 404}
   ]

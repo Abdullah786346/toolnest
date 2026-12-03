@@ -9,7 +9,6 @@ export const MAX_ARTICLE_WORDS = 1200
 export const BLOG_CATEGORIES = [
   'AI Tools',
   'PDF Tools',
-  'Pakistan Telecom',
   'Developer Tools',
   'Technology News',
   'Online Earning',
@@ -29,7 +28,6 @@ const internalLinks = [
   { label: 'UUID Generator', href: '/tools/uuid-generator' },
   { label: 'Developer Tools', href: '/category/developer-tools' },
   { label: 'PDF Tools', href: '/category/pdf-tools' },
-  { label: 'Pakistan telecom guides', href: '/pakistan' },
 ]
 const allowedInternalLinks = new Map(internalLinks.map((item) => [item.href, item.label]))
 

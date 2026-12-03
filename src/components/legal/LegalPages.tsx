@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Mail, Shield, CheckCircle, Send, Globe, ShieldCheck, HelpCircle, FileText, Smartphone } from 'lucide-react'
+import { Mail, Shield, CheckCircle, Send, Globe, ShieldCheck, HelpCircle, FileText } from 'lucide-react'
 import { tools, categories } from '../../data'
 import { blogPosts } from '../../data/blog'
-import { PROVIDERS, GUIDE_TYPES } from '../../data/pakistanGuidesData'
 import { useToast } from '../common/Toast'
 
 export function ContactPage() {
@@ -109,8 +108,7 @@ export function ContactPage() {
                   <option value="General Feedback">General Feedback</option>
                   <option value="Bug Report">Bug Report</option>
                   <option value="Feature Suggestion">Feature Suggestion</option>
-                  <option value="Telecom Guide Correction">Telecom Guide Correction</option>
-                  <option value="AdSense / Partnership Inquiry">AdSense / Partnership Inquiry</option>
+                    <option value="AdSense / Partnership Inquiry">AdSense / Partnership Inquiry</option>
                 </select>
               </div>
 
@@ -210,7 +208,7 @@ export function AboutPage() {
         <div className="eyebrow">ABOUT TOOLNEST</div>
         <h1>Fast, Private & Essential Online Utilities</h1>
         <p>
-          KaamKit is an independent digital toolbox providing high-performance browser utilities and verified Pakistan telecom guides with privacy at its core.
+          KaamKit is an independent digital toolbox providing high-performance browser utilities with privacy at its core.
         </p>
       </div>
 
@@ -242,11 +240,6 @@ export function AboutPage() {
             <p>No subscriptions, no hidden limits, no mandatory account registration, and no paywalls.</p>
           </div>
         </div>
-
-        <h2>Pakistan Utility & Telecom Guides</h2>
-        <p>
-          In addition to web utilities, KaamKit maintains verified, easy-to-read guides for checking mobile account balances, internet MBs, SIM numbers, USSD codes, and package information across Pakistan&apos;s major telecom providers: Telenor, Jazz, Zong, and Ufone.
-        </p>
 
         <h2>Contact & Feedback</h2>
         <p>
@@ -315,17 +308,7 @@ export function DisclaimerPage() {
       </div>
 
       <div className="article-content">
-        <h2>1. Telecom Information Disclaimer</h2>
-        <p>
-          KaamKit is an independent website and is <strong>not affiliated, associated, authorized, endorsed by, or in any way officially connected with Telenor Pakistan, Jazz (Mobilink), Zong (CMPak), or Ufone (PTML)</strong>. All product and company names, logos, and trademarks are the property of their respective holders.
-        </p>
-
-        <h2>2. Accuracy of Information</h2>
-        <p>
-          While we make every effort to ensure USSD codes, package details, and telecom guides are accurate and up-to-date, telecom operators frequently update codes, tax rates, and package terms. Please verify final terms with your provider&apos;s official app or customer helpline.
-        </p>
-
-        <h2>3. Tool Output Disclaimer</h2>
+        <h2>Tool Output Disclaimer</h2>
         <p>
           Converters and formatters are provided for convenience. Users should verify important results before relying on them.
         </p>
@@ -346,7 +329,7 @@ export function SitemapPage() {
         <div className="eyebrow">SITE OVERVIEW</div>
         <h1>KaamKit HTML Sitemap</h1>
         <p>
-          Explore all online tools, converter utilities, calculator tools, developer tools, and Pakistan telecom guides.
+          Browse KaamKit’s tools, categories, and blog articles.
         </p>
       </div>
 
@@ -368,7 +351,7 @@ export function SitemapPage() {
           <h2><Globe size={20} className="text-emerald" /> Tool Categories ({categories.length})</h2>
           <div className="sitemap-links-grid">
             {categories.map((c) => (
-              <Link to={c.slug === 'pakistan' ? '/pakistan' : `/category/${c.slug}`} key={c.slug}>
+              <Link to={`/category/${c.slug}`} key={c.slug}>
                 {c.name}
               </Link>
             ))}
@@ -383,21 +366,6 @@ export function SitemapPage() {
                 {t.name}
               </Link>
             ))}
-          </div>
-        </div>
-
-        <div className="sitemap-card">
-          <h2><Smartphone size={20} className="text-emerald" /> Pakistan Telecom Guides</h2>
-          <div className="sitemap-links-grid">
-            <Link to="/pakistan" style={{ fontWeight: 600 }}>All Pakistan Guides</Link>
-            <Link to="/pakistan/telenor/quiz-today" style={{ fontWeight: 600 }}>My Telenor Quiz Today</Link>
-            {PROVIDERS.flatMap((p) =>
-              GUIDE_TYPES.map((g) => (
-                <Link to={`/pakistan/${p.slug}/${g.slug}`} key={`${p.slug}-${g.slug}`}>
-                  {p.name} {g.name}
-                </Link>
-              ))
-            )}
           </div>
         </div>
 

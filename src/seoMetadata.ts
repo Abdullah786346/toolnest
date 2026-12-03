@@ -1,6 +1,5 @@
 import { categories, tools } from './data'
 import { getToolFaqs } from './data/toolFaqs'
-import { getGuideDetail } from './data/pakistanGuidesData'
 import { getBlogPost } from './data/blog'
 import { publicPaths, SITE_URL } from './siteRoutes'
 const toolBySlug = (slug: string) => tools.find((item) => item.slug === slug)
@@ -12,13 +11,11 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
   const isBlogIndex = route === '/blog'
   const isBlogArticle = parts[0] === 'blog' && parts.length === 2
   const category = parts[0] === 'category' ? categories.find((item) => item.slug === parts[1]) : null
-  const isPakistanSpecificGuide = parts[0] === 'pakistan' && parts.length === 3
-  const isTelenorQuiz = route === '/pakistan/telenor/quiz-today'
   const isImageToText = currentTool?.slug === 'image-to-text'
   const isSearchRoute = route === '/search' || Boolean(searchQueryParam)
 
-  let title = 'KaamKit | Free Online Tools & Pakistan Utility Guides'
-  let description = 'Free online image, PDF, text, and developer tools, plus Pakistan utility guides for telecom services.'
+  let title = 'KaamKit | Free Online Tools for Images, PDF, Text & Code'
+  let description = 'Free online image, PDF, text, and developer tools.'
   let keywords = 'free online tools, image to text, image compressor, pdf compressor, pdf merger, jpg to pdf, word counter, text sorter, json formatter, json validator'
 
   if (!publicPaths.has(route)) {
@@ -27,7 +24,7 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
   } else if (isSearchRoute) {
     title = searchQueryParam ? `Search Results for "${searchQueryParam}" | KaamKit` : 'All Tools | KaamKit'
     description = searchQueryParam
-      ? `Find free online tools and Pakistan utility guides matching "${searchQueryParam}" on KaamKit.`
+      ? `Find free online tools matching "${searchQueryParam}" on KaamKit.`
       : 'Browse all KaamKit tools for images, PDFs, text, and code.'
   } else if (isImageToText) {
     title = 'Image to Text Converter Online Free - Extract Text from Image | KaamKit'
@@ -42,31 +39,20 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
     keywords = currentBlogPost.tags.join(', ')
   } else if (isBlogIndex) {
     title = 'KaamKit Blog | Practical AI, PDF & Technology Guides'
-    description = 'Research-backed, practical guides on AI tools, PDFs, Pakistan telecom, developer tools, technology, and online work.'
-    keywords = 'KaamKit blog, AI tools, PDF tools, Pakistan telecom, developer tools, technology guides'
+    description = 'Research-backed, practical guides on AI tools, PDFs, developer tools, technology, and online work.'
+    keywords = 'KaamKit blog, AI tools, PDF tools, developer tools, technology guides'
   } else if (isBlogArticle) {
     title = 'Article Not Found | KaamKit Blog'
     description = 'This KaamKit blog article could not be found.'
   } else if (category) {
     title = `${category.name} | Free Online Tools | KaamKit`
     description = `Browse free ${category.name.toLowerCase()} for fast, practical work online. Private, browser-based tools with no registration required.`
-  } else if (isTelenorQuiz) {
-    title = 'How to Play the My Telenor Daily Quiz | KaamKit'
-    description = 'Learn where to find the daily quiz in the My Telenor app, how to play and how to check available rewards.'
-  } else if (isPakistanSpecificGuide) {
-    const guideObj = getGuideDetail(parts[1], parts[2] || 'balance-check')
-    title = guideObj.seoTitle
-    description = guideObj.seoDescription
-  } else if (parts[0] === 'pakistan') {
-    const providerName = parts[1] ? parts[1].toUpperCase() : 'Pakistan'
-    title = `${providerName} Telecom Utility Guides | KaamKit`
-    description = `Useful telecom guides for ${providerName} balance checks, internet MBs, SIM ownership, and USSD codes.`
   } else if (route === '/popular') {
     title = 'Popular Free Online Tools | KaamKit'
     description = 'Explore popular free online tools for images, text, PDFs, and developer tasks.'
   } else if (route === '/about') {
     title = 'About KaamKit - Fast, Private Online Utilities'
-    description = 'KaamKit is an independent digital toolbox providing high-performance browser utilities and verified Pakistan telecom guides.'
+    description = 'KaamKit is an independent digital toolbox providing high-performance browser utilities.'
   } else if (route === '/contact') {
     title = 'Contact KaamKit - Support & Feedback'
     description = 'Contact KaamKit team for feedback, feature suggestions, bug reports, or partnership inquiries.'
@@ -77,25 +63,20 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
     title = 'Terms of Service | KaamKit'
     description = 'Terms of Service governing the use of KaamKit free online tools and utility guides.'
   } else if (route === '/disclaimer') {
-    title = 'Legal & Telecom Disclaimer | KaamKit'
-    description = 'KaamKit legal disclaimer regarding telecom guides and browser-based utility tools.'
+    title = 'Disclaimer | KaamKit'
+    description = 'KaamKit legal disclaimer for browser-based tools.'
   } else if (route === '/sitemap') {
     title = 'HTML Sitemap | KaamKit'
-    description = 'Browse all free online tools, categories, and Pakistan utility guides on KaamKit.'
+    description = 'Browse all free online tools, categories, and blog articles on KaamKit.'
   }
 
-  return { title, description, keywords, currentTool, currentBlogPost, isBlogIndex, isTelenorQuiz }
+  return { title, description, keywords, currentTool, currentBlogPost, isBlogIndex }
 }
 
 export function getPageStructuredData(route: string, searchQueryParam = '') {
-  const { title, description, currentTool, currentBlogPost, isBlogIndex, isTelenorQuiz } =
+  const { title, description, currentTool, currentBlogPost, isBlogIndex } =
     getPageMetadata(route, searchQueryParam)
-  const faqEntries = isTelenorQuiz
-    ? [
-        { question: 'How do I find the My Telenor daily quiz?', answer: 'Open the official My Telenor app, sign in with your Telenor number, then look for Play and Win or Test Your Skills.' },
-        { question: 'Are these answers guaranteed by Telenor?', answer: 'Questions change daily. The example is from 3 October 2026. Check the current questions in the official app.' },
-      ]
-    : currentTool
+  const faqEntries = currentTool
     ? getToolFaqs(currentTool)
     : currentBlogPost
     ? currentBlogPost.faqs
