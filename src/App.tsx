@@ -434,6 +434,19 @@ function Home() {
 
   return (
     <>
+      <section className="hero tool-hero" aria-label="Featured tools">
+        <div className="hero-grid" aria-hidden="true" />
+        <nav className="hero-tools" aria-label="Quick access tools">
+          {heroTools.map(({ slug, name, icon: Icon }) => (
+            <Link className="hero-tool" key={slug} to={`/tools/${slug}`}>
+              <span className="hero-tool-icon" aria-hidden="true"><Icon size={18} /></span>
+              <span>{slug === 'image-to-text' ? 'Image to Text' : name}</span>
+              <ArrowRight className="hero-tool-arrow" size={15} aria-hidden="true" />
+            </Link>
+          ))}
+        </nav>
+      </section>
+
       <section className="hero">
         <div className="hero-grid" />
         <div className="eyebrow">
@@ -474,16 +487,6 @@ function Home() {
             </div>
           )}
         </form>
-
-        <nav className="hero-tools" aria-label="Quick access tools">
-          {heroTools.map(({ slug, name, icon: Icon }) => (
-            <Link className="hero-tool" key={slug} to={`/tools/${slug}`}>
-              <span className="hero-tool-icon" aria-hidden="true"><Icon size={18} /></span>
-              <span>{slug === 'image-to-text' ? 'Image to Text' : name}</span>
-              <ArrowRight className="hero-tool-arrow" size={15} aria-hidden="true" />
-            </Link>
-          ))}
-        </nav>
 
         <div className="hero-trust">
           <span><Check size={16} /> 100% Free & Unlimited</span>
