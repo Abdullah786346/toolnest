@@ -80,26 +80,35 @@ main {
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  color: var(--ink);
   font-size: 22px;
   font-weight: 800;
-  letter-spacing: -0.8px;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
   white-space: nowrap;
-  display: flex;
-  align-items: center;
-  flex: none;
 }
 
-.brand-wordmark > span {
-  color: var(--green);
+.brand-icon {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  overflow: hidden;
 }
 
 .brand-mark {
-  width: 36px;
-  height: 36px;
-  margin-inline-end: -0.22em;
-  flex: none;
-  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 142%;
+  height: 142%;
+  max-width: none;
   object-fit: contain;
+  transform: translate(-50%, -50%);
 }
 
 .main-nav {
@@ -3269,7 +3278,7 @@ footer {
 
 @media (max-width: 540px) {
   .brand { font-size: 20px; }
-  .brand-mark { width: 30px; height: 30px; }
+  .brand-icon { width: 30px; height: 30px; }
   .header-actions { gap: 4px; }
   .header-search-btn { width: 44px; justify-content: center; padding: 0; }
   .header-search-btn :is(span, kbd) { display: none; }

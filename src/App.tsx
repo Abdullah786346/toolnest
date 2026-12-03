@@ -613,8 +613,10 @@ function NotFound() {
 function BrandLink({ onClick }: { onClick?: () => void }) {
   return (
     <Link to="/" className="brand" aria-label="AiloTools home" onClick={onClick}>
-      <img className="brand-mark" src="/Glossy%20Gradient%20A%20Icon%20with%20Sparkle.png" alt="" width={36} height={36} />
-      <span className="brand-wordmark">Ailo<span>Tools</span></span>
+      <span className="brand-icon" aria-hidden="true">
+        <img className="brand-mark" src="/Glossy%20Gradient%20A%20Icon%20with%20Sparkle.png" alt="" width={36} height={36} />
+      </span>
+      <span>AiloTools</span>
     </Link>
   )
 }
