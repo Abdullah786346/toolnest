@@ -22,7 +22,6 @@ const primaryLinks = [
   { to: '/tools/image-to-text', label: 'Image to Text' },
   { to: '/category/pdf-tools', label: 'PDF Tools' },
   { to: '/category/text-tools', label: 'Text Tools' },
-  { to: '/pakistan', label: 'Pakistan' },
   { to: '/popular', label: 'Popular' },
   { to: '/blog', label: 'Blog' },
   { to: '/about', label: 'About' },
