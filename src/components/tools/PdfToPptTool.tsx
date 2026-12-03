@@ -95,7 +95,7 @@ export function PdfToPptTool() {
           bullets: [
             'Ready to deliver directly to your audience',
             'Add animations, transitions, and audio in your desktop editor',
-            'Generated instantly with ToolNest PDF to PPT Converter',
+            'Generated instantly with KaamKit PDF to PPT Converter',
           ],
         },
       ]
@@ -327,7 +327,7 @@ export function PdfToPptTool() {
             </ul>
 
             <div className="slide-canvas-footer">
-              <span>ToolNest PDF to PPT Converter</span>
+              <span>KaamKit PDF to PPT Converter</span>
               <span>
                 Slide {activeSlideIndex + 1} of {slides.length}
               </span>

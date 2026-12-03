@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
-import { ArrowRight, ChevronDown, FileSearch, Menu, Moon, Search, ShieldCheck, Sparkles, Sun, X, Smartphone } from 'lucide-react'
+import { ArrowRight, ChevronDown, FileSearch, Menu, Moon, Search, ShieldCheck, Sun, X, Smartphone } from 'lucide-react'
 import { categories, providers, tools, type Tool } from './data'
 import { PROVIDERS, GUIDE_TYPES } from './data/pakistanGuidesData'
 import { ToolDispatcher } from './components/tools/ToolDispatcher'
@@ -198,10 +198,7 @@ function App() {
       <div className="app-shell">
         <header ref={headerRef} className="site-header">
           <div className="header-inner">
-            <Link to="/" className="brand" aria-label="ToolNest home" onClick={() => setMenu(false)}>
-              <span className="brand-mark" aria-hidden="true"><Sparkles size={18} /></span>
-              <span className="brand-wordmark">tool<span>nest</span></span>
-            </Link>
+            <BrandLink onClick={() => setMenu(false)} />
             <nav id="primary-navigation" aria-label="Main navigation" className={`main-nav${menu ? ' open' : ''}`}>
               {primaryLinks.map(({ to, label }, index) => (
                 <NavLink key={to} to={to} end={to === '/'} ref={index === 0 ? firstNavLinkRef : undefined} onClick={() => setMenu(false)}>
@@ -508,9 +505,9 @@ function Home() {
       <section className="section">
         <SectionHeading eyebrow="GOOD TO KNOW" title="Frequently asked questions" />
         <FAQ items={[
-          ['Are ToolNest tools really 100% free?', 'Yes. Every tool on ToolNest is free to use with no limits, hidden paywalls, or subscriptions.'],
+          ['Are KaamKit tools really 100% free?', 'Yes. Every tool on KaamKit is free to use with no limits, hidden paywalls, or subscriptions.'],
           ['Do you upload my PDF or private files to any server?', 'No. Our browser-based tools process documents and images locally on your device for complete privacy.'],
-          ['Can I extract text from images on my mobile phone?', 'Yes. ToolNest works seamlessly on modern mobile and desktop browsers including Chrome, Safari, and Edge.']
+          ['Can I extract text from images on my mobile phone?', 'Yes. KaamKit works seamlessly on modern mobile and desktop browsers including Chrome, Safari, and Edge.']
         ]} />
       </section>
     </>
@@ -793,7 +790,7 @@ function TelenorQuizPage() {
           <div>
             <strong>Independent guide</strong>
             <p>
-              ToolNest is not affiliated with Telenor Pakistan. Questions, answers, and rewards can change, so verify them in the My Telenor app before submitting.
+              KaamKit is not affiliated with Telenor Pakistan. Questions, answers, and rewards can change, so verify them in the My Telenor app before submitting.
             </p>
           </div>
         </div>
@@ -848,7 +845,7 @@ function TelenorQuizPage() {
             ['Can non-Telenor users take part?', 'Eligibility is controlled by Telenor and may vary based on your SIM status and account setup.'],
             ['How many times can I play per day?', 'The quiz is usually available once per day, but the app may refresh or update the questions on a schedule.'],
             ['Where can I find today&apos;s Telenor question answer?', 'You can usually find it in the My Telenor app under Play and Win or Test Your Skills,.'],
-            ['Is ToolNest affiliated with Telenor?', 'No. ToolNest is an independent informational website and is not endorsed or sponsored by Telenor Pakistan.']
+            ['Is KaamKit affiliated with Telenor?', 'No. KaamKit is an independent informational website and is not endorsed or sponsored by Telenor Pakistan.']
           ]}
         />
       </div>
@@ -879,14 +876,21 @@ function NotFound() {
   )
 }
 
+function BrandLink({ onClick }: { onClick?: () => void }) {
+  return (
+    <Link to="/" className="brand" aria-label="KaamKit home" onClick={onClick}>
+      <img className="brand-mark" src="/kaamkit-mark.png" alt="" width={36} height={36} />
+      <span className="brand-wordmark">Kaam<span>Kit</span></span>
+    </Link>
+  )
+}
+
 function Footer() {
   return (
     <footer>
       <div className="footer-inner">
         <div>
-          <Link to="/" className="brand">
-            tool<span>nest</span>
-          </Link>
+          <BrandLink />
           <p>
             Fast, private, and free online utilities for modern workflows.<br />
             Transform documents, compress images, and calculate instantly.
@@ -919,7 +923,7 @@ function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© 2026 ToolNest. Built for real work. All rights reserved.</span>
+        <span>© 2026 KaamKit. Built for real work. All rights reserved.</span>
         <span>Runs 100% locally in your browser.</span>
       </div>
     </footer>

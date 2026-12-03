@@ -17,39 +17,39 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
   const isImageToText = currentTool?.slug === 'image-to-text'
   const isSearchRoute = route === '/search' || Boolean(searchQueryParam)
 
-  let title = 'ToolNest | Free Online Tools & Pakistan Utility Guides'
+  let title = 'KaamKit | Free Online Tools & Pakistan Utility Guides'
   let description = 'Free online image, PDF, text, and developer tools, plus Pakistan utility guides for telecom services.'
   let keywords = 'free online tools, image to text, image compressor, pdf compressor, pdf merger, jpg to pdf, word counter, text sorter, json formatter, json validator'
 
   if (!publicPaths.has(route)) {
-    title = 'Page Not Found | ToolNest'
-    description = 'This ToolNest page could not be found.'
+    title = 'Page Not Found | KaamKit'
+    description = 'This KaamKit page could not be found.'
   } else if (isSearchRoute) {
-    title = `Search Results for "${searchQueryParam}" | ToolNest`
-    description = `Find free online tools and Pakistan utility guides matching "${searchQueryParam}" on ToolNest.`
+    title = `Search Results for "${searchQueryParam}" | KaamKit`
+    description = `Find free online tools and Pakistan utility guides matching "${searchQueryParam}" on KaamKit.`
   } else if (isImageToText) {
-    title = 'Image to Text Converter Online Free - Extract Text from Image | ToolNest'
-    description = 'Convert image to text online for free with ToolNest. Extract English text from JPG, PNG, and WebP images in your browser. 100% free OCR tool with no signup required.'
+    title = 'Image to Text Converter Online Free - Extract Text from Image | KaamKit'
+    description = 'Convert image to text online for free with KaamKit. Extract English text from JPG, PNG, and WebP images in your browser. 100% free OCR tool with no signup required.'
     keywords = 'image to text, image to text converter, image to text converter online free, extract text from image, ocr online, picture to text, photo to text'
   } else if (currentTool) {
     title = currentTool.seoTitle
     description = currentTool.seoDescription
   } else if (currentBlogPost) {
-    title = `${currentBlogPost.title} | ToolNest Blog`
+    title = `${currentBlogPost.title} | KaamKit Blog`
     description = currentBlogPost.metaDescription
     keywords = currentBlogPost.tags.join(', ')
   } else if (isBlogIndex) {
-    title = 'ToolNest Blog | Practical AI, PDF & Technology Guides'
+    title = 'KaamKit Blog | Practical AI, PDF & Technology Guides'
     description = 'Research-backed, practical guides on AI tools, PDFs, Pakistan telecom, developer tools, technology, and online work.'
-    keywords = 'ToolNest blog, AI tools, PDF tools, Pakistan telecom, developer tools, technology guides'
+    keywords = 'KaamKit blog, AI tools, PDF tools, Pakistan telecom, developer tools, technology guides'
   } else if (isBlogArticle) {
-    title = 'Article Not Found | ToolNest Blog'
-    description = 'This ToolNest blog article could not be found.'
+    title = 'Article Not Found | KaamKit Blog'
+    description = 'This KaamKit blog article could not be found.'
   } else if (category) {
-    title = `${category.name} | Free Online Tools | ToolNest`
+    title = `${category.name} | Free Online Tools | KaamKit`
     description = `Browse free ${category.name.toLowerCase()} for fast, practical work online. Private, browser-based tools with no registration required.`
   } else if (isTelenorQuiz) {
-    title = 'How to Play the My Telenor Daily Quiz | ToolNest'
+    title = 'How to Play the My Telenor Daily Quiz | KaamKit'
     description = 'Learn where to find the daily quiz in the My Telenor app, how to play and how to check available rewards.'
   } else if (isPakistanSpecificGuide) {
     const guideObj = getGuideDetail(parts[1], parts[2] || 'balance-check')
@@ -57,29 +57,29 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
     description = guideObj.seoDescription
   } else if (parts[0] === 'pakistan') {
     const providerName = parts[1] ? parts[1].toUpperCase() : 'Pakistan'
-    title = `${providerName} Telecom Utility Guides | ToolNest`
+    title = `${providerName} Telecom Utility Guides | KaamKit`
     description = `Useful telecom guides for ${providerName} balance checks, internet MBs, SIM ownership, and USSD codes.`
   } else if (route === '/popular') {
-    title = 'Popular Free Online Tools | ToolNest'
+    title = 'Popular Free Online Tools | KaamKit'
     description = 'Explore popular free online tools for images, text, PDFs, and developer tasks.'
   } else if (route === '/about') {
-    title = 'About ToolNest - Fast, Private Online Utilities'
-    description = 'ToolNest is an independent digital toolbox providing high-performance browser utilities and verified Pakistan telecom guides.'
+    title = 'About KaamKit - Fast, Private Online Utilities'
+    description = 'KaamKit is an independent digital toolbox providing high-performance browser utilities and verified Pakistan telecom guides.'
   } else if (route === '/contact') {
-    title = 'Contact ToolNest - Support & Feedback'
-    description = 'Contact ToolNest team for feedback, feature suggestions, bug reports, or partnership inquiries.'
+    title = 'Contact KaamKit - Support & Feedback'
+    description = 'Contact KaamKit team for feedback, feature suggestions, bug reports, or partnership inquiries.'
   } else if (route === '/privacy') {
-    title = 'Privacy Policy | ToolNest'
-    description = 'ToolNest Privacy Policy. Learn about our browser local storage privacy model and Google AdSense cookie guidelines.'
+    title = 'Privacy Policy | KaamKit'
+    description = 'KaamKit Privacy Policy. Learn about our browser local storage privacy model and Google AdSense cookie guidelines.'
   } else if (route === '/terms') {
-    title = 'Terms of Service | ToolNest'
-    description = 'Terms of Service governing the use of ToolNest free online tools and utility guides.'
+    title = 'Terms of Service | KaamKit'
+    description = 'Terms of Service governing the use of KaamKit free online tools and utility guides.'
   } else if (route === '/disclaimer') {
-    title = 'Legal & Telecom Disclaimer | ToolNest'
-    description = 'ToolNest legal disclaimer regarding telecom guides and browser-based utility tools.'
+    title = 'Legal & Telecom Disclaimer | KaamKit'
+    description = 'KaamKit legal disclaimer regarding telecom guides and browser-based utility tools.'
   } else if (route === '/sitemap') {
-    title = 'HTML Sitemap | ToolNest'
-    description = 'Browse all free online tools, categories, and Pakistan utility guides on ToolNest.'
+    title = 'HTML Sitemap | KaamKit'
+    description = 'Browse all free online tools, categories, and Pakistan utility guides on KaamKit.'
   }
 
   return { title, description, keywords, currentTool, currentBlogPost, isBlogIndex, isTelenorQuiz }
@@ -98,8 +98,8 @@ export function getPageStructuredData(route: string, searchQueryParam = '') {
     : currentBlogPost
     ? currentBlogPost.faqs
     : [
-        { question: 'Are the tools on ToolNest free?', answer: 'Yes. ToolNest offers 100% free online tools without subscription fees.' },
-        { question: 'Does ToolNest require an account or registration?', answer: 'No. Every tool is available immediately without signing in.' },
+        { question: 'Are the tools on KaamKit free?', answer: 'Yes. KaamKit offers 100% free online tools without subscription fees.' },
+        { question: 'Does KaamKit require an account or registration?', answer: 'No. Every tool is available immediately without signing in.' },
       ]
 
   return {
@@ -107,8 +107,8 @@ export function getPageStructuredData(route: string, searchQueryParam = '') {
     '@graph': [
       {
         '@type': 'WebSite',
-        name: 'ToolNest',
-        alternateName: 'Online ToolNest',
+        name: 'KaamKit',
+        alternateName: 'ToolNest',
         url: `${SITE_URL}/`,
         description: 'Free online tools for image, PDF, text, and developer tasks',
         potentialAction: {
@@ -118,7 +118,7 @@ export function getPageStructuredData(route: string, searchQueryParam = '') {
         },
         publisher: {
           '@type': 'Organization',
-          name: 'ToolNest',
+          name: 'KaamKit',
           url: `${SITE_URL}/`,
         },
       },
@@ -135,7 +135,7 @@ export function getPageStructuredData(route: string, searchQueryParam = '') {
         url: `${SITE_URL}${route}`,
         description,
         inLanguage: 'en',
-        isPartOf: { '@type': 'WebSite', name: 'ToolNest', url: `${SITE_URL}/` },
+        isPartOf: { '@type': 'WebSite', name: 'KaamKit', url: `${SITE_URL}/` },
         ...(currentBlogPost
           ? {
               datePublished: currentBlogPost.publishedAt,
@@ -148,8 +148,8 @@ export function getPageStructuredData(route: string, searchQueryParam = '') {
                 .trim()
                 .split(/\s+/)
                 .filter(Boolean).length,
-              author: { '@type': 'Organization', name: 'ToolNest Editorial Team' },
-              publisher: { '@type': 'Organization', name: 'ToolNest', url: `${SITE_URL}/` },
+              author: { '@type': 'Organization', name: 'KaamKit Editorial Team' },
+              publisher: { '@type': 'Organization', name: 'KaamKit', url: `${SITE_URL}/` },
               mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}${route}` },
             }
           : {}),

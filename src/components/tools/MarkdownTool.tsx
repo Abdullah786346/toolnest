@@ -3,7 +3,7 @@ import { Copy, Eye, Code, Download } from 'lucide-react'
 import { useToast } from '../common/Toast'
 
 export function MarkdownTool() {
-  const [markdown, setMarkdown] = useState(`# Welcome to ToolNest Markdown Editor
+  const [markdown, setMarkdown] = useState(`# Welcome to KaamKit Markdown Editor
 
 ## Features
 - **Live Markdown Preview**
@@ -16,7 +16,7 @@ export function MarkdownTool() {
 ### Code Example
 \`\`\`javascript
 const greet = (name) => \`Hello, \${name}!\`;
-console.log(greet('ToolNest User'));
+console.log(greet('KaamKit User'));
 \`\`\`
 
 - [x] Create document

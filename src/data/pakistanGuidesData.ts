@@ -322,7 +322,7 @@ export function getGuideDetail(providerSlug: string, guideSlug: string): GuideDe
   const overrideData = RAW_GUIDE_DATA[providerSlug]?.[guideSlug] || {}
 
   const title = `${providerName} ${guideTypeName}: Codes, Steps & Details`
-  const seoTitle = `${providerName} ${guideTypeName} Code - Updated Guide | ToolNest`
+  const seoTitle = `${providerName} ${guideTypeName} Code - Updated Guide | KaamKit`
   const seoDescription = `How to perform ${providerName} ${guideTypeName.toLowerCase()} in Pakistan. Check official USSD codes, SMS methods, app instructions, and FAQs.`
 
   const ussdCode = overrideData.ussdCode || (providerSlug === 'telenor' ? '*444#' : providerSlug === 'jazz' ? '*111#' : providerSlug === 'zong' ? '*222#' : '*124#')

@@ -33,7 +33,7 @@ export function ContactPage() {
 
       <div className="page-intro">
         <div className="eyebrow">GET IN TOUCH</div>
-        <h1>Contact ToolNest</h1>
+        <h1>Contact KaamKit</h1>
         <p>
           Have questions, bug reports, feature requests, or business inquiries? We would love to hear from you.
         </p>
@@ -60,7 +60,7 @@ export function ContactPage() {
             <div className="contact-success-state">
               <CheckCircle size={48} className="text-emerald" style={{ margin: 'auto' }} />
               <h2>Message Sent!</h2>
-              <p>Thank you for reaching out to ToolNest. We have received your inquiry and will respond shortly.</p>
+              <p>Thank you for reaching out to KaamKit. We have received your inquiry and will respond shortly.</p>
               <button
                 type="button"
                 className="button button-primary"
@@ -149,19 +149,19 @@ export function PrivacyPolicyPage() {
         <div className="eyebrow">LAST UPDATED: 2026</div>
         <h1>Privacy Policy</h1>
         <p>
-          At ToolNest (accessible from https://www.onlinetoolnest.tech), one of our main priorities is the privacy of our visitors.
+          At KaamKit (accessible from https://www.onlinetoolnest.tech), one of our main priorities is the privacy of our visitors.
         </p>
       </div>
 
       <div className="article-content">
         <h2>1. Client-Side Processing Privacy Guarantee</h2>
         <p>
-          ToolNest provides web-based productivity tools including PDF utilities, image compressors, text utilities, and code formatters. All file transformations and data processing occur strictly inside your web browser (client-side) using HTML5 APIs, WebAssembly, and JavaScript. <strong>We do not upload, collect, store, or inspect your documents, images, or input text on any server.</strong>
+          KaamKit provides web-based productivity tools including PDF utilities, image compressors, text utilities, and code formatters. All file transformations and data processing occur strictly inside your web browser (client-side) using HTML5 APIs, WebAssembly, and JavaScript. <strong>We do not upload, collect, store, or inspect your documents, images, or input text on any server.</strong>
         </p>
 
         <h2>2. Log Files</h2>
         <p>
-          ToolNest follows a standard procedure of using log files. These files log visitors when they visit websites. All hosting companies do this as part of hosting services&apos; analytics. The information collected by log files includes internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date and time stamp, referring/exit pages, and possibly the number of clicks. These are not linked to any information that is personally identifiable.
+          KaamKit follows a standard procedure of using log files. These files log visitors when they visit websites. All hosting companies do this as part of hosting services&apos; analytics. The information collected by log files includes internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date and time stamp, referring/exit pages, and possibly the number of clicks. These are not linked to any information that is personally identifiable.
         </p>
 
         <h2>3. Google DoubleClick DART Cookie & Third-Party Advertising</h2>
@@ -176,17 +176,17 @@ export function PrivacyPolicyPage() {
 
         <h2>4. Advertising Partners Privacy Policies</h2>
         <p>
-          You may consult this list to find the Privacy Policy for each of the advertising partners of ToolNest. Third-party ad servers or ad networks use technologies like cookies, JavaScript, or Web Beacons that are used in their respective advertisements and links that appear on ToolNest, which are sent directly to users&apos; browsers. They automatically receive your IP address when this occurs. These technologies are used to measure the effectiveness of their advertising campaigns and/or to personalize the advertising content that you see on websites that you visit.
+          You may consult this list to find the Privacy Policy for each of the advertising partners of KaamKit. Third-party ad servers or ad networks use technologies like cookies, JavaScript, or Web Beacons that are used in their respective advertisements and links that appear on KaamKit, which are sent directly to users&apos; browsers. They automatically receive your IP address when this occurs. These technologies are used to measure the effectiveness of their advertising campaigns and/or to personalize the advertising content that you see on websites that you visit.
         </p>
 
         <h2>5. Third Party Privacy Policies</h2>
         <p>
-          ToolNest&apos;s Privacy Policy does not apply to other advertisers or websites. Thus, we are advising you to consult the respective Privacy Policies of these third-party ad servers for more detailed information. It may include their practices and instructions about how to opt-out of certain options.
+          KaamKit&apos;s Privacy Policy does not apply to other advertisers or websites. Thus, we are advising you to consult the respective Privacy Policies of these third-party ad servers for more detailed information. It may include their practices and instructions about how to opt-out of certain options.
         </p>
 
         <h2>6. Children&apos;s Information</h2>
         <p>
-          Another part of our priority is adding protection for children while using the internet. We encourage parents and guardians to observe, participate in, and/or monitor and guide their online activity. ToolNest does not knowingly collect any Personal Identifiable Information from children under the age of 13.
+          Another part of our priority is adding protection for children while using the internet. We encourage parents and guardians to observe, participate in, and/or monitor and guide their online activity. KaamKit does not knowingly collect any Personal Identifiable Information from children under the age of 13.
         </p>
 
         <h2>7. Contact Us</h2>
@@ -203,26 +203,26 @@ export function AboutPage() {
     <div className="page-wrap legal-page">
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         <Link to="/">Home</Link>
-        <span>/ About ToolNest</span>
+        <span>/ About KaamKit</span>
       </nav>
 
       <div className="page-intro">
         <div className="eyebrow">ABOUT TOOLNEST</div>
         <h1>Fast, Private & Essential Online Utilities</h1>
         <p>
-          ToolNest is an independent digital toolbox providing high-performance browser utilities and verified Pakistan telecom guides with privacy at its core.
+          KaamKit is an independent digital toolbox providing high-performance browser utilities and verified Pakistan telecom guides with privacy at its core.
         </p>
       </div>
 
       <div className="article-content">
         <h2>Our Mission</h2>
         <p>
-          In a world crowded with online converters that require paid subscriptions, impose daily quotas, or mandate email sign-ups, ToolNest was built to offer a clean, fast, and free alternative. Every tool on our platform is designed to fulfill everyday tasks—converting PDF to PowerPoint, compressing images, calculating financial parameters, or checking SIM balances—without friction or privacy risks.
+          In a world crowded with online converters that require paid subscriptions, impose daily quotas, or mandate email sign-ups, KaamKit was built to offer a clean, fast, and free alternative. Every tool on our platform is designed to fulfill everyday tasks—converting PDF to PowerPoint, compressing images, calculating financial parameters, or checking SIM balances—without friction or privacy risks.
         </p>
 
         <h2>Client-Side Browser Privacy Architecture</h2>
         <p>
-          We believe your private documents and data should stay private. That is why ToolNest tools process data client-side inside your browser engine using modern JavaScript and WebAssembly standards.
+          We believe your private documents and data should stay private. That is why KaamKit tools process data client-side inside your browser engine using modern JavaScript and WebAssembly standards.
         </p>
 
         <div className="seo-features-grid" style={{ margin: '32px 0' }}>
@@ -245,7 +245,7 @@ export function AboutPage() {
 
         <h2>Pakistan Utility & Telecom Guides</h2>
         <p>
-          In addition to web utilities, ToolNest maintains verified, easy-to-read guides for checking mobile account balances, internet MBs, SIM numbers, USSD codes, and package information across Pakistan&apos;s major telecom providers: Telenor, Jazz, Zong, and Ufone.
+          In addition to web utilities, KaamKit maintains verified, easy-to-read guides for checking mobile account balances, internet MBs, SIM numbers, USSD codes, and package information across Pakistan&apos;s major telecom providers: Telenor, Jazz, Zong, and Ufone.
         </p>
 
         <h2>Contact & Feedback</h2>
@@ -269,7 +269,7 @@ export function TermsPage() {
         <div className="eyebrow">TERMS OF USE</div>
         <h1>Terms of Service</h1>
         <p>
-          By accessing or using ToolNest at https://www.onlinetoolnest.tech, you agree to be bound by these Terms of Service.
+          By accessing or using KaamKit at https://www.onlinetoolnest.tech, you agree to be bound by these Terms of Service.
         </p>
       </div>
 
@@ -281,17 +281,17 @@ export function TermsPage() {
 
         <h2>2. Permitted Use</h2>
         <p>
-          ToolNest provides free online software tools for personal, educational, and commercial productivity. You agree to use the website only for lawful purposes and in a manner that does not infringe upon the rights of others.
+          KaamKit provides free online software tools for personal, educational, and commercial productivity. You agree to use the website only for lawful purposes and in a manner that does not infringe upon the rights of others.
         </p>
 
         <h2>3. Intellectual Property</h2>
         <p>
-          The software code, layout, graphics, text, and branding on ToolNest are protected by intellectual property laws. You may not copy, modify, distribute, or reverse engineer any portion of the site without explicit permission.
+          The software code, layout, graphics, text, and branding on KaamKit are protected by intellectual property laws. You may not copy, modify, distribute, or reverse engineer any portion of the site without explicit permission.
         </p>
 
         <h2>4. Disclaimer of Warranties</h2>
         <p>
-          The tools and information on ToolNest are provided on an &quot;as-is&quot; and &quot;as-available&quot; basis without warranties of any kind, whether express or implied.
+          The tools and information on KaamKit are provided on an &quot;as-is&quot; and &quot;as-available&quot; basis without warranties of any kind, whether express or implied.
         </p>
       </div>
     </div>
@@ -310,14 +310,14 @@ export function DisclaimerPage() {
         <div className="eyebrow">LEGAL DISCLAIMER</div>
         <h1>Disclaimer</h1>
         <p>
-          Information and tools on ToolNest are provided for general informational and productivity purposes.
+          Information and tools on KaamKit are provided for general informational and productivity purposes.
         </p>
       </div>
 
       <div className="article-content">
         <h2>1. Telecom Information Disclaimer</h2>
         <p>
-          ToolNest is an independent website and is <strong>not affiliated, associated, authorized, endorsed by, or in any way officially connected with Telenor Pakistan, Jazz (Mobilink), Zong (CMPak), or Ufone (PTML)</strong>. All product and company names, logos, and trademarks are the property of their respective holders.
+          KaamKit is an independent website and is <strong>not affiliated, associated, authorized, endorsed by, or in any way officially connected with Telenor Pakistan, Jazz (Mobilink), Zong (CMPak), or Ufone (PTML)</strong>. All product and company names, logos, and trademarks are the property of their respective holders.
         </p>
 
         <h2>2. Accuracy of Information</h2>
@@ -344,7 +344,7 @@ export function SitemapPage() {
 
       <div className="page-intro">
         <div className="eyebrow">SITE OVERVIEW</div>
-        <h1>ToolNest HTML Sitemap</h1>
+        <h1>KaamKit HTML Sitemap</h1>
         <p>
           Explore all online tools, converter utilities, calculator tools, developer tools, and Pakistan telecom guides.
         </p>
@@ -402,7 +402,7 @@ export function SitemapPage() {
         </div>
 
         <div className="sitemap-card">
-          <h2><FileText size={20} className="text-emerald" /> ToolNest Blog ({blogPosts.length})</h2>
+          <h2><FileText size={20} className="text-emerald" /> KaamKit Blog ({blogPosts.length})</h2>
           <div className="sitemap-links-grid">
             <Link to="/blog" style={{ fontWeight: 600 }}>All Blog Articles</Link>
             {blogPosts.map((post) => (
