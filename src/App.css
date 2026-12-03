@@ -86,7 +86,6 @@ main {
   white-space: nowrap;
   display: flex;
   align-items: center;
-  gap: 9px;
   flex: none;
 }
 
@@ -97,6 +96,7 @@ main {
 .brand-mark {
   width: 36px;
   height: 36px;
+  margin-inline-end: -0.22em;
   flex: none;
   display: block;
   object-fit: contain;
