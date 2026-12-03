@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
-import { ArrowRight, Check, ChevronDown, FileSearch, Menu, Moon, Search, ShieldCheck, Sparkles, Sun, X, Smartphone } from 'lucide-react'
+import { ArrowRight, ChevronDown, FileSearch, Menu, Moon, Search, ShieldCheck, Sparkles, Sun, X, Smartphone } from 'lucide-react'
 import { categories, providers, tools, type Tool } from './data'
 import { PROVIDERS, GUIDE_TYPES } from './data/pakistanGuidesData'
 import { ToolDispatcher } from './components/tools/ToolDispatcher'
@@ -417,24 +417,10 @@ const heroToolSlugs = new Set(['image-to-text', 'jpg-to-pdf', 'image-compressor'
 const heroTools = tools.filter(({ slug }) => heroToolSlugs.has(slug))
 
 function Home() {
-  const [query, setQuery] = useState('')
-  const navigate = useNavigate()
-
-  const results = useMemo(() => {
-    if (!query) return []
-    return tools.filter((tool) => `${tool.name} ${tool.category}`.toLowerCase().includes(query.toLowerCase())).slice(0, 6)
-  }, [query])
-
-  const handleHeroSearch = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (query.trim()) {
-      navigate(`/?q=${encodeURIComponent(query.trim())}`)
-    }
-  }
-
   return (
     <>
-      <section className="hero tool-hero" aria-label="Featured tools">
+      <section className="hero tool-hero" aria-labelledby="home-title">
+        <h1 className="home-title" id="home-title">Free Online Tools for Images, PDF, Text &amp; Code</h1>
         <div className="hero-grid" aria-hidden="true" />
         <nav className="hero-tools" aria-label="Quick access tools">
           {heroTools.map(({ slug, name, icon: Icon }) => (
@@ -445,54 +431,6 @@ function Home() {
             </Link>
           ))}
         </nav>
-      </section>
-
-      <section className="hero">
-        <div className="hero-grid" />
-        <div className="eyebrow">
-          <span className="live-dot" /> Free online tools · 100% private · No registration required
-        </div>
-        <h1>Free Online Tools for Images, PDF, Text & Code</h1>
-        <p className="hero-copy">
-          Extract text from images, compress files, merge PDFs, count words, and format JSON in seconds. Everything runs privately in your browser.
-        </p>
-
-        <form onSubmit={handleHeroSearch} className="hero-search-wrap">
-          <Search size={22} />
-          <input
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search tools (e.g. Image to Text, Image Compressor, JSON, Jazz Balance)..."
-            aria-label="Search for a tool"
-          />
-          {query && (
-            <button type="button" onClick={() => setQuery('')} aria-label="Clear search">
-              <X size={18} />
-            </button>
-          )}
-          <span className="search-shortcut">⌘ K</span>
-
-          {results.length > 0 && (
-            <div className="search-results">
-              {results.map((tool) => (
-                <Link to={`/tools/${tool.slug}`} key={tool.slug}>
-                  <tool.icon size={18} />
-                  <span>
-                    <strong>{tool.name}</strong>
-                    <small>{tool.category}</small>
-                  </span>
-                  <ArrowRight size={16} />
-                </Link>
-              ))}
-            </div>
-          )}
-        </form>
-
-        <div className="hero-trust">
-          <span><Check size={16} /> 100% Free & Unlimited</span>
-          <span><Check size={16} /> No Email or Account</span>
-          <span><Check size={16} /> Client-Side Privacy</span>
-        </div>
       </section>
 
       {/* Responsive AdSlot */}

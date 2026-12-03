@@ -253,49 +253,9 @@ kbd {
   text-transform: uppercase;
 }
 
-.live-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #3eb57f;
-  margin-right: 8px;
-  box-shadow: 0 0 0 3px color-mix(in srgb, #3eb57f 25%, transparent);
-}
-
-.hero h1 {
-  font-size: clamp(36px, 5.5vw, 68px);
-  letter-spacing: -2.5px;
-  line-height: 1.05;
-  margin: 20px 0 18px;
-  font-weight: 900;
-  max-width: 1000px;
-  margin-left: auto;
-  margin-right: auto;
-  background: linear-gradient(135deg, var(--ink) 0%, var(--green) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-[data-theme='dark'] .hero h1 {
-  background: linear-gradient(135deg, var(--ink) 0%, var(--green) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
 em {
   color: var(--green);
   font-style: normal;
-}
-
-.hero-copy {
-  color: var(--muted);
-  max-width: 680px;
-  margin: auto;
-  line-height: 1.7;
-  font-size: 16px;
 }
 
 .hero-search-wrap {
@@ -347,54 +307,6 @@ em {
   place-items: center;
 }
 
-.search-shortcut {
-  font: 12px 'DM Mono', monospace;
-  color: var(--muted);
-  border: 1px solid var(--line);
-  padding: 4px 8px;
-  border-radius: 5px;
-  flex-shrink: 0;
-}
-
-.search-results {
-  position: absolute;
-  top: 68px;
-  left: 0;
-  right: 0;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  box-shadow: 0 14px 38px #143c3020;
-  overflow: hidden;
-  z-index: 40;
-  max-height: 380px;
-  overflow-y: auto;
-}
-
-.search-results a {
-  padding: 14px 18px;
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  border-bottom: 1px solid var(--line);
-  color: var(--green);
-  font-size: 15px;
-}
-
-.search-results a:last-child {
-  border: 0;
-}
-
-.search-results span {
-  flex: 1;
-  color: var(--ink);
-}
-
-.search-results strong {
-  font-size: 15px;
-}
-
-.search-results small,
 .provider-row small,
 .guide-card small {
   display: block;
@@ -415,8 +327,14 @@ em {
   animation: none;
 }
 
-.hero > .hero-search-wrap {
-  z-index: 2;
+.hero > .home-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .hero-tools {
@@ -510,27 +428,6 @@ em {
   .hero-tool-icon { width: 39px; height: 39px; border-radius: 12px; }
   .hero-tool-icon svg { width: 24px; height: 24px; }
   .hero-tool-arrow { top: 12px; right: 12px; width: 24px; height: 24px; padding: 4px; }
-}
-
-.hero-trust {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 500;
-  margin-top: 20px;
-  flex-wrap: wrap;
-}
-
-.hero-trust span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.hero-trust svg {
-  color: var(--green);
 }
 
 /* Section Common */
@@ -3284,9 +3181,6 @@ footer {
 /* Media Queries for Tablets & Mobile (max-width: 900px) */
 @media (max-width: 900px) {
   .hero { padding: 44px 16px 44px; min-height: auto; }
-  .hero h1 { font-size: 32px; letter-spacing: -1.2px; }
-  .hero-copy { font-size: 15px; }
-  .hero-trust { gap: 14px; flex-wrap: wrap; font-size: 13px; }
   .section, .page-wrap, .search-page-wrap { padding: 48px 16px; }
   .tool-grid, .category-grid, .provider-grid, .seo-features-grid, .calc-summary-grid, .guide-links-grid, .provider-badges-grid, .sitemap-links-grid, .color-formats-grid { grid-template-columns: 1fr; }
   .utility-band { padding: 60px 16px; grid-template-columns: 1fr; gap: 40px; }
@@ -3321,10 +3215,8 @@ footer {
   .kbd-badge { display: none; }
 
   .hero { padding: 34px 16px 34px; min-height: auto; }
-  .hero h1 { font-size: 28px; letter-spacing: -1px; margin: 14px 0; }
   .hero-search-wrap { padding: 8px 14px; min-height: 54px; margin: 26px 0 16px; }
   .hero-search-wrap input { font-size: 15px; }
-  .hero-trust { font-size: 12px; gap: 10px; }
 
   .page-intro h1, .tool-title h1 { font-size: 28px; letter-spacing: -1px; }
 
@@ -3349,7 +3241,6 @@ footer {
   .slide-canvas-bullets li { font-size: 12px; }
 
   .button { width: 100%; justify-content: center; }
-  .hero-trust { flex-direction: column; align-items: center; }
 }
 
 /* Blog */
