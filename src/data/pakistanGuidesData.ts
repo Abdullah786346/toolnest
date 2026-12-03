@@ -46,14 +46,14 @@ const RAW_GUIDE_DATA: Record<string, Record<string, Partial<GuideDetail>>> = {
         'Your remaining Telenor prepaid balance and expiry date will appear on screen.',
       ],
       tableData: [
-        { option: 'Telenor Main Balance Check', code: '*444#', details: 'Charges ~ Rs 0.24 incl. tax per request' },
+        { option: 'Telenor Main Balance Check', code: '*444#', details: 'Check the current fee with Telenor before dialing' },
         { option: 'Telenor Emergency Advance (Emergency Load)', code: '*0#', details: 'Gets Rs. 30 advance balance (Rs. 7 fee on next recharge)' },
         { option: 'Check Balance via My Telenor App', code: 'App Download', details: 'Free balance check with full bundle usage breakdown' },
       ],
       summary: 'Checking your Telenor mobile balance is quick and can be done instantly by dialing *444# on your phone or logging into the My Telenor App.',
       faqs: [
         { question: 'What is the Telenor balance check code?', answer: 'The official code to check Telenor balance is *444#. Dialing this code displays your remaining credit balance.' },
-        { question: 'What are the charges for dialing *444#?', answer: 'Telenor charges a small fee of approximately Rs 0.24 (plus tax) per balance check request.' },
+        { question: 'What are the charges for dialing *444#?', answer: 'A fee may apply. Check the current charge with Telenor or view your balance in the My Telenor App.' },
         { question: 'How can I check Telenor balance for free?', answer: 'You can check your balance completely free by opening the My Telenor app on your smartphone while connected to the internet.' },
       ],
     },

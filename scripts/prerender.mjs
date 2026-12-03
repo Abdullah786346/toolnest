@@ -5,21 +5,8 @@ import { renderToString } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 import { createServer } from 'vite'
 
-const siteUrl = 'https://www.onlinetoolnest.tech'
 const root = process.cwd()
 const distDirectory = path.join(root, 'dist')
-const sitemap = await readFile(path.join(root, 'public', 'sitemap.xml'), 'utf8')
-const routes = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => {
-  const parsedUrl = new URL(url)
-  if (parsedUrl.origin !== siteUrl || parsedUrl.search || parsedUrl.hash) {
-    throw new Error(`Unsupported sitemap URL: ${url}`)
-  }
-  return parsedUrl.pathname === '/' ? '/' : parsedUrl.pathname.replace(/\/$/, '')
-})
-
-if (routes.length === 0 || new Set(routes).size !== routes.length) {
-  throw new Error('Sitemap must contain unique page URLs')
-}
 
 const server = await createServer({
   configFile: path.join(root, 'vite.config.ts'),
@@ -28,43 +15,66 @@ const server = await createServer({
 })
 
 try {
-  const [{ default: App }, { getPageMetadata, getPageStructuredData }, template] = await Promise.all([
+  const [{ default: App }, { getPageMetadata, getPageStructuredData }, { SITE_URL, indexableRoutes, indexablePaths, utilityPaths }, template] = await Promise.all([
     server.ssrLoadModule('/src/App.tsx'),
     server.ssrLoadModule('/src/seoMetadata.ts'),
+    server.ssrLoadModule('/src/siteRoutes.ts'),
     readFile(path.join(distDirectory, 'index.html'), 'utf8'),
   ])
 
+  if (indexablePaths.size !== indexableRoutes.length) {
+    throw new Error('Sitemap must contain unique page URLs')
+  }
+
+  const routes = [...indexablePaths, ...utilityPaths, '/404']
+  const routeSet = new Set(routes)
   for (const route of routes) {
     const { title, description, keywords, currentBlogPost } = getPageMetadata(route)
     const appHtml = renderToString(
       createElement(MemoryRouter, { initialEntries: [route] }, createElement(App)),
     )
-    const canonicalUrl = `${siteUrl}${route}`
+    const canonicalUrl = `${SITE_URL}${route}`
     const schema = getPageStructuredData(route)
 
     const html = template
-      .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
-      .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)}</title>`)
-      .replace(/(<meta name="description" content=")[^"]*(")/, `$1${escapeHtml(description)}$2`)
-      .replace(/(<meta name="keywords" content=")[^"]*(")/, `$1${escapeHtml(keywords)}$2`)
-      .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${canonicalUrl}$2`)
-      .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${escapeHtml(title)}$2`)
-      .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${escapeHtml(description)}$2`)
-      .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${canonicalUrl}$2`)
-      .replace(/(<meta property="og:type" content=")[^"]*(")/, `$1${currentBlogPost ? 'article' : 'website'}$2`)
-      .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${escapeHtml(title)}$2`)
-      .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${escapeHtml(description)}$2`)
-      .replace(
-        /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
-        `<script type="application/ld+json">${JSON.stringify(schema)}</script>`,
-      )
+      .replace('<div id="root"></div>', () => `<div id="root">${appHtml}</div>`)
+      .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escapeHtml(title)}</title>`)
+      .replace(/(<meta name="description" content=")[^"]*(")/, (_, start, end) => `${start}${escapeHtml(description)}${end}`)
+      .replace(/(<meta name="keywords" content=")[^"]*(")/, (_, start, end) => `${start}${escapeHtml(keywords)}${end}`)
+      .replace(/(<link rel="canonical" href=")[^"]*(")/, (_, start, end) => `${start}${canonicalUrl}${end}`)
+      .replace(/(<meta property="og:title" content=")[^"]*(")/, (_, start, end) => `${start}${escapeHtml(title)}${end}`)
+      .replace(/(<meta property="og:description" content=")[^"]*(")/, (_, start, end) => `${start}${escapeHtml(description)}${end}`)
+      .replace(/(<meta property="og:url" content=")[^"]*(")/, (_, start, end) => `${start}${canonicalUrl}${end}`)
+      .replace(/(<meta property="og:type" content=")[^"]*(")/, (_, start, end) => `${start}${currentBlogPost ? 'article' : 'website'}${end}`)
+      .replace(/(<meta name="twitter:title" content=")[^"]*(")/, (_, start, end) => `${start}${escapeHtml(title)}${end}`)
+      .replace(/(<meta name="twitter:description" content=")[^"]*(")/, (_, start, end) => `${start}${escapeHtml(description)}${end}`)
+      .replace(/(<meta name="(?:robots|googlebot)" content=")[^"]*(")/g, (match, start, end) =>
+        indexablePaths.has(route) ? match : `${start}noindex, follow${end}`)
+      .replace('</head>', () => `<script id="toolnest-schema" type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script></head>`)
 
-    const outputDirectory = path.join(distDirectory, ...route.split('/').filter(Boolean))
-    await mkdir(outputDirectory, { recursive: true })
-    await writeFile(path.join(outputDirectory, 'index.html'), html)
+    for (const [, href] of appHtml.matchAll(/<a\b[^>]*href="(\/[^"?#]*)/g)) {
+      if (!routeSet.has(href)) {
+        throw new Error(`Broken internal link on ${route}: ${href}`)
+      }
+    }
+
+    if (route === '/404') {
+      await writeFile(path.join(distDirectory, '404.html'), html)
+    } else {
+      const outputDirectory = path.join(distDirectory, ...route.split('/').filter(Boolean))
+      await mkdir(outputDirectory, { recursive: true })
+      await writeFile(path.join(outputDirectory, 'index.html'), html)
+    }
   }
 
-  console.log(`Prerendered ${routes.length} sitemap pages.`)
+  const entries = indexableRoutes.map(({ pathname, lastmod }) =>
+    `  <url><loc>${SITE_URL}${pathname}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`)
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`
+  await Promise.all([
+    writeFile(path.join(root, 'public', 'sitemap.xml'), sitemap),
+    writeFile(path.join(distDirectory, 'sitemap.xml'), sitemap),
+  ])
+  console.log(`Prerendered ${routes.length} pages and generated ${entries.length} sitemap entries.`)
 } finally {
   await server.close()
 }

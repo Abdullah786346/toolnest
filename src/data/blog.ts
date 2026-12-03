@@ -42,7 +42,14 @@ const postModules = import.meta.glob<BlogPost>('../../content/blog/*.json', {
   import: 'default',
 })
 
-export const blogPosts = Object.values(postModules).sort((a, b) =>
+export const blogPosts = Object.entries(postModules).map(([filename, post]) => {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(post.slug) ||
+      !filename.endsWith(`/${post.slug}.json`) ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(post.publishedAt)) {
+    throw new Error(`Invalid blog metadata in ${filename}`)
+  }
+  return post
+}).sort((a, b) =>
   b.publishedAt.localeCompare(a.publishedAt) || a.title.localeCompare(b.title),
 )
 
