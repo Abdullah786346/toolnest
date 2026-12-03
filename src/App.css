@@ -1369,19 +1369,16 @@ em {
   border-color: var(--green);
 }
 
-.contact-success-state {
-  text-align: center;
-  padding: 40px 20px;
-}
-
-.contact-success-state h2 {
-  font-size: 26px;
-  margin: 16px 0 10px;
-}
-
-.contact-success-state p {
+.contact-form-note {
+  margin: 0;
   color: var(--muted);
-  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+.contact-form-note a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Sitemap Sections */

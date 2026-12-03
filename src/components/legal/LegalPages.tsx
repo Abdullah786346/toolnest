@@ -6,22 +6,35 @@ import { blogPosts } from '../../data/blog'
 import { workflows } from '../../data/workflows'
 import { useToast } from '../common/Toast'
 
+const contactEmail = 'hello@onlinetoolnest.tech'
+
 export function ContactPage() {
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
-  const [subject, setSubject] = useState('General Feedback')
-  const [message, setMessage] = useState('')
-  const [submitted, setSubmitted] = useState(false)
+  const [draftUrl, setDraftUrl] = useState('')
   const { showToast } = useToast()
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const fields = new FormData(event.currentTarget)
+    const name = String(fields.get('name') ?? '').trim()
+    const email = String(fields.get('email') ?? '').trim()
+    const message = String(fields.get('message') ?? '').trim()
+
     if (!email || !message) {
       showToast('Please fill out all required fields.', '', 'error')
       return
     }
-    setSubmitted(true)
-    showToast('Thank you! Your message has been sent successfully.', '', 'success')
+
+    const url = new URL('https://mail.google.com/mail/')
+    url.search = new URLSearchParams({
+      view: 'cm',
+      fs: '1',
+      to: contactEmail,
+      su: String(fields.get('subject') ?? 'General Feedback'),
+      body: [message, '', ...(name ? [`Name: ${name}`] : []), `Reply email: ${email}`].join('\n'),
+    }).toString()
+
+    setDraftUrl(url.href)
+    window.open(url.href, '_blank', 'noopener,noreferrer')
   }
 
   return (
@@ -44,8 +57,8 @@ export function ContactPage() {
           <Mail size={32} className="text-emerald" style={{ marginBottom: '16px' }} />
           <h2>Email Us Directly</h2>
           <p>For support, corrections, or media inquiries, send us an email:</p>
-          <a href="mailto:hello@onlinetoolnest.tech" className="contact-email-link">
-            hello@onlinetoolnest.tech
+          <a href={`mailto:${contactEmail}`} className="contact-email-link">
+            {contactEmail}
           </a>
 
           <hr style={{ margin: '24px 0', borderColor: 'var(--border)' }} />
@@ -56,80 +69,46 @@ export function ContactPage() {
         </div>
 
         <div className="contact-form-wrap">
-          {submitted ? (
-            <div className="contact-success-state">
-              <CheckCircle size={48} className="text-emerald" style={{ margin: 'auto' }} />
-              <h2>Message Sent!</h2>
-              <p>Thank you for reaching out to AiloTools. We have received your inquiry and will respond shortly.</p>
-              <button
-                type="button"
-                className="button button-primary"
-                onClick={() => {
-                  setSubmitted(false)
-                  setMessage('')
-                }}
-              >
-                Send Another Message
-              </button>
+          <form onSubmit={handleSubmit} onChange={() => setDraftUrl('')} className="contact-form">
+            <div>
+              <h2>Write us a message</h2>
+              <p className="contact-form-note">Gmail opens in a new tab with your draft. Review it and click Send there.</p>
             </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="contact-form">
-              <h2>Send us a Message</h2>
 
-              <div className="form-group">
-                <label htmlFor="contact-name">Your Name</label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="John Doe"
-                />
-              </div>
+            <div className="form-group">
+              <label htmlFor="contact-name">Your Name</label>
+              <input id="contact-name" name="name" autoComplete="name" placeholder="John Doe" />
+            </div>
 
-              <div className="form-group">
-                <label htmlFor="contact-email">Email Address *</label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="john@example.com"
-                />
-              </div>
+            <div className="form-group">
+              <label htmlFor="contact-email">Email Address *</label>
+              <input id="contact-email" name="email" type="email" autoComplete="email" required placeholder="john@example.com" />
+            </div>
 
-              <div className="form-group">
-                <label htmlFor="contact-subject">Subject</label>
-                <select
-                  id="contact-subject"
-                  value={subject}
-                  onChange={(e) => setSubject(e.target.value)}
-                >
-                  <option value="General Feedback">General Feedback</option>
-                  <option value="Bug Report">Bug Report</option>
-                  <option value="Feature Suggestion">Feature Suggestion</option>
-                    <option value="AdSense / Partnership Inquiry">AdSense / Partnership Inquiry</option>
-                </select>
-              </div>
+            <div className="form-group">
+              <label htmlFor="contact-subject">Subject</label>
+              <select id="contact-subject" name="subject">
+                <option value="General Feedback">General Feedback</option>
+                <option value="Bug Report">Bug Report</option>
+                <option value="Feature Suggestion">Feature Suggestion</option>
+                <option value="AdSense / Partnership Inquiry">AdSense / Partnership Inquiry</option>
+              </select>
+            </div>
 
-              <div className="form-group">
-                <label htmlFor="contact-message">Message *</label>
-                <textarea
-                  id="contact-message"
-                  required
-                  rows={5}
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="How can we help you today?"
-                />
-              </div>
+            <div className="form-group">
+              <label htmlFor="contact-message">Message *</label>
+              <textarea id="contact-message" name="message" required rows={5} placeholder="How can we help you today?" />
+            </div>
 
-              <button type="submit" className="button button-primary" style={{ width: '100%' }}>
-                <Send size={16} /> Send Message
-              </button>
-            </form>
-          )}
+            <button type="submit" className="button button-primary" style={{ width: '100%' }}>
+              <Send size={16} aria-hidden="true" /> Open Gmail
+            </button>
+            {draftUrl && (
+              <p className="contact-form-note" role="status">
+                Didn’t open? <a href={draftUrl} target="_blank" rel="noopener noreferrer">Open the draft in Gmail</a>.
+              </p>
+            )}
+          </form>
         </div>
       </div>
     </div>
