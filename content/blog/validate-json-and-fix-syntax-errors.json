@@ -1,0 +1,65 @@
+{
+  "title": "How to Validate JSON and Fix Common Syntax Errors",
+  "slug": "validate-json-and-fix-syntax-errors",
+  "topic": "JSON validator",
+  "metaDescription": "Validate JSON syntax, identify common mistakes such as trailing commas and unquoted keys, and understand why valid JSON may still fail an API.",
+  "summary": "A JSON validator helps you find syntax mistakes before you send a request or load a configuration file. Begin with the exact string your application is trying to parse.",
+  "category": "Developer Tools",
+  "tags": [
+    "JSON validator",
+    "check JSON syntax",
+    "fix invalid JSON"
+  ],
+  "publishedAt": "2026-12-03",
+  "sections": [
+    {
+      "heading": "Check the input before editing",
+      "paragraphs": [
+        "Paste the payload into the JSON Validator and run validation. Remove copied terminal prompts, code fences, or extra lines outside the document if they are unrelated to the payload. If the parser reports a location, examine it and the token immediately before it.",
+        "Common errors include single quotes around strings, unquoted property names, trailing commas, and an unescaped quote inside a string. For instance, {\"item\":\"pen\",} fails because the comma is followed by the closing brace rather than another property."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Correct one issue at a time",
+      "paragraphs": [
+        "Work on a copy. Fix the earliest error and validate again. The first failure often prevents the parser from seeing later problems, so fixing several guessed locations at once can make it harder to identify what really changed.",
+        "If you are assembling data in JavaScript, use a serializer for valid values rather than hand-building quoted strings. Check arrays and nested objects carefully when editing a document by hand."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Validate the API requirements separately",
+      "paragraphs": [
+        "Syntactically valid JSON can still have the wrong structure. An API might require an object with a specific field, or it may expect a number rather than a string. Check its documentation or use a schema validator when you need to enforce those rules."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can valid JSON include comments?",
+      "answer": "Standard JSON does not include comments. Some applications use a JSON-like format that allows them."
+    },
+    {
+      "question": "Does syntax validation verify required fields?",
+      "answer": "No. It checks parsing. Compare the parsed data with the schema or API requirements."
+    }
+  ],
+  "references": [
+    {
+      "title": "JSON specification",
+      "url": "https://www.rfc-editor.org/rfc/rfc8259"
+    }
+  ],
+  "internalLinks": [
+    {
+      "label": "Open the KaamKit Json Validator",
+      "href": "/tools/json-validator"
+    },
+    {
+      "label": "Learn to format and minify JSON",
+      "href": "/blog/format-and-minify-json"
+    }
+  ]
+}

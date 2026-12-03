@@ -1,0 +1,60 @@
+{
+  "title": "How to Convert Multiple JPGs Into One PDF",
+  "slug": "convert-multiple-jpg-to-one-pdf",
+  "topic": "multiple JPG to PDF",
+  "metaDescription": "Convert several JPG photos or scans into one PDF. Choose page orientation and margins, put the images in order, and check the output.",
+  "summary": "If a form accepts one PDF, put all the photos or scans into a single document. Decide the order and orientation before export so the recipient can read it without shuffling pages.",
+  "category": "PDF Tools",
+  "tags": [
+    "multiple JPG to PDF",
+    "combine photos into PDF",
+    "image order"
+  ],
+  "publishedAt": "2026-12-03",
+  "sections": [
+    {
+      "heading": "Prepare the images",
+      "paragraphs": [
+        "Rotate sideways photos in your image editor, crop out distracting backgrounds, and keep enough space around the edges to preserve the full document. If you have mixed page sizes, use one sample first to see how it fits on the selected PDF page.",
+        "Name your files for easy identification. A sequence such as 01-front.jpg, 02-back.jpg, and 03-receipt.jpg is easier to check than three similar filenames from a phone camera."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Export the images as a PDF",
+      "paragraphs": [
+        "Open KaamKit’s JPG to PDF tool and select the photos. Check the order displayed in the image list and use the move controls if needed. Choose portrait for upright scans or landscape when the material is wider. Set a margin if you want white space around each image.",
+        "Generate the PDF and open the download. Compare it against the image list and verify that orientation, readability, and page count meet your needs."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Know what happens to the text",
+      "paragraphs": [
+        "The output contains your photos as images. If a form requires searchable text or you want to reuse words from the original scan, extract the text separately using an OCR tool. Keep both the original images and the PDF if the documents are important."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is each photo a separate page?",
+      "answer": "Yes, the converter places each image on its own page."
+    },
+    {
+      "question": "Will adding a margin crop the photo?",
+      "answer": "The converter fits the image within the available page area. A larger margin leaves less room for the image, so check small text in the result."
+    }
+  ],
+  "references": [],
+  "internalLinks": [
+    {
+      "label": "Open the KaamKit Jpg To Pdf",
+      "href": "/tools/jpg-to-pdf"
+    },
+    {
+      "label": "Learn to check PDF size for email",
+      "href": "/blog/reduce-pdf-file-size-for-email"
+    }
+  ]
+}

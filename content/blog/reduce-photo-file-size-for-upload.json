@@ -1,0 +1,65 @@
+{
+  "title": "How to Reduce Photo File Size for an Upload Limit",
+  "slug": "reduce-photo-file-size-for-upload",
+  "topic": "reduce photo file size",
+  "metaDescription": "Reduce a photo's file size for an upload limit while keeping important details readable. Compare JPEG quality settings and check the final download.",
+  "summary": "When an upload form rejects a photo, check its file-size limit first. You can often submit a smaller JPEG without changing the content of the photo.",
+  "category": "Image Tools",
+  "tags": [
+    "reduce photo file size",
+    "image compressor",
+    "JPEG upload size"
+  ],
+  "publishedAt": "2026-12-03",
+  "sections": [
+    {
+      "heading": "Read the upload requirements",
+      "paragraphs": [
+        "Check whether the form specifies a maximum in KB or MB, a file type such as JPEG, or pixel dimensions. These are separate requirements. A file can be within the size limit and still fail because the form expects a particular width or format.",
+        "Keep the original in a separate folder. Starting each new attempt from the original avoids stacking the visual defects that can result from compressing an already compressed copy."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Adjust JPEG quality and compare",
+      "paragraphs": [
+        "Open KaamKit’s Image Compressor, select the image, and try the default quality setting first. The comparison shows the original and output sizes. If the output is still too large, reduce quality in small steps and inspect the preview between changes.",
+        "For a form with a 500 KB limit, aim a little below the maximum rather than exactly at it. Check the downloaded file in Finder or File Explorer and zoom into any printed names, faces, or numbers the recipient needs to see. If those details become hard to read, try resizing a fresh copy in an editor before compressing it again."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Know when JPEG is the wrong output",
+      "paragraphs": [
+        "The compressor creates a JPEG and keeps the original pixel dimensions. JPEG does not retain transparency. If a logo needs a transparent background, follow the form’s supported formats and keep a suitable PNG or WebP copy."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does lowering quality resize the image?",
+      "answer": "No. KaamKit changes JPEG encoding quality and keeps the image dimensions."
+    },
+    {
+      "question": "Why can the output be larger than the original?",
+      "answer": "An already optimized input can be smaller than a new JPEG at the chosen setting. Compare the actual file sizes before submitting."
+    }
+  ],
+  "references": [
+    {
+      "title": "MDN guide to image formats",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"
+    }
+  ],
+  "internalLinks": [
+    {
+      "label": "Open the KaamKit Image Compressor",
+      "href": "/tools/image-compressor"
+    },
+    {
+      "label": "Learn to compress JPEGs for your website",
+      "href": "/blog/compress-jpeg-for-website"
+    }
+  ]
+}

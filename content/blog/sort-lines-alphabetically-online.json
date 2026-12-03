@@ -1,0 +1,59 @@
+{
+  "title": "How to Sort Lines of Text Alphabetically",
+  "slug": "sort-lines-alphabetically-online",
+  "topic": "sort lines alphabetically",
+  "metaDescription": "Sort a plain-text list from A to Z, Z to A, or by line length. Learn how to prepare your list and handle headings or blank lines.",
+  "summary": "Use alphabetical sorting to arrange names, labels, or filenames for easier reading. Work with one entry per line so each item moves as a unit.",
+  "category": "Text Tools",
+  "tags": [
+    "sort lines alphabetically",
+    "sort text A to Z",
+    "sort by line length"
+  ],
+  "publishedAt": "2026-12-03",
+  "sections": [
+    {
+      "heading": "Prepare a clean list",
+      "paragraphs": [
+        "Paste a working copy of the list into KaamKit’s Text Sorter. Remove a header line before you sort if it needs to remain at the top. Check for blank lines and accidental leading spaces, especially when the text came from a spreadsheet or formatted document.",
+        "Select A–Z for an alphabetical list, or Z–A to reverse it. For labels in a constrained interface, use the line length option to bring shorter entries to the top. Line length measures the text in the line, so spaces can affect the result."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Test what the order means",
+      "paragraphs": [
+        "Try a list with Delta, Alpha, and Beta. The A–Z result should be Alpha, Beta, Delta. Letter case, accents, and punctuation may be treated according to your browser’s locale. If you need a strict sorting rule for a data pipeline, verify the output against the order the target system expects."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Keep related information attached",
+      "paragraphs": [
+        "If a line contains “Alpha — Marketing,” the whole line moves together. Sorting only a name column copied out of a spreadsheet can separate names from their related details. For structured data, sort the whole sheet by the relevant column instead."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does sorting remove duplicate entries?",
+      "answer": "No. Clean duplicates separately if you want one instance of each line."
+    },
+    {
+      "question": "Does alphabetical sorting produce numeric order?",
+      "answer": "It compares text. A list of numbers may need a numerical sort in a spreadsheet."
+    }
+  ],
+  "references": [],
+  "internalLinks": [
+    {
+      "label": "Open the KaamKit Text Sorter",
+      "href": "/tools/text-sorter"
+    },
+    {
+      "label": "Learn to remove duplicate lines",
+      "href": "/blog/remove-duplicate-lines-from-list"
+    }
+  ]
+}

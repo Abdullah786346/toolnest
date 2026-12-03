@@ -1,0 +1,61 @@
+{
+  "title": "How to Convert HEX Colors to RGB and HSL for CSS",
+  "slug": "convert-hex-to-rgb-and-hsl",
+  "topic": "HEX to RGB",
+  "metaDescription": "Convert a six-digit HEX color into RGB and HSL, copy a CSS variable, and check how the color works in your interface.",
+  "summary": "You might receive a HEX code from a brand palette and need an RGB or HSL version for a stylesheet. Each notation can describe the same color in a different way.",
+  "category": "Developer Tools",
+  "tags": [
+    "HEX to RGB",
+    "HEX to HSL",
+    "CSS color converter"
+  ],
+  "publishedAt": "2026-12-03",
+  "sections": [
+    {
+      "heading": "Start with an exact HEX value",
+      "paragraphs": [
+        "Open the KaamKit Color Converter and enter a six-digit HEX code. The six digits represent red, green, and blue in pairs. For example, #336699 corresponds to RGB channels 51, 102, and 153.",
+        "Check that you copied the full code from the design source. If you have a three-digit shorthand, expand it first when necessary. For example, #369 expands to #336699. Avoid sampling a screenshot of a gradient when you need the precise brand color."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Copy the notation that fits your stylesheet",
+      "paragraphs": [
+        "Use the HEX or RGB output when a stylesheet already follows that convention. HSL expresses hue, saturation, and lightness and can make a family of lighter or darker colors easier to reason about. Use the copy button next to the output you need.",
+        "For a reusable design token, start with the CSS variable output and rename the variable to match its role in your project. An explicit name such as --button-accent is more descriptive than keeping every pasted value named --color-primary."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Check the color where it will be used",
+      "paragraphs": [
+        "Compare the new color with the text or background next to it. A conversion can preserve the color while revealing that it is hard to read against a particular surface. Use a contrast checker for text, and test the result in both light and dark variants if your interface offers them."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does converting a color improve contrast?",
+      "answer": "No. It changes the notation. Contrast depends on the colors used together."
+    },
+    {
+      "question": "Why can the HSL values look rounded?",
+      "answer": "The converter displays whole-number components. Keep the original HEX if you need to preserve the exact starting value."
+    }
+  ],
+  "references": [
+    {
+      "title": "MDN CSS color values reference",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value"
+    }
+  ],
+  "internalLinks": [
+    {
+      "label": "Open the KaamKit Color Converter",
+      "href": "/tools/color-converter"
+    }
+  ]
+}

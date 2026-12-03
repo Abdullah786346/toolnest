@@ -1,0 +1,61 @@
+{
+  "title": "How to Write and Preview a README in Markdown",
+  "slug": "write-a-readme-in-markdown",
+  "topic": "Markdown editor",
+  "metaDescription": "Draft a README using Markdown headings, lists, and links. Preview the structure, then check the final rendering on GitHub.",
+  "summary": "A useful README answers three questions quickly. What is this project, how do I run it, and where do I get help?",
+  "category": "Text Tools",
+  "tags": [
+    "Markdown editor",
+    "preview Markdown",
+    "write GitHub README"
+  ],
+  "publishedAt": "2026-12-03",
+  "sections": [
+    {
+      "heading": "Start with the information a reader needs",
+      "paragraphs": [
+        "Put the project name on the first line after a single hash and a space. Follow it with a one-sentence description. Use second-level headings for setup, usage, and troubleshooting. Keeping those sections in a predictable order makes the file easier to scan.",
+        "Use a list for prerequisites and a short sequence of steps for setup. Replace local paths such as a personal home folder with a path a new contributor can use. Test that the instructions work from a new checkout before publishing."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Preview the draft and save it",
+      "paragraphs": [
+        "Paste your own Markdown into the KaamKit editor. Use the Preview view to check common formatting such as headings, links, and emphasis. Switch to the HTML view if you need to examine how the editor converts those basics. Download or copy the Markdown as the source for your repository.",
+        "Render the final file on GitHub if that is where readers will see it. Different Markdown renderers support different features, so check any tables, code fences, or task lists in the destination. Confirm each relative link opens the intended repository file."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Write a useful troubleshooting section",
+      "paragraphs": [
+        "Add one or two errors a new user is likely to see, along with the command or configuration that resolves each one. Name prerequisites such as a required runtime version next to the instructions that depend on them."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Should I commit the HTML or the Markdown?",
+      "answer": "For a GitHub README, commit the Markdown file, usually README.md."
+    },
+    {
+      "question": "Will the preview match GitHub exactly?",
+      "answer": "Use it for a first pass and verify the finished file in GitHub for platform-specific rendering."
+    }
+  ],
+  "references": [
+    {
+      "title": "GitHub guide to writing and formatting",
+      "url": "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax"
+    }
+  ],
+  "internalLinks": [
+    {
+      "label": "Open the KaamKit Markdown Editor",
+      "href": "/tools/markdown-editor"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "title": "How to Check Word Count and Estimate Speaking Time",
+  "slug": "check-word-count-and-speaking-time",
+  "topic": "word count",
+  "metaDescription": "Count words and characters, understand why totals can differ, and estimate how long a short script will take to present.",
+  "summary": "Word limits matter for applications and assignments. For speeches, the same count can also give you a starting point for timing your delivery.",
+  "category": "Text Tools",
+  "tags": [
+    "word count",
+    "speaking time calculator",
+    "character count"
+  ],
+  "publishedAt": "2026-12-03",
+  "sections": [
+    {
+      "heading": "Paste the portion you need to measure",
+      "paragraphs": [
+        "Open the Word Counter and replace its sample text with your draft. If a form says headings or references are excluded, count the main text by itself. For two items with different limits, check and record each one separately.",
+        "The tool counts groups separated by whitespace. For example, “well-written note” counts as two words. Other editors may apply different rules to hyphens, punctuation, or languages without spaces. If you are submitting to a portal with its own counter, use that number as the final check."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Choose the relevant character total",
+      "paragraphs": [
+        "Some forms specify characters including spaces. Others count only non-whitespace characters. Use the number that matches the destination, then paste the final text there before submission. Check copied tabs or line breaks when the destination is meant to be one line."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Estimate how long a presentation will take",
+      "paragraphs": [
+        "KaamKit estimates speaking time at 130 words per minute. A 390-word script is about three minutes at that pace. A slower speaker or a demonstration with audience questions needs more time. Read the script out loud once, then cut or add words based on your measured run."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does reading time equal speaking time?",
+      "answer": "No. KaamKit estimates reading at 200 words per minute and speaking at 130."
+    },
+    {
+      "question": "Why can a social platform show a different character count?",
+      "answer": "Platforms can treat links, emojis, or line breaks differently. Check the platform’s count for a final submission."
+    }
+  ],
+  "references": [],
+  "internalLinks": [
+    {
+      "label": "Open the KaamKit Word Counter",
+      "href": "/tools/word-counter"
+    }
+  ]
+}

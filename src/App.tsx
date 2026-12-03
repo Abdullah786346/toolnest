@@ -9,6 +9,7 @@ import { ToastProvider } from './components/common/Toast'
 import { CommandPalette } from './components/common/CommandPalette'
 import { ToolFeedback } from './components/common/ToolFeedback'
 import { PakistanGuidePage } from './components/guides/PakistanGuidePage'
+import { blogPosts } from './data/blog'
 import { BlogArticlePage, BlogIndexPage } from './components/blog/BlogPages'
 import { AboutPage, ContactPage, DisclaimerPage, PrivacyPolicyPage, SitemapPage, TermsPage } from './components/legal/LegalPages'
 import { getPageMetadata, getPageStructuredData } from './seoMetadata'
@@ -605,6 +606,9 @@ function ToolPage({ slug }: { slug: string }) {
 
 function ToolContent({ tool }: { tool: Tool }) {
   const Icon = tool.icon
+  const guides = blogPosts.filter((post) =>
+    post.internalLinks.some(({ href }) => href === `/tools/${tool.slug}`),
+  )
   return (
     <div className="page-wrap tool-page">
       <nav className="breadcrumbs" aria-label="Breadcrumb">
@@ -635,6 +639,16 @@ function ToolContent({ tool }: { tool: Tool }) {
 
           {/* SEO Rich article content */}
           <ToolArticle tool={tool} />
+          {guides.length > 0 && (
+            <section className="article-content" aria-label={`${tool.name} guides`}>
+              <h2>Related guides</h2>
+              <ul>
+                {guides.map((guide) => (
+                  <li key={guide.slug}><Link to={`/blog/${guide.slug}`}>{guide.title}</Link></li>
+                ))}
+              </ul>
+            </section>
+          )}
         </article>
 
         <aside>

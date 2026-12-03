@@ -1,0 +1,61 @@
+{
+  "title": "How to Generate UUID v4 Values for Test Data",
+  "slug": "generate-uuid-v4-for-test-data",
+  "topic": "UUID v4 generator",
+  "metaDescription": "Generate UUID v4 identifiers for test fixtures, choose hyphen and case formatting, and understand when UUIDs should be kept stable.",
+  "summary": "A UUID is useful when sample records need identifiers with the shape your application expects. A batch of UUID v4 values can help you set up fixtures without borrowing production identifiers.",
+  "category": "Developer Tools",
+  "tags": [
+    "UUID v4 generator",
+    "generate random UUID",
+    "UUID for test fixtures"
+  ],
+  "publishedAt": "2026-12-03",
+  "sections": [
+    {
+      "heading": "Choose a format your system accepts",
+      "paragraphs": [
+        "KaamKit uses the browser’s random UUID generator to create version 4 UUIDs. The standard text form has 32 hexadecimal digits separated into five groups by hyphens. Keep hyphens enabled unless the destination specifically expects compact identifiers.",
+        "If a field accepts uppercase or lowercase, choose the form your other fixtures use. Normalizing regularly can make snapshots and logs easier to compare. Changing the letter case does not generate a different UUID value."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Generate values and preserve relationships",
+      "paragraphs": [
+        "Select a quantity and generate the identifiers. Copy the batch and assign one value to each sample record. If two records must reference the same item, use the same identifier in the parent record and its corresponding reference field.",
+        "Store generated values with repeatable fixtures once you choose them. Regenerating identifiers on every test run can change snapshot output and make related logs harder to compare."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Use a value for the right purpose",
+      "paragraphs": [
+        "A random identifier is convenient for records even when generation happens in separate systems. Keep database uniqueness constraints where duplicate IDs would cause problems. An identifier alone does not grant or prove permission to read a record."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How many UUIDs can I generate at once?",
+      "answer": "The tool’s quantity control supports one to 25 UUIDs per batch."
+    },
+    {
+      "question": "Is the hyphenless copy a different value?",
+      "answer": "It represents the same hexadecimal digits. Check the input format the receiving system requires."
+    }
+  ],
+  "references": [
+    {
+      "title": "MDN crypto.randomUUID reference",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Crypto/randomUUID"
+    }
+  ],
+  "internalLinks": [
+    {
+      "label": "Open the KaamKit Uuid Generator",
+      "href": "/tools/uuid-generator"
+    }
+  ]
+}

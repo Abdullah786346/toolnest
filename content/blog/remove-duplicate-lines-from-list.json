@@ -1,0 +1,56 @@
+{
+  "title": "How to Remove Duplicate Lines From a Text List",
+  "slug": "remove-duplicate-lines-from-list",
+  "topic": "remove duplicate lines",
+  "metaDescription": "Clean a one-item-per-line list while preserving the first occurrence. Learn when to ignore letter case and trim extra spacing.",
+  "summary": "A list assembled from several sources can contain repeated entries. Put one item on each line before deciding what counts as a duplicate.",
+  "category": "Text Tools",
+  "tags": [
+    "remove duplicate lines",
+    "deduplicate text list",
+    "trim whitespace"
+  ],
+  "publishedAt": "2026-12-03",
+  "sections": [
+    {
+      "heading": "Choose how lines should be compared",
+      "paragraphs": [
+        "KaamKit’s Remove Duplicate Lines tool can trim spaces around a line and compare letters without regard to case. With Trim Whitespace enabled and Case Sensitive turned off, “Blue,” “blue,” and “ Blue ” become one entry, using the first matching line’s spelling after trimming.",
+        "Enable Case Sensitive if identifiers distinguish uppercase from lowercase. Leave trimming off if spaces at the beginning or end carry meaning. The tool compares lines as a whole, so it will not merge “blue” with “blue shirt.”"
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Clean and review the list",
+      "paragraphs": [
+        "Paste a copy of the list, choose the settings, and click Remove Duplicates. The output replaces the text in the editor and keeps the first instance of each item in its original order. Save a copy before cleaning if you need to compare the result later.",
+        "Read a few entries from the beginning and end after processing. If you have a CSV with several columns, isolate the column you want to clean first. Removing duplicate whole rows is a different operation from deduplicating records by email or ID."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Handle blanks separately",
+      "paragraphs": [
+        "Whitespace-only lines become empty if trimming is enabled. Multiple empty lines can be reduced to one, so remove that remaining blank manually if your destination rejects blank rows."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does the tool reorder entries?",
+      "answer": "No. It preserves the relative order of the first surviving occurrences."
+    },
+    {
+      "question": "Will it find approximate matches?",
+      "answer": "No. It compares whole lines after applying the options you selected."
+    }
+  ],
+  "references": [],
+  "internalLinks": [
+    {
+      "label": "Open the KaamKit Remove Duplicate Lines",
+      "href": "/tools/remove-duplicate-lines"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "title": "How to Generate Placeholder Text for a Design Mockup",
+  "slug": "generate-placeholder-text-for-design",
+  "topic": "lorem ipsum generator",
+  "metaDescription": "Generate lorem ipsum for a mockup and use it to test text wrapping, spacing, and layout before the final copy is ready.",
+  "summary": "Placeholder text helps you check how a design handles a paragraph before you have the final copy. Use it to examine layout, then swap in real language before publishing.",
+  "category": "Text Tools",
+  "tags": [
+    "lorem ipsum generator",
+    "placeholder text",
+    "website mockup copy"
+  ],
+  "publishedAt": "2026-12-03",
+  "sections": [
+    {
+      "heading": "Generate the amount you need",
+      "paragraphs": [
+        "Open KaamKit’s Lorem Ipsum Generator and pick the number of paragraphs to match the design. Leave the opening phrase enabled if you want the familiar “Lorem ipsum dolor sit amet.” Generate a fresh sample when you need different word lengths and wrapping.",
+        "Place one paragraph in a content card or several in a draft article layout. A product card should usually use a much shorter sample than a documentation page. Use a length that resembles what you expect people to write."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Test a typical and a difficult case",
+      "paragraphs": [
+        "Try a typical paragraph on both desktop and mobile. Then paste a longer block into the same region and check how it wraps. Look for buttons that move unexpectedly, text that touches the card edge, or an important action that falls too far down the screen.",
+        "Use representative copy for a final check. A short product name and a long translated name can fit differently. Lorem ipsum has no useful meaning for a reader and should be replaced before a customer sees the page."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Keep interface labels meaningful",
+      "paragraphs": [
+        "Use real words for buttons, form labels, and navigation even in a prototype. If a user cannot tell what a button does, a layout test won’t show you whether the flow is clear."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can I use the generator for several paragraphs?",
+      "answer": "Yes. Set the paragraph count, generate, and copy the output."
+    },
+    {
+      "question": "Should placeholder text appear on a public page?",
+      "answer": "Replace it with actual content before publication so readers can understand the page."
+    }
+  ],
+  "references": [],
+  "internalLinks": [
+    {
+      "label": "Open the KaamKit Lorem Ipsum Generator",
+      "href": "/tools/lorem-ipsum-generator"
+    }
+  ]
+}

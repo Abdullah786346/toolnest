@@ -1,0 +1,65 @@
+{
+  "title": "How to Extract English Text From a Photo With OCR",
+  "slug": "ocr-english-text-from-photo",
+  "topic": "photo OCR",
+  "metaDescription": "Turn a clear photo of printed English into editable text. Learn how to frame the picture, run OCR, and check the extracted words before reuse.",
+  "summary": "Use photo OCR to recover a printed recipe, a notice, or a short paragraph from a book when you need editable text.",
+  "category": "Image Tools",
+  "tags": [
+    "photo OCR",
+    "image to text",
+    "extract text from photos"
+  ],
+  "publishedAt": "2026-12-03",
+  "sections": [
+    {
+      "heading": "Take a photo the reader can understand",
+      "paragraphs": [
+        "Place the page flat and hold the camera parallel to it. Even light is better than direct flash on a glossy page. Zooming in on the original photo can reveal whether letters are actually sharp. If they look smeared, take another photo before going further.",
+        "Crop to the part you want to copy. With two columns or a receipt next to a label, separate the regions into different images. That helps you preserve reading order when you paste the output back together."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Extract the text and check the output",
+      "paragraphs": [
+        "Open the Image to Text tool below and choose a JPG, PNG, or WebP photo. The English OCR engine works in your browser and displays the words in an editable text area. Correct anything it missed, then copy the result or download a text file.",
+        "Read product codes and amounts against the source. A line such as “Item O100, total 10.50” is easy to misread if the photo is dim. The output is editable plain text, so rebuild tables or column breaks only where they matter."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Try it on a small sample",
+      "paragraphs": [
+        "Photograph a page with a three-line heading, a short paragraph, and a number. Run OCR and compare the number first. Then check the first and last word of each line for clipping. This quick test can tell you whether the rest of a scan is worth processing."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can the tool read handwritten notes?",
+      "answer": "It works best on clear printed English. Handwriting quality varies, so compare the entire result with your photo."
+    },
+    {
+      "question": "Can I keep the original layout?",
+      "answer": "The tool returns plain text. Keep the source image if visual layout matters."
+    }
+  ],
+  "references": [
+    {
+      "title": "Tesseract guide to improving OCR quality",
+      "url": "https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html"
+    }
+  ],
+  "internalLinks": [
+    {
+      "label": "Open the KaamKit Image to Text tool",
+      "href": "/tools/image-to-text"
+    },
+    {
+      "label": "Read the screenshot OCR guide",
+      "href": "/blog/extract-text-from-screenshot"
+    }
+  ]
+}

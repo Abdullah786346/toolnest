@@ -1,0 +1,56 @@
+{
+  "title": "How to Combine PDF Files in the Right Order",
+  "slug": "combine-pdf-files-in-page-order",
+  "topic": "combine PDF files",
+  "metaDescription": "Prepare PDFs for merging, arrange them in the right order, and check that the finished document contains every expected page.",
+  "summary": "When you submit an application packet or hand off a set of invoices, a single PDF makes the order easier to follow. Confirm the page sequence before you send it.",
+  "category": "PDF Tools",
+  "tags": [
+    "combine PDF files",
+    "merge PDF in order",
+    "check PDF page count"
+  ],
+  "publishedAt": "2026-12-03",
+  "sections": [
+    {
+      "heading": "Write the order before you combine anything",
+      "paragraphs": [
+        "List the parts in the order a reader should see them. An application might start with a cover sheet and form, followed by receipts and supporting documents. Name working copies with two-digit prefixes such as 01, 02, and 03 to make the intended sequence clear when choosing files.",
+        "Open each source and record its page count. Three PDFs with two, one, and four pages should produce seven pages. Knowing the total helps identify a missing file before you send the packet."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Combine with a PDF-aware application",
+      "paragraphs": [
+        "Use an app that imports actual PDF pages. On a Mac, you can use Preview to show page thumbnails, insert pages from another PDF, drag thumbnails into order, and save a separate copy. Keep the original files because accidental replacements can be difficult to undo.",
+        "KaamKit’s PDF Merger currently joins the original file bytes without rebuilding the PDF page structure. A download can appear to open while still omitting pages. Use a PDF-aware app for the final merge until that implementation is corrected."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Review the boundaries between files",
+      "paragraphs": [
+        "Check the last page of the first file and the first page of the second. Repeat at each boundary, then compare the total against the expected count. If the documents contain signatures, forms, or links, check whether those features survive the merge in the PDF app you used."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can I combine photos and existing PDFs in one step?",
+      "answer": "Convert the photos into a PDF first, then add the resulting pages with a PDF-aware app."
+    },
+    {
+      "question": "Does renaming a PDF change page order?",
+      "answer": "No. Names can help you select files in order, but the page sequence is determined when you combine them."
+    }
+  ],
+  "references": [],
+  "internalLinks": [
+    {
+      "label": "Open the KaamKit PDF Merger page",
+      "href": "/tools/pdf-merger"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "title": "How to Format and Minify JSON",
+  "slug": "format-and-minify-json",
+  "topic": "JSON formatter",
+  "metaDescription": "Format a compact JSON response for easier reading, minify it again, and understand what can change when a formatter parses the data.",
+  "summary": "Compact JSON is useful for transferring data. Indented JSON is easier to read when you are debugging a response or reviewing a configuration change.",
+  "category": "Developer Tools",
+  "tags": [
+    "JSON formatter",
+    "minify JSON",
+    "pretty print JSON"
+  ],
+  "publishedAt": "2026-12-03",
+  "sections": [
+    {
+      "heading": "Format the data for review",
+      "paragraphs": [
+        "Copy just the JSON payload, leaving out terminal prompts, HTTP headers, and any code-fence markers. Paste it into the JSON Formatter and choose Format. Nested objects and arrays become easier to see because the tool adds line breaks and indentation.",
+        "Compare a compact response such as {\"id\":12,\"items\":[\"pen\",\"notebook\"]} with the formatted version. The names and values should still describe the same data. Indentation helps you see whether a field belongs to the outer object or to a nested item."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Minify when you need a compact copy",
+      "paragraphs": [
+        "Use Minify to remove optional whitespace around tokens. The whitespace within text values, such as the space in “red pen,” is part of the data and should stay. Copy the output into a test request or use it for a compact fixture."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Keep an original when exact data matters",
+      "paragraphs": [
+        "The formatter parses and serializes the value through JavaScript. Repeated object keys can collapse, and especially large integers can lose precision. If exact bytes, duplicate keys, or large identifiers matter, keep the original and use software suited to your data requirements."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does minifying encrypt the data?",
+      "answer": "No. The data is still plain JSON. Minifying removes formatting whitespace."
+    },
+    {
+      "question": "Can I format a JavaScript object with unquoted keys?",
+      "answer": "Use valid JSON first. Object property names in JSON need double quotes."
+    }
+  ],
+  "references": [
+    {
+      "title": "MDN JSON.parse reference",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse"
+    }
+  ],
+  "internalLinks": [
+    {
+      "label": "Open the KaamKit Json Formatter",
+      "href": "/tools/json-formatter"
+    },
+    {
+      "label": "Learn to validate JSON syntax",
+      "href": "/blog/validate-json-and-fix-syntax-errors"
+    }
+  ]
+}

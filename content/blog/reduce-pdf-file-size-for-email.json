@@ -1,0 +1,56 @@
+{
+  "title": "How to Reduce PDF File Size for Email",
+  "slug": "reduce-pdf-file-size-for-email",
+  "topic": "reduce PDF file size",
+  "metaDescription": "Learn what makes a PDF large and how to create a genuinely smaller copy for email while preserving important pages and text.",
+  "summary": "A PDF that exceeds an email or upload limit often contains high-resolution scans. Start with the source document and decide which details the recipient needs.",
+  "category": "PDF Tools",
+  "tags": [
+    "reduce PDF file size",
+    "PDF compressor",
+    "smaller PDF for email"
+  ],
+  "publishedAt": "2026-12-03",
+  "sections": [
+    {
+      "heading": "Find out what is making your PDF large",
+      "paragraphs": [
+        "Try selecting a sentence in the PDF. Selectable text suggests a document created from a text file or a scan with a text layer. Large scanned pages can still dominate file size even when text is selectable. In an image-heavy PDF, re-exporting the images at a smaller size often helps more than changing a document-wide setting.",
+        "Keep the original intact. If you have a word processor document or design file, export from that source and use an option intended for smaller files or on-screen reading when your application offers one."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Verify the downloaded file",
+      "paragraphs": [
+        "KaamKit’s PDF Compressor currently shows a size estimate and downloads the original PDF data. Use your PDF application’s compression or export feature when you need a smaller copy today.",
+        "After exporting, compare the actual file sizes using your file manager. Open the new copy and review page count, orientation, small text, and selectable text where it matters. If the document contains forms, comments, or links, test them on the copy you intend to send."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Choose quality for the recipient",
+      "paragraphs": [
+        "A readable screen copy can be sufficient for a receipt. Plans, typed reference numbers, and documents intended for printing may need more detail. Try the least aggressive compression that meets the limit and keep the full-quality source for later use."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do I need to rasterize every page?",
+      "answer": "No. When you control the export, keep native text where possible so readers can search and select it."
+    },
+    {
+      "question": "How do I know compression worked?",
+      "answer": "Compare the original and downloaded files in bytes or MB. A smaller displayed estimate alone is not evidence."
+    }
+  ],
+  "references": [],
+  "internalLinks": [
+    {
+      "label": "Open the KaamKit PDF Compressor page",
+      "href": "/tools/pdf-compressor"
+    }
+  ]
+}
