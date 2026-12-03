@@ -57,7 +57,7 @@ export function BlogIndexPage() {
           <BookOpen size={34} aria-hidden="true" />
           <h2>New articles are on the way</h2>
           <p>Our first researched guides will appear here as soon as they are published.</p>
-          <Link to="/" className="button button-primary">Explore KaamKit tools</Link>
+          <Link to="/" className="button button-primary">Explore Ailo Tool tools</Link>
         </div>
       )}
     </div>
@@ -143,7 +143,7 @@ export function BlogArticlePage({ slug }: { slug: string }) {
 
           {post.internalLinks.length > 0 && (
             <section className="blog-related-links">
-              <h2>Explore KaamKit</h2>
+              <h2>Explore Ailo Tool</h2>
               <ul>
                 {post.internalLinks.map((item) => (
                   <li key={item.href}><Link to={item.href}>{item.label}</Link></li>

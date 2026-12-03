@@ -23,7 +23,7 @@
     {
       "heading": "Export the images as a PDF",
       "paragraphs": [
-        "Open KaamKit’s JPG to PDF tool and select the photos. Check the order displayed in the image list and use the move controls if needed. Choose portrait for upright scans or landscape when the material is wider. Set a margin if you want white space around each image.",
+        "Open Ailo Tool’s JPG to PDF tool and select the photos. Check the order displayed in the image list and use the move controls if needed. Choose portrait for upright scans or landscape when the material is wider. Set a margin if you want white space around each image.",
         "Generate the PDF and open the download. Compare it against the image list and verify that orientation, readability, and page count meet your needs."
       ],
       "bullets": []
@@ -49,7 +49,7 @@
   "references": [],
   "internalLinks": [
     {
-      "label": "Open the KaamKit Jpg To Pdf",
+      "label": "Open the Ailo Tool Jpg To Pdf",
       "href": "/tools/jpg-to-pdf"
     },
     {

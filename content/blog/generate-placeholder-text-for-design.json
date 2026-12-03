@@ -15,7 +15,7 @@
     {
       "heading": "Generate the amount you need",
       "paragraphs": [
-        "Open KaamKit’s Lorem Ipsum Generator and pick the number of paragraphs to match the design. Leave the opening phrase enabled if you want the familiar “Lorem ipsum dolor sit amet.” Generate a fresh sample when you need different word lengths and wrapping.",
+        "Open Ailo Tool’s Lorem Ipsum Generator and pick the number of paragraphs to match the design. Leave the opening phrase enabled if you want the familiar “Lorem ipsum dolor sit amet.” Generate a fresh sample when you need different word lengths and wrapping.",
         "Place one paragraph in a content card or several in a draft article layout. A product card should usually use a much shorter sample than a documentation page. Use a length that resembles what you expect people to write."
       ],
       "bullets": []
@@ -49,7 +49,7 @@
   "references": [],
   "internalLinks": [
     {
-      "label": "Open the KaamKit Lorem Ipsum Generator",
+      "label": "Open the Ailo Tool Lorem Ipsum Generator",
       "href": "/tools/lorem-ipsum-generator"
     }
   ]

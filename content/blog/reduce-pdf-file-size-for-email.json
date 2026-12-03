@@ -23,7 +23,7 @@
     {
       "heading": "Verify the downloaded file",
       "paragraphs": [
-        "KaamKit’s PDF Compressor currently shows a size estimate and downloads the original PDF data. Use your PDF application’s compression or export feature when you need a smaller copy today.",
+        "Ailo Tool’s PDF Compressor currently shows a size estimate and downloads the original PDF data. Use your PDF application’s compression or export feature when you need a smaller copy today.",
         "After exporting, compare the actual file sizes using your file manager. Open the new copy and review page count, orientation, small text, and selectable text where it matters. If the document contains forms, comments, or links, test them on the copy you intend to send."
       ],
       "bullets": []
@@ -49,7 +49,7 @@
   "references": [],
   "internalLinks": [
     {
-      "label": "Open the KaamKit PDF Compressor page",
+      "label": "Open the Ailo Tool PDF Compressor page",
       "href": "/tools/pdf-compressor"
     }
   ]

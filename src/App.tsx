@@ -424,9 +424,9 @@ function Home() {
       <section className="section">
         <SectionHeading eyebrow="GOOD TO KNOW" title="Frequently asked questions" />
         <FAQ items={[
-          ['Are KaamKit tools really 100% free?', 'Yes. Every tool on KaamKit is free to use with no limits, hidden paywalls, or subscriptions.'],
+          ['Are Ailo Tool tools really 100% free?', 'Yes. Every tool on Ailo Tool is free to use with no limits, hidden paywalls, or subscriptions.'],
           ['Do you upload my PDF or private files to any server?', 'No. Our browser-based tools process documents and images locally on your device for complete privacy.'],
-          ['Can I extract text from images on my mobile phone?', 'Yes. KaamKit works seamlessly on modern mobile and desktop browsers including Chrome, Safari, and Edge.']
+          ['Can I extract text from images on my mobile phone?', 'Yes. Ailo Tool works seamlessly on modern mobile and desktop browsers including Chrome, Safari, and Edge.']
         ]} />
       </section>
     </>
@@ -612,9 +612,9 @@ function NotFound() {
 
 function BrandLink({ onClick }: { onClick?: () => void }) {
   return (
-    <Link to="/" className="brand" aria-label="KaamKit home" onClick={onClick}>
-      <img className="brand-mark" src="/kaamkit-mark.png" alt="" width={36} height={36} />
-      <span className="brand-wordmark">Kaam<span>Kit</span></span>
+    <Link to="/" className="brand" aria-label="Ailo Tool home" onClick={onClick}>
+      <img className="brand-mark" src="/ailo-tool-mark.png" alt="" width={36} height={36} />
+      <span className="brand-wordmark">Ailo <span>Tool</span></span>
     </Link>
   )
 }
@@ -656,7 +656,7 @@ function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© 2026 KaamKit. Built for real work. All rights reserved.</span>
+        <span>© 2026 Ailo Tool. Built for real work. All rights reserved.</span>
         <span>Runs 100% locally in your browser.</span>
       </div>
     </footer>

@@ -39,7 +39,7 @@ export function ToolFeedback({ toolSlug, toolName }: { toolSlug: string; toolNam
     const url = window.location.href
     if (navigator.share) {
       try {
-        await navigator.share({ title: `${toolName} | KaamKit`, url })
+        await navigator.share({ title: `${toolName} | Ailo Tool`, url })
       } catch {
         // ignore fallback
       }

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Copy, Check, RefreshCw, ShieldCheck, AlertTriangle } from 'lucide-react'
 
 export function JsonFormatterTool() {
-  const [input, setInput] = useState('{\n  "name": "KaamKit",\n  "tools": 14,\n  "features": ["PDF", "Images", "Text", "Developer"],\n  "active": true\n}')
+  const [input, setInput] = useState('{\n  "name": "Ailo Tool",\n  "tools": 14,\n  "features": ["PDF", "Images", "Text", "Developer"],\n  "active": true\n}')
   const [output, setOutput] = useState('')
   const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
@@ -389,7 +389,7 @@ export function UuidGeneratorTool() {
 }
 
 export function Base64Tool() {
-  const [input, setInput] = useState('Hello, KaamKit!')
+  const [input, setInput] = useState('Hello, Ailo Tool!')
   const [output, setOutput] = useState('')
   const [mode, setMode] = useState<'encode' | 'decode'>('encode')
   const [copied, setCopied] = useState(false)

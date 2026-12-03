@@ -23,12 +23,12 @@ export const categories = [
 
 const tool = (name: string, slug: string, category: string, description: string, icon: Tool['icon'], popular = false, customSeoTitle?: string, customSeoDesc?: string): Tool => ({
   name, slug, category, description, icon, popular,
-  seoTitle: customSeoTitle || `${name} - Free Online Tool | KaamKit | ${category}`,
-  seoDescription: customSeoDesc || `${description} Use the ${name} tool online for free on KaamKit with no registration required. Fast, private, and optimized for everyday work.`,
+  seoTitle: customSeoTitle || `${name} - Free Online Tool | Ailo Tool | ${category}`,
+  seoDescription: customSeoDesc || `${description} Use the ${name} tool online for free on Ailo Tool with no registration required. Fast, private, and optimized for everyday work.`,
 })
 
 export const tools: Tool[] = [
-  tool('Image to Text Converter', 'image-to-text', 'Image Tools', 'Extract text from images online for free. Convert JPG, PNG, and photos into editable text with client-side OCR.', ScanText, true, 'Image to Text Converter Online Free - Extract Text from Image | KaamKit', 'Convert image to text online for free with KaamKit. Extract text from JPG, PNG, and photos instantly in your browser. 100% free OCR tool with no signup required.'),
+  tool('Image to Text Converter', 'image-to-text', 'Image Tools', 'Extract text from images online for free. Convert JPG, PNG, and photos into editable text with client-side OCR.', ScanText, true, 'Image to Text Converter Online Free - Extract Text from Image | Ailo Tool', 'Convert image to text online for free with Ailo Tool. Extract text from JPG, PNG, and photos instantly in your browser. 100% free OCR tool with no signup required.'),
   tool('PDF Compressor', 'pdf-compressor', 'PDF Tools', 'Reduce PDF file size while keeping documents easy to share.', FileText, true),
   tool('PDF Merger', 'pdf-merger', 'PDF Tools', 'Combine multiple PDF files into one organized document.', FileText),
   tool('JPG to PDF', 'jpg-to-pdf', 'PDF Tools', 'Convert JPG images into a clean PDF document.', FileImage),

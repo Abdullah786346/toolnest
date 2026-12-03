@@ -251,7 +251,7 @@ function validateDraft(draft, citations, existingPosts, date) {
 
   for (const link of draft.internalLinks) {
     if (allowedInternalLinks.get(link.href) !== link.label) {
-      throw new Error(`Unrecognized KaamKit internal link: ${link.href}`)
+      throw new Error(`Unrecognized Ailo Tool internal link: ${link.href}`)
     }
   }
 
@@ -307,7 +307,7 @@ function buildPrompt(date, count, existingPosts, feedback = '') {
     .join('\n') || '- No articles have been published yet.'
   const internalLinkList = internalLinks.map((item) => `- ${item.label}: ${item.href}`).join('\n')
 
-  return `Create exactly ${count} original KaamKit blog article${count === 1 ? '' : 's'} for ${date} (UTC).
+  return `Create exactly ${count} original Ailo Tool blog article${count === 1 ? '' : 's'} for ${date} (UTC).
 
 Editorial rules:
 - Use web search to select fresh, useful subjects and verify all current or time-sensitive claims using reliable primary sources where possible (official product documentation, regulators, company announcements, or research publishers).
@@ -316,7 +316,7 @@ Editorial rules:
 - Use original wording; do not copy source phrasing. Do not write promotional filler, unsupported guarantees, or thin content.
 - Each article body must be 800-1200 words, excluding its title, summary, references, and FAQs. Use "Introduction" as the first section heading and "Conclusion" or "Key takeaways" as the final heading. Include a clearly labeled practical example or step-by-step section.
 - Give each article a descriptive 35-54 character SEO title (the site adds its brand suffix), a 120-160 character meta description, a short summary, a readable unique URL slug, one category from the allowed set, and 3-8 relevant tags.
-- Include at least three useful FAQs. Include at least two real URLs returned by web search in references; never invent or guess source URLs. Do not use KaamKit pages as external references.
+- Include at least three useful FAQs. Include at least two real URLs returned by web search in references; never invent or guess source URLs. Do not use Ailo Tool pages as external references.
 - Add 1-3 relevant internal links, and use only the exact label and path pairs below:
 ${internalLinkList}
 - The requested articles must cover different topics and must not repeat these already-published topics:
@@ -351,7 +351,7 @@ async function requestArticles(apiKey, model, date, count, existingPosts, feedba
       input: [
         {
           role: 'system',
-          content: "You are KaamKit's careful editorial researcher and writer. Verify facts with live web search and do not fabricate.",
+          content: "You are Ailo Tool's careful editorial researcher and writer. Verify facts with live web search and do not fabricate.",
         },
         {
           role: 'user',

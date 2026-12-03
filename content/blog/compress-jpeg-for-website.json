@@ -24,14 +24,14 @@
     {
       "heading": "Check dimensions and file size separately",
       "paragraphs": [
-        "Dimensions describe how many pixels the image contains. File size describes how much data the browser needs to download. Lowering JPEG quality reduces file size while keeping the same pixel dimensions in KaamKit. If the source photo is much larger than the space it needs to fill, crop or resize a copy in your image editor before compressing it."
+        "Dimensions describe how many pixels the image contains. File size describes how much data the browser needs to download. Lowering JPEG quality reduces file size while keeping the same pixel dimensions in Ailo Tool. If the source photo is much larger than the space it needs to fill, crop or resize a copy in your image editor before compressing it."
       ],
       "bullets": []
     },
     {
-      "heading": "Compress a photo in KaamKit",
+      "heading": "Compress a photo in Ailo Tool",
       "paragraphs": [
-        "Use the Image Compressor linked below to choose a local file. KaamKit processes the image in the browser and exports a JPEG. Start at the default quality setting of 75, then use the preview and the original and compressed size readings to decide whether to adjust it."
+        "Use the Image Compressor linked below to choose a local file. Ailo Tool processes the image in the browser and exports a JPEG. Start at the default quality setting of 75, then use the preview and the original and compressed size readings to decide whether to adjust it."
       ],
       "bullets": [
         "Look for visible changes around faces, product edges, and smooth areas such as sky or painted walls.",
@@ -42,7 +42,7 @@
     {
       "heading": "When a different format makes sense",
       "paragraphs": [
-        "JPEG is useful for photographs with many colors and gradual changes in tone. If a logo or graphic needs transparency, keep a format that supports it, such as PNG or WebP. The KaamKit compressor outputs JPEG, which cannot preserve transparent areas. For screenshots with small text, compare the JPEG against your original and keep whichever version makes the text easier to read at a suitable file size."
+        "JPEG is useful for photographs with many colors and gradual changes in tone. If a logo or graphic needs transparency, keep a format that supports it, such as PNG or WebP. The Ailo Tool compressor outputs JPEG, which cannot preserve transparent areas. For screenshots with small text, compare the JPEG against your original and keep whichever version makes the text easier to read at a suitable file size."
       ],
       "bullets": []
     },
@@ -57,7 +57,7 @@
   "faqs": [
     {
       "question": "Will compressing a JPEG change its dimensions?",
-      "answer": "KaamKit keeps the source pixel dimensions. Adjust the dimensions in an image editor first if the source is larger than your page needs."
+      "answer": "Ailo Tool keeps the source pixel dimensions. Adjust the dimensions in an image editor first if the source is larger than your page needs."
     },
     {
       "question": "Can I compress a PNG with this tool?",
@@ -72,7 +72,7 @@
   ],
   "internalLinks": [
     {
-      "label": "Compress a photo with the KaamKit Image Compressor",
+      "label": "Compress a photo with the Ailo Tool Image Compressor",
       "href": "/tools/image-compressor"
     }
   ]

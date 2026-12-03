@@ -23,7 +23,7 @@
     {
       "heading": "Preview the draft and save it",
       "paragraphs": [
-        "Paste your own Markdown into the KaamKit editor. Use the Preview view to check common formatting such as headings, links, and emphasis. Switch to the HTML view if you need to examine how the editor converts those basics. Download or copy the Markdown as the source for your repository.",
+        "Paste your own Markdown into the Ailo Tool editor. Use the Preview view to check common formatting such as headings, links, and emphasis. Switch to the HTML view if you need to examine how the editor converts those basics. Download or copy the Markdown as the source for your repository.",
         "Render the final file on GitHub if that is where readers will see it. Different Markdown renderers support different features, so check any tables, code fences, or task lists in the destination. Confirm each relative link opens the intended repository file."
       ],
       "bullets": []
@@ -54,7 +54,7 @@
   ],
   "internalLinks": [
     {
-      "label": "Open the KaamKit Markdown Editor",
+      "label": "Open the Ailo Tool Markdown Editor",
       "href": "/tools/markdown-editor"
     }
   ]
