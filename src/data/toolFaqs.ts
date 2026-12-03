@@ -10,12 +10,12 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
     {
       question: 'How do I convert an image to text online for free?',
       answer:
-        'Upload your image (JPG, PNG, or WebP) to Ailo Tool Image to Text Converter. The browser engine processes the optical characters locally and displays the extracted text in an editable text workspace.',
+        'Upload your image (JPG, PNG, or WebP) to AiloTools Image to Text Converter. The browser engine processes the optical characters locally and displays the extracted text in an editable text workspace.',
     },
     {
       question: 'Does this Image to Text Converter upload my photos to any server?',
       answer:
-        'No. Ailo Tool processes images 100% locally in your web browser. Your private photos, documents, and extracted text never leave your device.',
+        'No. AiloTools processes images 100% locally in your web browser. Your private photos, documents, and extracted text never leave your device.',
     },
     {
       question: 'Can I copy or download the extracted text?',
@@ -25,24 +25,24 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
     {
       question: 'What image formats are supported for text extraction?',
       answer:
-        'Ailo Tool supports all standard web image formats including JPG, JPEG, PNG, WebP, GIF, and BMP files.',
+        'AiloTools supports all standard web image formats including JPG, JPEG, PNG, WebP, GIF, and BMP files.',
     },
   ],
   'pdf-to-ppt': [
     {
       question: 'How do I convert a PDF to PowerPoint for free?',
       answer:
-        'Simply upload your PDF file to Ailo Tool, review the slide deck layout in the interactive previewer, and click "Download PowerPoint (.pptx)". The file will download immediately with no fee and no signup.',
+        'Simply upload your PDF file to AiloTools, review the slide deck layout in the interactive previewer, and click "Download PowerPoint (.pptx)". The file will download immediately with no fee and no signup.',
     },
     {
       question: 'Can I edit the text in the converted PowerPoint presentation?',
       answer:
-        'Yes! Ailo Tool generates genuine Microsoft PowerPoint OpenXML (.pptx) presentation files with editable text boxes, titles, and bullet points. You can change words, adjust fonts, add animations, and modify formatting in Microsoft PowerPoint or Google Slides.',
+        'Yes! AiloTools generates genuine Microsoft PowerPoint OpenXML (.pptx) presentation files with editable text boxes, titles, and bullet points. You can change words, adjust fonts, add animations, and modify formatting in Microsoft PowerPoint or Google Slides.',
     },
     {
       question: 'Is my confidential PDF file safe?',
       answer:
-        'Yes, completely. Ailo Tool runs client-side inside your browser engine. Your files are not uploaded to our servers, stored in databases, or reviewed by anyone. Once you close your browser tab, memory is cleared.',
+        'Yes, completely. AiloTools runs client-side inside your browser engine. Your files are not uploaded to our servers, stored in databases, or reviewed by anyone. Once you close your browser tab, memory is cleared.',
     },
     {
       question: 'Does the converted presentation work on Mac and Google Slides?',
@@ -52,14 +52,14 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
     {
       question: 'Can I choose between 16:9 widescreen and 4:3 standard slides?',
       answer:
-        'Yes. Ailo Tool provides a quick slide ratio toggle so you can create modern 16:9 widescreen presentations for modern displays, or 4:3 standard slides for classic conference projectors.',
+        'Yes. AiloTools provides a quick slide ratio toggle so you can create modern 16:9 widescreen presentations for modern displays, or 4:3 standard slides for classic conference projectors.',
     },
   ],
   'pdf-compressor': [
     {
       question: 'How do I reduce PDF file size without losing quality?',
       answer:
-        'Select your PDF in Ailo Tool PDF Compressor and choose your desired compression level (Basic, Recommended, or Maximum). The tool optimizes document streams and images directly in your browser.',
+        'Select your PDF in AiloTools PDF Compressor and choose your desired compression level (Basic, Recommended, or Maximum). The tool optimizes document streams and images directly in your browser.',
     },
     {
       question: 'How much can my PDF file size be reduced?',
@@ -69,19 +69,19 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
     {
       question: 'Does PDF compression upload my documents to the cloud?',
       answer:
-        'No. Ailo Tool processes PDF files locally in your browser session using web standards. No document data leaves your device.',
+        'No. AiloTools processes PDF files locally in your browser session using web standards. No document data leaves your device.',
     },
     {
       question: 'Is there a file size limit or fee for compressing PDFs?',
       answer:
-        'No. Ailo Tool PDF Compressor is completely free with no document quotas, subscription paywalls, or hidden charges.',
+        'No. AiloTools PDF Compressor is completely free with no document quotas, subscription paywalls, or hidden charges.',
     },
   ],
   'pdf-merger': [
     {
       question: 'How do I combine multiple PDF files into one document?',
       answer:
-        'Upload two or more PDF documents into Ailo Tool PDF Merger, arrange them in your preferred sequence, and click "Merge PDFs" to download a single combined PDF file.',
+        'Upload two or more PDF documents into AiloTools PDF Merger, arrange them in your preferred sequence, and click "Merge PDFs" to download a single combined PDF file.',
     },
     {
       question: 'Can I reorder or delete files before merging?',
@@ -103,7 +103,7 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
     {
       question: 'How do I extract specific pages from a PDF?',
       answer:
-        'Upload your PDF file to Ailo Tool PDF Splitter, enter your desired page range (for example "1-3, 5, 8-10"), and click "Extract Selected Pages" to save them as a new PDF.',
+        'Upload your PDF file to AiloTools PDF Splitter, enter your desired page range (for example "1-3, 5, 8-10"), and click "Extract Selected Pages" to save them as a new PDF.',
     },
     {
       question: 'Can I split non-consecutive pages into a new document?',
@@ -111,16 +111,16 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
         'Yes. You can specify single pages, ranges, or custom commas-separated combinations to extract precisely the pages you need.',
     },
     {
-      question: 'Does Ailo Tool add watermarks to split PDF pages?',
+      question: 'Does AiloTools add watermarks to split PDF pages?',
       answer:
-        'No. All documents generated by Ailo Tool are 100% clean and free of watermarks or advertising stamps.',
+        'No. All documents generated by AiloTools are 100% clean and free of watermarks or advertising stamps.',
     },
   ],
   'pdf-to-jpg': [
     {
       question: 'How do I convert PDF pages into high-resolution JPG images?',
       answer:
-        'Upload your PDF document to Ailo Tool PDF to JPG converter and click "Download as .JPG". Each page is rendered at high resolution for easy sharing.',
+        'Upload your PDF document to AiloTools PDF to JPG converter and click "Download as .JPG". Each page is rendered at high resolution for easy sharing.',
     },
     {
       question: 'Can I convert multi-page PDFs to JPG images?',
@@ -137,7 +137,7 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
     {
       question: 'How do I convert multiple JPG and PNG images into a PDF?',
       answer:
-        'Select or drag and drop your photos into Ailo Tool JPG to PDF tool, reorder the pages using the up/down arrows, select orientation (Portrait/Landscape) and page size (A4/Letter), then click "Convert to PDF".',
+        'Select or drag and drop your photos into AiloTools JPG to PDF tool, reorder the pages using the up/down arrows, select orientation (Portrait/Landscape) and page size (A4/Letter), then click "Convert to PDF".',
     },
     {
       question: 'Can I change the order of images before generating the PDF?',
@@ -147,19 +147,19 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
     {
       question: 'Can I choose between A4 and US Letter page sizes?',
       answer:
-        'Yes. Ailo Tool lets you choose between A4 standard and US Letter page formats with automatic proportional image centering.',
+        'Yes. AiloTools lets you choose between A4 standard and US Letter page formats with automatic proportional image centering.',
     },
   ],
   'image-compressor': [
     {
       question: 'How does client-side image compression work?',
       answer:
-        'Ailo Tool utilizes HTML5 Canvas and browser image processing algorithms to optimize image encoding quality without uploading your photo to any third-party server.',
+        'AiloTools utilizes HTML5 Canvas and browser image processing algorithms to optimize image encoding quality without uploading your photo to any third-party server.',
     },
     {
-      question: 'What image formats can I compress with Ailo Tool?',
+      question: 'What image formats can I compress with AiloTools?',
       answer:
-        'Ailo Tool Image Compressor supports JPG, PNG, and WebP image formats with real-time compression ratio preview.',
+        'AiloTools Image Compressor supports JPG, PNG, and WebP image formats with real-time compression ratio preview.',
     },
     {
       question: 'Will compressing an image reduce its dimensions?',
@@ -184,7 +184,7 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
         'Yes. The "Maintain aspect ratio lock" checkbox ensures that changing width automatically updates height proportionally so your image never looks stretched or squished.',
     },
     {
-      question: 'Does Ailo Tool resize photos without quality loss?',
+      question: 'Does AiloTools resize photos without quality loss?',
       answer:
         'Yes. The canvas renderer applies anti-aliasing and smoothing algorithms to ensure resized graphics remain sharp.',
     },
@@ -193,7 +193,7 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
     {
       question: 'How do I convert a JPG picture to PNG format?',
       answer:
-        'Upload your JPG file to Ailo Tool JPG to PNG converter and click Download as .PNG. The conversion executes instantly in your browser.',
+        'Upload your JPG file to AiloTools JPG to PNG converter and click Download as .PNG. The conversion executes instantly in your browser.',
     },
     {
       question: 'Why should I convert JPG to PNG?',
@@ -229,7 +229,7 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
     {
       question: 'How do I crop an image online for free?',
       answer:
-        'Upload your image to Ailo Tool Image Cropper, adjust your desired dimensions or boundary, and download the cropped photo immediately.',
+        'Upload your image to AiloTools Image Cropper, adjust your desired dimensions or boundary, and download the cropped photo immediately.',
     },
     {
       question: 'Does cropping reduce photo clarity?',
@@ -239,7 +239,7 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
   ],
   'word-counter': [
     {
-      question: 'How does the Ailo Tool Word Counter calculate words and characters?',
+      question: 'How does the AiloTools Word Counter calculate words and characters?',
       answer:
         'The tool parses text streams in real time, calculating word counts by whitespace boundaries, characters with spaces, characters without spaces, sentences, and paragraphs.',
     },
@@ -270,10 +270,10 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
     {
       question: 'What text cases can I convert between?',
       answer:
-        'Ailo Tool Case Converter supports UPPERCASE, lowercase, Title Case, Sentence case, camelCase, kebab-case, and snake_case with a single click.',
+        'AiloTools Case Converter supports UPPERCASE, lowercase, Title Case, Sentence case, camelCase, kebab-case, and snake_case with a single click.',
     },
     {
-      question: 'How does Title Case work in Ailo Tool?',
+      question: 'How does Title Case work in AiloTools?',
       answer:
         'Title Case capitalizes the first letter of each word in your phrase, making it ideal for article headlines, book titles, and formal documents.',
     },
@@ -282,7 +282,7 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
     {
       question: 'How do I remove duplicate lines from a text list?',
       answer:
-        'Paste your lines of text into Ailo Tool Remove Duplicate Lines tool, select your options (trim whitespace or case-sensitive), and click "Remove Duplicates". Unique lines are returned instantly.',
+        'Paste your lines of text into AiloTools Remove Duplicate Lines tool, select your options (trim whitespace or case-sensitive), and click "Remove Duplicates". Unique lines are returned instantly.',
     },
     {
       question: 'Can I preserve original line ordering while removing duplicates?',
@@ -294,7 +294,7 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
     {
       question: 'How can I sort text lines alphabetically?',
       answer:
-        'Paste your list into Ailo Tool Text Sorter and click "Sort A → Z" or "Sort Z → A". You can also sort by line length, reverse the list, or randomly shuffle lines.',
+        'Paste your list into AiloTools Text Sorter and click "Sort A → Z" or "Sort Z → A". You can also sort by line length, reverse the list, or randomly shuffle lines.',
     },
     {
       question: 'Does the sorter support special characters and international accents?',
@@ -318,7 +318,7 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
     {
       question: 'What types of percentage calculations can I solve?',
       answer:
-        'Ailo Tool Percentage Calculator supports three major modes: finding what X% of Y is, finding what percentage X is of Y, and calculating the percentage increase or decrease between two numbers.',
+        'AiloTools Percentage Calculator supports three major modes: finding what X% of Y is, finding what percentage X is of Y, and calculating the percentage increase or decrease between two numbers.',
     },
     {
       question: 'Can I calculate percentage changes with decimal values?',
@@ -330,7 +330,7 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
     {
       question: 'How does the age calculator determine exact age?',
       answer:
-        'Select your date of birth, and Ailo Tool calculates your exact chronological age in years, months, and days, along with total days lived, total hours, and countdown to your next birthday.',
+        'Select your date of birth, and AiloTools calculates your exact chronological age in years, months, and days, along with total days lived, total hours, and countdown to your next birthday.',
     },
     {
       question: 'Does the age calculator account for leap years and month lengths?',
@@ -352,7 +352,7 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
     {
       question: 'Can I use both Metric (cm/kg) and Imperial (feet/inches/lbs) units?',
       answer:
-        'Yes. Ailo Tool provides dedicated tabs for Metric and Imperial measurements with an interactive color-coded health gauge.',
+        'Yes. AiloTools provides dedicated tabs for Metric and Imperial measurements with an interactive color-coded health gauge.',
     },
   ],
   'discount-calculator': [
@@ -376,7 +376,7 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
     {
       question: 'Which standard GST slabs can I calculate?',
       answer:
-        'Ailo Tool offers quick preset buttons for standard tax rates (5%, 12%, 18%, 28%) along with a custom rate input for international VAT or local sales tax.',
+        'AiloTools offers quick preset buttons for standard tax rates (5%, 12%, 18%, 28%) along with a custom rate input for international VAT or local sales tax.',
     },
   ],
   'loan-calculator': [
@@ -395,7 +395,7 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
     {
       question: 'How do I beautify and format unformatted JSON?',
       answer:
-        'Paste your JSON string into Ailo Tool JSON Formatter and click "Format (2 Spaces)" or "Format (4 Spaces)". The tool parses the structure and formats it with readable indentation.',
+        'Paste your JSON string into AiloTools JSON Formatter and click "Format (2 Spaces)" or "Format (4 Spaces)". The tool parses the structure and formats it with readable indentation.',
     },
     {
       question: 'Can I minify JSON to reduce payload size for APIs?',
@@ -410,14 +410,14 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
   ],
   'json-validator': [
     {
-      question: 'How does the Ailo Tool JSON Validator check syntax?',
+      question: 'How does the AiloTools JSON Validator check syntax?',
       answer:
         'Paste your code and click "Validate JSON". The validator checks bracket pairing, quotation syntax, comma placement, and data types, highlighting the exact error message if invalid.',
     },
     {
       question: 'What details are provided for valid JSON?',
       answer:
-        'For valid JSON, Ailo Tool reports root structure type (Object or Array), top-level property count, and total payload size in bytes.',
+        'For valid JSON, AiloTools reports root structure type (Object or Array), top-level property count, and total payload size in bytes.',
     },
   ],
   'base64-encoder-decoder': [
@@ -463,9 +463,9 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
   ],
   'password-generator': [
     {
-      question: 'How does Ailo Tool generate secure passwords?',
+      question: 'How does AiloTools generate secure passwords?',
       answer:
-        'Ailo Tool uses the browser native `crypto.getRandomValues()` API to generate cryptographically random strings that are immune to predictable pattern attacks.',
+        'AiloTools uses the browser native `crypto.getRandomValues()` API to generate cryptographically random strings that are immune to predictable pattern attacks.',
     },
     {
       question: 'What character sets can I include in my password?',
@@ -475,7 +475,7 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
     {
       question: 'Are generated passwords saved anywhere?',
       answer:
-        'Never. Passwords are generated exclusively on your device in temporary memory. Ailo Tool has no database, telemetry, or server storage for generated passwords.',
+        'Never. Passwords are generated exclusively on your device in temporary memory. AiloTools has no database, telemetry, or server storage for generated passwords.',
     },
   ],
 }
@@ -492,20 +492,20 @@ export function getToolFaqs(tool: Tool): FaqItem[] {
   // Contextual fallback tailored to the specific tool name and category
   return [
     {
-      question: `How do I use the ${tool.name} tool on Ailo Tool?`,
+      question: `How do I use the ${tool.name} tool on AiloTools?`,
       answer: `Using ${tool.name} is quick and straightforward. Enter or upload your input into the workspace, adjust any desired options, and get your processed result instantly with zero software installation.`,
     },
     {
       question: `Is ${tool.name} free to use?`,
-      answer: `Yes, ${tool.name} is 100% free to use online on Ailo Tool with no registration, no subscription fees, and no usage limitations.`,
+      answer: `Yes, ${tool.name} is 100% free to use online on AiloTools with no registration, no subscription fees, and no usage limitations.`,
     },
     {
-      question: `Does Ailo Tool store or upload my data when using ${tool.name}?`,
+      question: `Does AiloTools store or upload my data when using ${tool.name}?`,
       answer: `No. ${tool.name} processes data locally in your browser engine. Your files, documents, and inputs remain private on your computer or mobile device.`,
     },
     {
       question: `Can I use ${tool.name} on mobile phones and tablets?`,
-      answer: `Yes. Ailo Tool is fully responsive and optimized to run smoothly on desktop computers, iOS, Android, and tablets in all modern browsers.`,
+      answer: `Yes. AiloTools is fully responsive and optimized to run smoothly on desktop computers, iOS, Android, and tablets in all modern browsers.`,
     },
     {
       question: `Do I need to create an account to use ${tool.name}?`,

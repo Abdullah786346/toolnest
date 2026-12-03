@@ -15,7 +15,7 @@
     {
       "heading": "Prepare a clean list",
       "paragraphs": [
-        "Paste a working copy of the list into Ailo Tool’s Text Sorter. Remove a header line before you sort if it needs to remain at the top. Check for blank lines and accidental leading spaces, especially when the text came from a spreadsheet or formatted document.",
+        "Paste a working copy of the list into AiloTools’s Text Sorter. Remove a header line before you sort if it needs to remain at the top. Check for blank lines and accidental leading spaces, especially when the text came from a spreadsheet or formatted document.",
         "Select A–Z for an alphabetical list, or Z–A to reverse it. For labels in a constrained interface, use the line length option to bring shorter entries to the top. Line length measures the text in the line, so spaces can affect the result."
       ],
       "bullets": []
@@ -48,7 +48,7 @@
   "references": [],
   "internalLinks": [
     {
-      "label": "Open the Ailo Tool Text Sorter",
+      "label": "Open the AiloTools Text Sorter",
       "href": "/tools/text-sorter"
     },
     {

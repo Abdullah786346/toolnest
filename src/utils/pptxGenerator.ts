@@ -25,7 +25,7 @@ export async function generatePptxBlob(options: PresentationOptions): Promise<Bl
   const zip = new JSZip()
   const theme = THEME_COLORS[options.theme || 'teal'] || THEME_COLORS.teal
   const slides = options.slides.length > 0 ? options.slides : [
-    { title: options.title || 'Converted Presentation', bullets: ['Generated with Ailo Tool PDF to PPT Converter'] }
+    { title: options.title || 'Converted Presentation', bullets: ['Generated with AiloTools PDF to PPT Converter'] }
   ]
 
   // Slide dimensions
@@ -230,7 +230,7 @@ export async function generatePptxBlob(options: PresentationOptions): Promise<Bl
               <a:rPr lang="en-US" sz="1100">
                 <a:solidFill><a:srgbClr val="${theme.accent}"/></a:solidFill>
               </a:rPr>
-              <a:t>Generated with Ailo Tool · onlinetoolnest.tech</a:t>
+              <a:t>Generated with AiloTools · onlinetoolnest.tech</a:t>
             </a:r>
           </a:p>
         </p:txBody>

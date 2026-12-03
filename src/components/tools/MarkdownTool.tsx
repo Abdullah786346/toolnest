@@ -3,7 +3,7 @@ import { Copy, Eye, Code, Download } from 'lucide-react'
 import { useToast } from '../common/Toast'
 
 export function MarkdownTool() {
-  const [markdown, setMarkdown] = useState(`# Welcome to Ailo Tool Markdown Editor
+  const [markdown, setMarkdown] = useState(`# Welcome to AiloTools Markdown Editor
 
 ## Features
 - **Live Markdown Preview**
@@ -16,7 +16,7 @@ export function MarkdownTool() {
 ### Code Example
 \`\`\`javascript
 const greet = (name) => \`Hello, \${name}!\`;
-console.log(greet('Ailo Tool User'));
+console.log(greet('AiloTools User'));
 \`\`\`
 
 - [x] Create document

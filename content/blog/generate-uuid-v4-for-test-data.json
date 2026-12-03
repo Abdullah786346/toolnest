@@ -15,7 +15,7 @@
     {
       "heading": "Choose a format your system accepts",
       "paragraphs": [
-        "Ailo Tool uses the browser’s random UUID generator to create version 4 UUIDs. The standard text form has 32 hexadecimal digits separated into five groups by hyphens. Keep hyphens enabled unless the destination specifically expects compact identifiers.",
+        "AiloTools uses the browser’s random UUID generator to create version 4 UUIDs. The standard text form has 32 hexadecimal digits separated into five groups by hyphens. Keep hyphens enabled unless the destination specifically expects compact identifiers.",
         "If a field accepts uppercase or lowercase, choose the form your other fixtures use. Normalizing regularly can make snapshots and logs easier to compare. Changing the letter case does not generate a different UUID value."
       ],
       "bullets": []
@@ -54,7 +54,7 @@
   ],
   "internalLinks": [
     {
-      "label": "Open the Ailo Tool Uuid Generator",
+      "label": "Open the AiloTools Uuid Generator",
       "href": "/tools/uuid-generator"
     }
   ]

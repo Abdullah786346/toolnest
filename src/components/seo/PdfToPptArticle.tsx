@@ -6,7 +6,7 @@ export function PdfToPptArticle() {
       <h2>How to Convert PDF to PowerPoint Online in 3 Steps</h2>
       <p>
         Transforming your static PDF files into completely editable Microsoft PowerPoint (PPT/PPTX)
-        slides is fast and intuitive with Ailo Tool. No software installation, registration, or email is required.
+        slides is fast and intuitive with AiloTools. No software installation, registration, or email is required.
       </p>
 
       <div className="steps-list">
@@ -41,13 +41,13 @@ export function PdfToPptArticle() {
         </div>
       </div>
 
-      <h2>Why Ailo Tool is the Best Free PDF to PPT Converter</h2>
+      <h2>Why AiloTools is the Best Free PDF to PPT Converter</h2>
       <div className="seo-features-grid">
         <div className="seo-feature-card">
           <ShieldCheck size={26} className="text-emerald" />
           <h3>100% Private & Browser-Based</h3>
           <p>
-            Unlike traditional converters that send confidential files to cloud servers, Ailo Tool processes your documents client-side. Your sensitive data never leaves your device.
+            Unlike traditional converters that send confidential files to cloud servers, AiloTools processes your documents client-side. Your sensitive data never leaves your device.
           </p>
         </div>
 
@@ -68,13 +68,13 @@ export function PdfToPptArticle() {
         </div>
       </div>
 
-      <h2>Ailo Tool vs. Other PDF to PPT Converters</h2>
+      <h2>AiloTools vs. Other PDF to PPT Converters</h2>
       <div className="comparison-table-wrap">
         <table className="comparison-table">
           <thead>
             <tr>
               <th>Feature</th>
-              <th className="highlight-col">Ailo Tool PDF to PPT</th>
+              <th className="highlight-col">AiloTools PDF to PPT</th>
               <th>Other Online Converters</th>
             </tr>
           </thead>
@@ -113,21 +113,21 @@ export function PdfToPptArticle() {
         <details>
           <summary>How do I convert a PDF to PowerPoint for free?</summary>
           <p>
-            Simply upload your PDF file to Ailo Tool, review the slide deck layout in the interactive previewer, and click &quot;Download PowerPoint (.pptx)&quot;. The file will download immediately with no fee and no signup.
+            Simply upload your PDF file to AiloTools, review the slide deck layout in the interactive previewer, and click &quot;Download PowerPoint (.pptx)&quot;. The file will download immediately with no fee and no signup.
           </p>
         </details>
 
         <details>
           <summary>Can I edit the text in the converted PowerPoint presentation?</summary>
           <p>
-            Yes! Ailo Tool generates genuine Microsoft PowerPoint OpenXML (.pptx) presentation files with editable text boxes, titles, and bullet points. You can change words, adjust fonts, add animations, and modify formatting in Microsoft PowerPoint or Google Slides.
+            Yes! AiloTools generates genuine Microsoft PowerPoint OpenXML (.pptx) presentation files with editable text boxes, titles, and bullet points. You can change words, adjust fonts, add animations, and modify formatting in Microsoft PowerPoint or Google Slides.
           </p>
         </details>
 
         <details>
           <summary>Is my confidential PDF file safe?</summary>
           <p>
-            Yes, completely. Ailo Tool runs client-side inside your browser engine. Your files are not uploaded to our servers, stored in databases, or reviewed by anyone. Once you close your browser tab, memory is cleared.
+            Yes, completely. AiloTools runs client-side inside your browser engine. Your files are not uploaded to our servers, stored in databases, or reviewed by anyone. Once you close your browser tab, memory is cleared.
           </p>
         </details>
 
@@ -141,7 +141,7 @@ export function PdfToPptArticle() {
         <details>
           <summary>Can I choose between 16:9 widescreen and 4:3 standard slides?</summary>
           <p>
-            Yes. Ailo Tool provides a quick slide ratio toggle so you can create modern 16:9 widescreen presentations for modern displays, or 4:3 standard slides for classic conference projectors.
+            Yes. AiloTools provides a quick slide ratio toggle so you can create modern 16:9 widescreen presentations for modern displays, or 4:3 standard slides for classic conference projectors.
           </p>
         </details>
       </div>

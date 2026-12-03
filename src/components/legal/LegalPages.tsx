@@ -32,7 +32,7 @@ export function ContactPage() {
 
       <div className="page-intro">
         <div className="eyebrow">GET IN TOUCH</div>
-        <h1>Contact Ailo Tool</h1>
+        <h1>Contact AiloTools</h1>
         <p>
           Have questions, bug reports, feature requests, or business inquiries? We would love to hear from you.
         </p>
@@ -59,7 +59,7 @@ export function ContactPage() {
             <div className="contact-success-state">
               <CheckCircle size={48} className="text-emerald" style={{ margin: 'auto' }} />
               <h2>Message Sent!</h2>
-              <p>Thank you for reaching out to Ailo Tool. We have received your inquiry and will respond shortly.</p>
+              <p>Thank you for reaching out to AiloTools. We have received your inquiry and will respond shortly.</p>
               <button
                 type="button"
                 className="button button-primary"
@@ -147,19 +147,19 @@ export function PrivacyPolicyPage() {
         <div className="eyebrow">LAST UPDATED: 2026</div>
         <h1>Privacy Policy</h1>
         <p>
-          At Ailo Tool (accessible from https://www.onlinetoolnest.tech), one of our main priorities is the privacy of our visitors.
+          At AiloTools (accessible from https://www.onlinetoolnest.tech), one of our main priorities is the privacy of our visitors.
         </p>
       </div>
 
       <div className="article-content">
         <h2>1. Client-Side Processing Privacy Guarantee</h2>
         <p>
-          Ailo Tool provides web-based productivity tools including PDF utilities, image compressors, text utilities, and code formatters. All file transformations and data processing occur strictly inside your web browser (client-side) using HTML5 APIs, WebAssembly, and JavaScript. <strong>We do not upload, collect, store, or inspect your documents, images, or input text on any server.</strong>
+          AiloTools provides web-based productivity tools including PDF utilities, image compressors, text utilities, and code formatters. All file transformations and data processing occur strictly inside your web browser (client-side) using HTML5 APIs, WebAssembly, and JavaScript. <strong>We do not upload, collect, store, or inspect your documents, images, or input text on any server.</strong>
         </p>
 
         <h2>2. Log Files</h2>
         <p>
-          Ailo Tool follows a standard procedure of using log files. These files log visitors when they visit websites. All hosting companies do this as part of hosting services&apos; analytics. The information collected by log files includes internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date and time stamp, referring/exit pages, and possibly the number of clicks. These are not linked to any information that is personally identifiable.
+          AiloTools follows a standard procedure of using log files. These files log visitors when they visit websites. All hosting companies do this as part of hosting services&apos; analytics. The information collected by log files includes internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date and time stamp, referring/exit pages, and possibly the number of clicks. These are not linked to any information that is personally identifiable.
         </p>
 
         <h2>3. Google DoubleClick DART Cookie & Third-Party Advertising</h2>
@@ -174,17 +174,17 @@ export function PrivacyPolicyPage() {
 
         <h2>4. Advertising Partners Privacy Policies</h2>
         <p>
-          You may consult this list to find the Privacy Policy for each of the advertising partners of Ailo Tool. Third-party ad servers or ad networks use technologies like cookies, JavaScript, or Web Beacons that are used in their respective advertisements and links that appear on Ailo Tool, which are sent directly to users&apos; browsers. They automatically receive your IP address when this occurs. These technologies are used to measure the effectiveness of their advertising campaigns and/or to personalize the advertising content that you see on websites that you visit.
+          You may consult this list to find the Privacy Policy for each of the advertising partners of AiloTools. Third-party ad servers or ad networks use technologies like cookies, JavaScript, or Web Beacons that are used in their respective advertisements and links that appear on AiloTools, which are sent directly to users&apos; browsers. They automatically receive your IP address when this occurs. These technologies are used to measure the effectiveness of their advertising campaigns and/or to personalize the advertising content that you see on websites that you visit.
         </p>
 
         <h2>5. Third Party Privacy Policies</h2>
         <p>
-          Ailo Tool&apos;s Privacy Policy does not apply to other advertisers or websites. Thus, we are advising you to consult the respective Privacy Policies of these third-party ad servers for more detailed information. It may include their practices and instructions about how to opt-out of certain options.
+          AiloTools&apos;s Privacy Policy does not apply to other advertisers or websites. Thus, we are advising you to consult the respective Privacy Policies of these third-party ad servers for more detailed information. It may include their practices and instructions about how to opt-out of certain options.
         </p>
 
         <h2>6. Children&apos;s Information</h2>
         <p>
-          Another part of our priority is adding protection for children while using the internet. We encourage parents and guardians to observe, participate in, and/or monitor and guide their online activity. Ailo Tool does not knowingly collect any Personal Identifiable Information from children under the age of 13.
+          Another part of our priority is adding protection for children while using the internet. We encourage parents and guardians to observe, participate in, and/or monitor and guide their online activity. AiloTools does not knowingly collect any Personal Identifiable Information from children under the age of 13.
         </p>
 
         <h2>7. Contact Us</h2>
@@ -201,26 +201,26 @@ export function AboutPage() {
     <div className="page-wrap legal-page">
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         <Link to="/">Home</Link>
-        <span>/ About Ailo Tool</span>
+        <span>/ About AiloTools</span>
       </nav>
 
       <div className="page-intro">
         <div className="eyebrow">ABOUT TOOLNEST</div>
         <h1>Fast, Private & Essential Online Utilities</h1>
         <p>
-          Ailo Tool is an independent digital toolbox providing high-performance browser utilities with privacy at its core.
+          AiloTools is an independent digital toolbox providing high-performance browser utilities with privacy at its core.
         </p>
       </div>
 
       <div className="article-content">
         <h2>Our Mission</h2>
         <p>
-          In a world crowded with online converters that require paid subscriptions, impose daily quotas, or mandate email sign-ups, Ailo Tool was built to offer a clean, fast, and free alternative. Every tool on our platform is designed to fulfill everyday tasks—converting PDF to PowerPoint, compressing images, calculating financial parameters, or checking SIM balances—without friction or privacy risks.
+          In a world crowded with online converters that require paid subscriptions, impose daily quotas, or mandate email sign-ups, AiloTools was built to offer a clean, fast, and free alternative. Every tool on our platform is designed to fulfill everyday tasks—converting PDF to PowerPoint, compressing images, calculating financial parameters, or checking SIM balances—without friction or privacy risks.
         </p>
 
         <h2>Client-Side Browser Privacy Architecture</h2>
         <p>
-          We believe your private documents and data should stay private. That is why Ailo Tool tools process data client-side inside your browser engine using modern JavaScript and WebAssembly standards.
+          We believe your private documents and data should stay private. That is why AiloTools tools process data client-side inside your browser engine using modern JavaScript and WebAssembly standards.
         </p>
 
         <div className="seo-features-grid" style={{ margin: '32px 0' }}>
@@ -262,7 +262,7 @@ export function TermsPage() {
         <div className="eyebrow">TERMS OF USE</div>
         <h1>Terms of Service</h1>
         <p>
-          By accessing or using Ailo Tool at https://www.onlinetoolnest.tech, you agree to be bound by these Terms of Service.
+          By accessing or using AiloTools at https://www.onlinetoolnest.tech, you agree to be bound by these Terms of Service.
         </p>
       </div>
 
@@ -274,17 +274,17 @@ export function TermsPage() {
 
         <h2>2. Permitted Use</h2>
         <p>
-          Ailo Tool provides free online software tools for personal, educational, and commercial productivity. You agree to use the website only for lawful purposes and in a manner that does not infringe upon the rights of others.
+          AiloTools provides free online software tools for personal, educational, and commercial productivity. You agree to use the website only for lawful purposes and in a manner that does not infringe upon the rights of others.
         </p>
 
         <h2>3. Intellectual Property</h2>
         <p>
-          The software code, layout, graphics, text, and branding on Ailo Tool are protected by intellectual property laws. You may not copy, modify, distribute, or reverse engineer any portion of the site without explicit permission.
+          The software code, layout, graphics, text, and branding on AiloTools are protected by intellectual property laws. You may not copy, modify, distribute, or reverse engineer any portion of the site without explicit permission.
         </p>
 
         <h2>4. Disclaimer of Warranties</h2>
         <p>
-          The tools and information on Ailo Tool are provided on an &quot;as-is&quot; and &quot;as-available&quot; basis without warranties of any kind, whether express or implied.
+          The tools and information on AiloTools are provided on an &quot;as-is&quot; and &quot;as-available&quot; basis without warranties of any kind, whether express or implied.
         </p>
       </div>
     </div>
@@ -303,7 +303,7 @@ export function DisclaimerPage() {
         <div className="eyebrow">LEGAL DISCLAIMER</div>
         <h1>Disclaimer</h1>
         <p>
-          Information and tools on Ailo Tool are provided for general informational and productivity purposes.
+          Information and tools on AiloTools are provided for general informational and productivity purposes.
         </p>
       </div>
 
@@ -327,9 +327,9 @@ export function SitemapPage() {
 
       <div className="page-intro">
         <div className="eyebrow">SITE OVERVIEW</div>
-        <h1>Ailo Tool HTML Sitemap</h1>
+        <h1>AiloTools HTML Sitemap</h1>
         <p>
-          Browse Ailo Tool’s tools, categories, and blog articles.
+          Browse AiloTools’s tools, categories, and blog articles.
         </p>
       </div>
 
@@ -370,7 +370,7 @@ export function SitemapPage() {
         </div>
 
         <div className="sitemap-card">
-          <h2><FileText size={20} className="text-emerald" /> Ailo Tool Blog ({blogPosts.length})</h2>
+          <h2><FileText size={20} className="text-emerald" /> AiloTools Blog ({blogPosts.length})</h2>
           <div className="sitemap-links-grid">
             <Link to="/blog" style={{ fontWeight: 600 }}>All Blog Articles</Link>
             {blogPosts.map((post) => (

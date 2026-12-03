@@ -15,7 +15,7 @@
     {
       "heading": "Start with an exact HEX value",
       "paragraphs": [
-        "Open the Ailo Tool Color Converter and enter a six-digit HEX code. The six digits represent red, green, and blue in pairs. For example, #336699 corresponds to RGB channels 51, 102, and 153.",
+        "Open the AiloTools Color Converter and enter a six-digit HEX code. The six digits represent red, green, and blue in pairs. For example, #336699 corresponds to RGB channels 51, 102, and 153.",
         "Check that you copied the full code from the design source. If you have a three-digit shorthand, expand it first when necessary. For example, #369 expands to #336699. Avoid sampling a screenshot of a gradient when you need the precise brand color."
       ],
       "bullets": []
@@ -54,7 +54,7 @@
   ],
   "internalLinks": [
     {
-      "label": "Open the Ailo Tool Color Converter",
+      "label": "Open the AiloTools Color Converter",
       "href": "/tools/color-converter"
     }
   ]

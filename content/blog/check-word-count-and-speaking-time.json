@@ -30,7 +30,7 @@
     {
       "heading": "Estimate how long a presentation will take",
       "paragraphs": [
-        "Ailo Tool estimates speaking time at 130 words per minute. A 390-word script is about three minutes at that pace. A slower speaker or a demonstration with audience questions needs more time. Read the script out loud once, then cut or add words based on your measured run."
+        "AiloTools estimates speaking time at 130 words per minute. A 390-word script is about three minutes at that pace. A slower speaker or a demonstration with audience questions needs more time. Read the script out loud once, then cut or add words based on your measured run."
       ],
       "bullets": []
     }
@@ -38,7 +38,7 @@
   "faqs": [
     {
       "question": "Does reading time equal speaking time?",
-      "answer": "No. Ailo Tool estimates reading at 200 words per minute and speaking at 130."
+      "answer": "No. AiloTools estimates reading at 200 words per minute and speaking at 130."
     },
     {
       "question": "Why can a social platform show a different character count?",
@@ -48,7 +48,7 @@
   "references": [],
   "internalLinks": [
     {
-      "label": "Open the Ailo Tool Word Counter",
+      "label": "Open the AiloTools Word Counter",
       "href": "/tools/word-counter"
     }
   ]

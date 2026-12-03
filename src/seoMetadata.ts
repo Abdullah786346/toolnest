@@ -14,60 +14,60 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
   const isImageToText = currentTool?.slug === 'image-to-text'
   const isSearchRoute = route === '/search' || Boolean(searchQueryParam)
 
-  let title = 'Ailo Tool | Free Online Tools for Images, PDF, Text & Code'
+  let title = 'AiloTools | Free Online Tools for Images, PDF, Text & Code'
   let description = 'Free online image, PDF, text, and developer tools.'
   let keywords = 'free online tools, image to text, image compressor, pdf compressor, pdf merger, jpg to pdf, word counter, text sorter, json formatter, json validator'
 
   if (!publicPaths.has(route)) {
-    title = 'Page Not Found | Ailo Tool'
-    description = 'This Ailo Tool page could not be found.'
+    title = 'Page Not Found | AiloTools'
+    description = 'This AiloTools page could not be found.'
   } else if (isSearchRoute) {
-    title = searchQueryParam ? `Search Results for "${searchQueryParam}" | Ailo Tool` : 'All Tools | Ailo Tool'
+    title = searchQueryParam ? `Search Results for "${searchQueryParam}" | AiloTools` : 'All Tools | AiloTools'
     description = searchQueryParam
-      ? `Find free online tools matching "${searchQueryParam}" on Ailo Tool.`
-      : 'Browse all Ailo Tool tools for images, PDFs, text, and code.'
+      ? `Find free online tools matching "${searchQueryParam}" on AiloTools.`
+      : 'Browse all AiloTools tools for images, PDFs, text, and code.'
   } else if (isImageToText) {
-    title = 'Image to Text Converter Online Free - Extract Text from Image | Ailo Tool'
-    description = 'Convert image to text online for free with Ailo Tool. Extract English text from JPG, PNG, and WebP images in your browser. 100% free OCR tool with no signup required.'
+    title = 'Image to Text Converter Online Free - Extract Text from Image | AiloTools'
+    description = 'Convert image to text online for free with AiloTools. Extract English text from JPG, PNG, and WebP images in your browser. 100% free OCR tool with no signup required.'
     keywords = 'image to text, image to text converter, image to text converter online free, extract text from image, ocr online, picture to text, photo to text'
   } else if (currentTool) {
     title = currentTool.seoTitle
     description = currentTool.seoDescription
   } else if (currentBlogPost) {
-    title = `${currentBlogPost.title} | Ailo Tool Blog`
+    title = `${currentBlogPost.title} | AiloTools Blog`
     description = currentBlogPost.metaDescription
     keywords = currentBlogPost.tags.join(', ')
   } else if (isBlogIndex) {
-    title = 'Ailo Tool Blog | Practical AI, PDF & Technology Guides'
+    title = 'AiloTools Blog | Practical AI, PDF & Technology Guides'
     description = 'Research-backed, practical guides on AI tools, PDFs, developer tools, technology, and online work.'
-    keywords = 'Ailo Tool blog, AI tools, PDF tools, developer tools, technology guides'
+    keywords = 'AiloTools blog, AI tools, PDF tools, developer tools, technology guides'
   } else if (isBlogArticle) {
-    title = 'Article Not Found | Ailo Tool Blog'
-    description = 'This Ailo Tool blog article could not be found.'
+    title = 'Article Not Found | AiloTools Blog'
+    description = 'This AiloTools blog article could not be found.'
   } else if (category) {
-    title = `${category.name} | Free Online Tools | Ailo Tool`
+    title = `${category.name} | Free Online Tools | AiloTools`
     description = `Browse free ${category.name.toLowerCase()} for fast, practical work online. Private, browser-based tools with no registration required.`
   } else if (route === '/popular') {
-    title = 'Popular Free Online Tools | Ailo Tool'
+    title = 'Popular Free Online Tools | AiloTools'
     description = 'Explore popular free online tools for images, text, PDFs, and developer tasks.'
   } else if (route === '/about') {
-    title = 'About Ailo Tool - Fast, Private Online Utilities'
-    description = 'Ailo Tool is an independent digital toolbox providing high-performance browser utilities.'
+    title = 'About AiloTools - Fast, Private Online Utilities'
+    description = 'AiloTools is an independent digital toolbox providing high-performance browser utilities.'
   } else if (route === '/contact') {
-    title = 'Contact Ailo Tool - Support & Feedback'
-    description = 'Contact Ailo Tool team for feedback, feature suggestions, bug reports, or partnership inquiries.'
+    title = 'Contact AiloTools - Support & Feedback'
+    description = 'Contact AiloTools team for feedback, feature suggestions, bug reports, or partnership inquiries.'
   } else if (route === '/privacy') {
-    title = 'Privacy Policy | Ailo Tool'
-    description = 'Ailo Tool Privacy Policy. Learn about our browser local storage privacy model and Google AdSense cookie guidelines.'
+    title = 'Privacy Policy | AiloTools'
+    description = 'AiloTools Privacy Policy. Learn about our browser local storage privacy model and Google AdSense cookie guidelines.'
   } else if (route === '/terms') {
-    title = 'Terms of Service | Ailo Tool'
-    description = 'Terms of Service governing the use of Ailo Tool free online tools and utility guides.'
+    title = 'Terms of Service | AiloTools'
+    description = 'Terms of Service governing the use of AiloTools free online tools and utility guides.'
   } else if (route === '/disclaimer') {
-    title = 'Disclaimer | Ailo Tool'
-    description = 'Ailo Tool legal disclaimer for browser-based tools.'
+    title = 'Disclaimer | AiloTools'
+    description = 'AiloTools legal disclaimer for browser-based tools.'
   } else if (route === '/sitemap') {
-    title = 'HTML Sitemap | Ailo Tool'
-    description = 'Browse all free online tools, categories, and blog articles on Ailo Tool.'
+    title = 'HTML Sitemap | AiloTools'
+    description = 'Browse all free online tools, categories, and blog articles on AiloTools.'
   }
 
   return { title, description, keywords, currentTool, currentBlogPost, isBlogIndex }
@@ -81,8 +81,8 @@ export function getPageStructuredData(route: string, searchQueryParam = '') {
     : currentBlogPost
     ? currentBlogPost.faqs
     : [
-        { question: 'Are the tools on Ailo Tool free?', answer: 'Yes. Ailo Tool offers 100% free online tools without subscription fees.' },
-        { question: 'Does Ailo Tool require an account or registration?', answer: 'No. Every tool is available immediately without signing in.' },
+        { question: 'Are the tools on AiloTools free?', answer: 'Yes. AiloTools offers 100% free online tools without subscription fees.' },
+        { question: 'Does AiloTools require an account or registration?', answer: 'No. Every tool is available immediately without signing in.' },
       ]
 
   return {
@@ -90,7 +90,7 @@ export function getPageStructuredData(route: string, searchQueryParam = '') {
     '@graph': [
       {
         '@type': 'WebSite',
-        name: 'Ailo Tool',
+        name: 'AiloTools',
         alternateName: ['KaamKit', 'ToolNest'],
         url: `${SITE_URL}/`,
         description: 'Free online tools for image, PDF, text, and developer tasks',
@@ -101,7 +101,7 @@ export function getPageStructuredData(route: string, searchQueryParam = '') {
         },
         publisher: {
           '@type': 'Organization',
-          name: 'Ailo Tool',
+          name: 'AiloTools',
           url: `${SITE_URL}/`,
         },
       },
@@ -118,7 +118,7 @@ export function getPageStructuredData(route: string, searchQueryParam = '') {
         url: `${SITE_URL}${route}`,
         description,
         inLanguage: 'en',
-        isPartOf: { '@type': 'WebSite', name: 'Ailo Tool', url: `${SITE_URL}/` },
+        isPartOf: { '@type': 'WebSite', name: 'AiloTools', url: `${SITE_URL}/` },
         ...(currentBlogPost
           ? {
               datePublished: currentBlogPost.publishedAt,
@@ -131,8 +131,8 @@ export function getPageStructuredData(route: string, searchQueryParam = '') {
                 .trim()
                 .split(/\s+/)
                 .filter(Boolean).length,
-              author: { '@type': 'Organization', name: 'Ailo Tool Editorial Team' },
-              publisher: { '@type': 'Organization', name: 'Ailo Tool', url: `${SITE_URL}/` },
+              author: { '@type': 'Organization', name: 'AiloTools Editorial Team' },
+              publisher: { '@type': 'Organization', name: 'AiloTools', url: `${SITE_URL}/` },
               mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}${route}` },
             }
           : {}),

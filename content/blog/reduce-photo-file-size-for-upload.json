@@ -23,7 +23,7 @@
     {
       "heading": "Adjust JPEG quality and compare",
       "paragraphs": [
-        "Open Ailo Tool’s Image Compressor, select the image, and try the default quality setting first. The comparison shows the original and output sizes. If the output is still too large, reduce quality in small steps and inspect the preview between changes.",
+        "Open AiloTools’s Image Compressor, select the image, and try the default quality setting first. The comparison shows the original and output sizes. If the output is still too large, reduce quality in small steps and inspect the preview between changes.",
         "For a form with a 500 KB limit, aim a little below the maximum rather than exactly at it. Check the downloaded file in Finder or File Explorer and zoom into any printed names, faces, or numbers the recipient needs to see. If those details become hard to read, try resizing a fresh copy in an editor before compressing it again."
       ],
       "bullets": []
@@ -39,7 +39,7 @@
   "faqs": [
     {
       "question": "Does lowering quality resize the image?",
-      "answer": "No. Ailo Tool changes JPEG encoding quality and keeps the image dimensions."
+      "answer": "No. AiloTools changes JPEG encoding quality and keeps the image dimensions."
     },
     {
       "question": "Why can the output be larger than the original?",
@@ -54,7 +54,7 @@
   ],
   "internalLinks": [
     {
-      "label": "Open the Ailo Tool Image Compressor",
+      "label": "Open the AiloTools Image Compressor",
       "href": "/tools/image-compressor"
     },
     {

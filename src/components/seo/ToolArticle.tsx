@@ -14,7 +14,7 @@ export function ToolArticle({ tool }: { tool: Tool }) {
     <div className="article-content" style={{ marginTop: '36px' }}>
       <h2>How to Use {tool.name}</h2>
       <p>
-        Using the <strong>{tool.name}</strong> on Ailo Tool is fast, private, and effortless. Simply enter your input in the workspace box above, adjust any settings to fit your needs, and receive your processed output instantly.
+        Using the <strong>{tool.name}</strong> on AiloTools is fast, private, and effortless. Simply enter your input in the workspace box above, adjust any settings to fit your needs, and receive your processed output instantly.
       </p>
 
       <div className="steps-list">
@@ -43,7 +43,7 @@ export function ToolArticle({ tool }: { tool: Tool }) {
         </div>
       </div>
 
-      <h2>Why Choose Ailo Tool {tool.name}?</h2>
+      <h2>Why Choose AiloTools {tool.name}?</h2>
       <div className="seo-features-grid">
         <div className="seo-feature-card">
           <ShieldCheck size={26} className="text-emerald" />

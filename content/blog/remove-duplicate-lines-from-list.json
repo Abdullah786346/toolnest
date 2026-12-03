@@ -15,7 +15,7 @@
     {
       "heading": "Choose how lines should be compared",
       "paragraphs": [
-        "Ailo Tool’s Remove Duplicate Lines tool can trim spaces around a line and compare letters without regard to case. With Trim Whitespace enabled and Case Sensitive turned off, “Blue,” “blue,” and “ Blue ” become one entry, using the first matching line’s spelling after trimming.",
+        "AiloTools’s Remove Duplicate Lines tool can trim spaces around a line and compare letters without regard to case. With Trim Whitespace enabled and Case Sensitive turned off, “Blue,” “blue,” and “ Blue ” become one entry, using the first matching line’s spelling after trimming.",
         "Enable Case Sensitive if identifiers distinguish uppercase from lowercase. Leave trimming off if spaces at the beginning or end carry meaning. The tool compares lines as a whole, so it will not merge “blue” with “blue shirt.”"
       ],
       "bullets": []
@@ -49,7 +49,7 @@
   "references": [],
   "internalLinks": [
     {
-      "label": "Open the Ailo Tool Remove Duplicate Lines",
+      "label": "Open the AiloTools Remove Duplicate Lines",
       "href": "/tools/remove-duplicate-lines"
     }
   ]

@@ -60,7 +60,7 @@ export function ImageToTextTool() {
     ctx.fillRect(0, 0, 600, 240)
     ctx.fillStyle = '#0f172a'
     ctx.font = 'bold 22px sans-serif'
-    ctx.fillText('Ailo Tool Image to Text Converter', 40, 60)
+    ctx.fillText('AiloTools Image to Text Converter', 40, 60)
     ctx.font = '16px sans-serif'
     ctx.fillStyle = '#334155'
     ctx.fillText('100% Free Online OCR Tool for extracting text from images.', 40, 110)
