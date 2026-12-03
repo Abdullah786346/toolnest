@@ -438,8 +438,8 @@ function Home() {
         <div className="hero-grid" aria-hidden="true" />
         <nav className="hero-tools" aria-label="Quick access tools">
           {heroTools.map(({ slug, name, icon: Icon }) => (
-            <Link className="hero-tool" key={slug} to={`/tools/${slug}`}>
-              <span className="hero-tool-icon" aria-hidden="true"><Icon size={18} /></span>
+            <Link className="hero-tool" data-tool={slug} key={slug} to={`/tools/${slug}`}>
+              <span className="hero-tool-icon" aria-hidden="true"><Icon size={30} strokeWidth={1.75} /></span>
               <span>{slug === 'image-to-text' ? 'Image to Text' : name}</span>
               <ArrowRight className="hero-tool-arrow" size={15} aria-hidden="true" />
             </Link>
