@@ -1,0 +1,96 @@
+{
+  "title": "What Is Real-Time AI? How It Works and Where It’s Used Today",
+  "slug": "what-is-real-time-ai",
+  "topic": "real-time AI",
+  "metaDescription": "Learn how real-time AI works and where it’s used today, from live captions and AI translation to fraud detection and equipment monitoring.",
+  "summary": "Real-time AI processes data as it arrives and returns a result while there is still time to act on it. What counts as fast enough depends on the decision.",
+  "category": "AI Tools",
+  "tags": [
+    "real-time AI",
+    "real-time AI applications",
+    "real-time AI examples",
+    "real-time inference",
+    "streaming AI",
+    "low-latency AI",
+    "live AI translation",
+    "automatic speech recognition",
+    "real-time fraud detection",
+    "AI predictive maintenance"
+  ],
+  "publishedAt": "2026-12-03",
+  "sections": [
+    {
+      "heading": "What real-time AI means",
+      "paragraphs": [
+        "Imagine joining a video call in a noisy room. Captions that appear as your colleague speaks let you follow the discussion. A transcript that arrives after the call can help you review it. The timing changes what the same underlying technology can do for you."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "How real-time inference works",
+      "paragraphs": [
+        "Real-time AI applications depend on real-time inference, which is the process of running an AI model on incoming data quickly enough to act on the result. In a live captioning tool, automatic speech recognition turns a stream of audio into text while someone speaks. In real-time fraud detection, a model can assess a transaction while the customer is waiting for approval. Both are examples of streaming AI, but each has a different window in which the answer is useful.",
+        "A system captures input such as audio, a payment request, or a sensor reading. It prepares the relevant data, runs the model, and sends the result to an interface or decision system. Network delays, queues, and any external lookups can all add time. Measure the delay from input to useful output to see what the user actually experiences."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Real-time AI applications",
+      "paragraphs": [
+        "The examples below illustrate what each application receives and why the response window matters."
+      ],
+      "bullets": [
+        "Live captions and translation. A captioning system can display partial text and refine it as more words arrive. Live AI translation can use the growing context to translate a phrase while the conversation continues.",
+        "Payment fraud checks. A model can score a transaction as part of the approval flow. The payment system can use that score to flag it for extra verification.",
+        "Equipment monitoring. A system can examine vibration or temperature readings and flag unusual patterns for an operator. Predictive maintenance can combine those alerts with longer-term trends and inspection records."
+      ]
+    },
+    {
+      "heading": "Speed and accuracy have to work together",
+      "paragraphs": [
+        "Responding early can require acting on incomplete information. A live transcript may initially choose the wrong word and revise it a second later. A payment system needs a plan for slow or unavailable scores, such as applying an existing review rule. Each application needs a clear time limit and a way to handle uncertainty."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Real-time AI vs. batch AI",
+      "paragraphs": [
+        "The difference comes down to when the system processes information. Batch AI can transcribe a meeting after it ends. Real-time AI can caption the meeting as people speak. The first creates a record people can read later. The second lets someone follow the discussion and ask a question while the speaker is still there. Low-latency AI matters most when that opportunity disappears as soon as the moment passes."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Conclusion",
+      "paragraphs": [
+        "Start with the action someone needs to take and when they need to take it. If a delay takes away a chance to ask a question, review a payment, or check a machine, real-time inference can make the result more useful. If the action can wait until the input is complete, batch processing may fit the job."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is real-time AI always instant?",
+      "answer": "Every system has some delay. Real time means the output arrives fast enough for the task, and the useful window varies by application."
+    },
+    {
+      "question": "Does every real-time system use a continuous stream?",
+      "answer": "Some process continuous data like audio. Others run a model in response to individual events, such as payment requests."
+    }
+  ],
+  "references": [
+    {
+      "title": "Google Cloud Speech-to-Text documentation on streaming recognition",
+      "url": "https://docs.cloud.google.com/speech-to-text/docs/v1/speech-to-text-requests"
+    },
+    {
+      "title": "OpenAI documentation on real-time conversations",
+      "url": "https://developers.openai.com/api/docs/guides/realtime-conversations"
+    }
+  ],
+  "internalLinks": [
+    {
+      "label": "Build a real-time AI voice assistant for customer service",
+      "href": "/blog/build-real-time-ai-voice-assistant-customer-service"
+    }
+  ]
+}

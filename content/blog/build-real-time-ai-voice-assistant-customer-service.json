@@ -1,0 +1,108 @@
+{
+  "title": "How to Build a Real-Time AI Voice Assistant for Customer Service",
+  "slug": "build-real-time-ai-voice-assistant-customer-service",
+  "topic": "real-time AI voice assistant",
+  "metaDescription": "Learn how to build a real-time AI voice assistant for customer service that handles interruptions, checks order status, and hands calls to a person.",
+  "summary": "Build a first version around one support job, such as checking an order, and test the moments when a caller pauses, interrupts, or needs a person.",
+  "category": "AI Tools",
+  "tags": [
+    "real-time AI voice assistant",
+    "conversational AI",
+    "AI voice agent",
+    "customer service voice bot",
+    "speech-to-speech AI",
+    "streaming speech recognition",
+    "text-to-speech AI",
+    "voice activity detection",
+    "voice AI latency",
+    "interruption handling",
+    "human agent handoff"
+  ],
+  "publishedAt": "2026-12-03",
+  "sections": [
+    {
+      "heading": "Start with an order-status call",
+      "paragraphs": [
+        "A caller wants to know when an order will arrive. The assistant should collect the details needed to find the order, check the support system, and explain what it found. Build and test that path first, including how the call reaches a person when the lookup cannot be completed."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Choose a voice architecture",
+      "paragraphs": [
+        "A real-time AI voice assistant brings conversational AI to a phone call or spoken chat. Some systems combine streaming speech recognition, a language model, and text-to-speech AI. Others use speech-to-speech AI to process and generate audio directly. In both designs, a customer service voice bot still needs to connect to the order system so it can look up a delivery status while the caller waits.",
+        "A staged design lets you inspect the transcript and measure each step independently. With direct audio, check how your platform exposes turn events, tool calls, and playback cancellation. Choose the design you can test reliably with your phone or web audio integration."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Connect a read-only order lookup",
+      "paragraphs": [
+        "Give the assistant one backend action, such as lookup_order_status. Keep credentials on the server. Verify the caller using your support policy before the action exposes order details, then return only what the assistant needs to answer the request.",
+        "Handle missing records, failed verification, and timeouts as distinct outcomes. If your system cannot confirm a delivery date, have the assistant explain what it can verify and offer a handoff."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Handle interruptions while audio is playing",
+      "paragraphs": [
+        "When the caller starts speaking, stop or clear audio queued for playback. Then listen to the new turn and take into account how much of the previous reply the caller actually heard. A caller who interrupts to correct an order number should hear the result for the corrected number."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "How voice activity detection affects the conversation",
+      "paragraphs": [
+        "Voice activity detection helps an AI voice agent identify when someone starts or stops speaking. A pause can mean the caller has finished a question, or it can mean they’re looking for the last two digits of an order number. Combine the audio signal with the context of the conversation. If the assistant has asked for a four-digit number and heard only two digits, it can give the caller a moment to finish."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Test the call flow before launch",
+      "paragraphs": [
+        "Run scripted calls with background noise, long pauses, corrected order numbers, and repeated interruptions. Include a slow lookup and a failed lookup. For a transfer, pass the verified details, the reason for the transfer, and a brief summary through the support system so the person taking over can continue the call."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "How to measure voice AI latency",
+      "paragraphs": [
+        "Measure the time from when the caller finishes speaking to when they hear the first useful part of the reply. Also measure how quickly the assistant stops speaking when the caller interrupts. Test both timings when the order system responds slowly. If a lookup fails and the assistant transfers the call, check whether the human agent receives the details the caller already provided. That handoff affects how long it takes to resolve the issue."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Conclusion",
+      "paragraphs": [
+        "Start with a single order-status workflow. Check that it gives the right answer, waits when a caller needs another moment, stops when interrupted, and transfers the call with useful context. Expand to other support requests once those behaviors work consistently."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do I need a speech-to-speech model?",
+      "answer": "A speech recognition, language model, and text-to-speech pipeline can also support a real-time assistant. Test both the response timing and the handoff behavior in whichever design you use."
+    },
+    {
+      "question": "What should the assistant pass to a human agent?",
+      "answer": "Send the caller’s verified information, the request, and the outcome of any lookup, limited to what the agent needs to continue the call."
+    }
+  ],
+  "references": [
+    {
+      "title": "OpenAI documentation on voice activity detection",
+      "url": "https://developers.openai.com/api/docs/guides/realtime-vad"
+    },
+    {
+      "title": "OpenAI documentation on real-time conversations",
+      "url": "https://developers.openai.com/api/docs/guides/realtime-conversations"
+    }
+  ],
+  "internalLinks": [
+    {
+      "label": "What real-time AI is and where it’s used",
+      "href": "/blog/what-is-real-time-ai"
+    }
+  ]
+}
