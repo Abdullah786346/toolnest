@@ -16,7 +16,7 @@ export type Tool = {
 
 export const categories = [
   { name: 'PDF Tools', slug: 'pdf-tools', icon: FileText, count: 3, tone: 'coral' },
-  { name: 'Image Tools', slug: 'image-tools', icon: Image, count: 2, tone: 'cyan' },
+  { name: 'Image Tools', slug: 'image-tools', icon: Image, count: 6, tone: 'cyan' },
   { name: 'Text Tools', slug: 'text-tools', icon: Type, count: 5, tone: 'violet' },
   { name: 'Developer Tools', slug: 'developer-tools', icon: Braces, count: 4, tone: 'blue' },
 ]
@@ -33,6 +33,10 @@ export const tools: Tool[] = [
   tool('PDF Merger', 'pdf-merger', 'PDF Tools', 'Combine multiple PDF files into one organized document.', FileText),
   tool('JPG to PDF', 'jpg-to-pdf', 'PDF Tools', 'Convert JPG images into a clean PDF document.', FileImage),
   tool('Image Compressor', 'image-compressor', 'Image Tools', 'Compress images for faster websites and smaller uploads.', Image, true),
+  tool('PNG to JPG Converter', 'png-to-jpg', 'Image Tools', 'Convert PNG images to JPG in your browser. Transparent areas are filled with white.', FileImage),
+  tool('JPG to PNG Converter', 'jpg-to-png', 'Image Tools', 'Convert JPG or JPEG images to PNG while keeping the original dimensions.', FileImage),
+  tool('WebP Converter', 'webp-converter', 'Image Tools', 'Convert JPG or PNG images to WebP for websites and apps.', FileImage),
+  tool('Image Resizer', 'image-resizer', 'Image Tools', 'Set the width and height in pixels and download a resized PNG. Keep the original proportions with the aspect ratio lock.', Image),
   tool('Word Counter', 'word-counter', 'Text Tools', 'Count words, characters, sentences, and reading time.', TextCursorInput, true),
   tool('Remove Duplicate Lines', 'remove-duplicate-lines', 'Text Tools', 'Clean repeated lines from lists and pasted text.', Sparkles),
   tool('Text Sorter', 'text-sorter', 'Text Tools', 'Sort lines alphabetically for cleaner lists.', Scale),

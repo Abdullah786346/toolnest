@@ -334,65 +334,87 @@ export function ImageCompressorTool() {
   )
 }
 
+const imageFileTypes = 'image/jpeg,image/png,image/webp'
+
+async function readImage(src: string) {
+  const image = new Image()
+  image.src = src
+  await image.decode()
+  return image
+}
+
+async function downloadImage(
+  image: HTMLImageElement,
+  filename: string,
+  mimeType: string,
+  width = image.naturalWidth,
+  height = image.naturalHeight,
+) {
+  const canvas = document.createElement('canvas')
+  canvas.width = width
+  canvas.height = height
+  const context = canvas.getContext('2d')
+  if (!context) throw new Error('Canvas unavailable')
+
+  if (mimeType === 'image/jpeg') {
+    context.fillStyle = '#fff'
+    context.fillRect(0, 0, width, height)
+  }
+  context.imageSmoothingQuality = 'high'
+  context.drawImage(image, 0, 0, width, height)
+
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, mimeType, 0.9))
+  if (!blob || blob.type !== mimeType) throw new Error('Image format unavailable')
+
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = filename
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
 export function ImageResizerTool() {
-  const [imageSrc, setImageSrc] = useState<string | null>(null)
-  const [origFile, setOrigFile] = useState<File | null>(null)
-  const [origDim, setOrigDim] = useState<{ w: number; h: number }>({ w: 0, h: 0 })
-  const [targetW, setTargetW] = useState<number>(0)
-  const [targetH, setTargetH] = useState<number>(0)
+  const [file, setFile] = useState<{ name: string; url: string } | null>(null)
+  const [image, setImage] = useState<HTMLImageElement | null>(null)
+  const [targetW, setTargetW] = useState<number | ''>('')
+  const [targetH, setTargetH] = useState<number | ''>('')
   const [lockAspect, setLockAspect] = useState(true)
+  const [isExporting, setIsExporting] = useState(false)
+  const { showToast } = useToast()
 
-  const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
+  useEffect(() => {
     if (!file) return
-    setOrigFile(file)
-    const url = URL.createObjectURL(file)
-    setImageSrc(url)
-    const img = new Image()
-    img.src = url
-    img.onload = () => {
-      setOrigDim({ w: img.width, h: img.height })
-      setTargetW(img.width)
-      setTargetH(img.height)
+    let current = true
+    readImage(file.url).then((decoded) => {
+      if (!current) return
+      setImage(decoded)
+      setTargetW(decoded.naturalWidth)
+      setTargetH(decoded.naturalHeight)
+    }).catch(() => {
+      if (current) showToast('Could not read this image', 'Choose a valid JPG, PNG, or WebP file.', 'error')
+    })
+    return () => {
+      current = false
+      URL.revokeObjectURL(file.url)
     }
-  }
+  }, [file, showToast])
 
-  const handleWidthChange = (val: number) => {
-    setTargetW(val)
-    if (lockAspect && origDim.w > 0) {
-      setTargetH(Math.round((val / origDim.w) * origDim.h))
-    }
-  }
+  const canResize = typeof targetW === 'number' && typeof targetH === 'number' &&
+    Number.isSafeInteger(targetW) && Number.isSafeInteger(targetH) && targetW > 0 && targetH > 0
 
-  const handleHeightChange = (val: number) => {
-    setTargetH(val)
-    if (lockAspect && origDim.h > 0) {
-      setTargetW(Math.round((val / origDim.h) * origDim.w))
-    }
-  }
-
-  const handleDownload = () => {
-    if (!imageSrc || !origFile) return
-    const img = new Image()
-    img.src = imageSrc
-    img.onload = () => {
-      const canvas = document.createElement('canvas')
-      canvas.width = targetW || origDim.w
-      canvas.height = targetH || origDim.h
-      const ctx = canvas.getContext('2d')
-      if (!ctx) return
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
-      canvas.toBlob((blob) => {
-        if (!blob) return
-        const url = URL.createObjectURL(blob)
-        const a = document.createElement('a')
-        a.href = url
-        a.download = `resized_${targetW}x${targetH}_${origFile.name}`
-        document.body.appendChild(a)
-        a.click()
-        document.body.removeChild(a)
-        URL.revokeObjectURL(url)
-      }, 'image/png')
+  const handleDownload = async () => {
+    if (!image || !file || !canResize) return
+    setIsExporting(true)
+    try {
+      const stem = file.name.replace(/\.[^/.]+$/, '')
+      await downloadImage(image, `${stem}-${targetW}x${targetH}.png`, 'image/png', targetW, targetH)
+    } catch {
+      showToast('Could not resize the image', 'Try smaller output dimensions.', 'error')
+    } finally {
+      setIsExporting(false)
     }
   }
 
@@ -400,50 +422,50 @@ export function ImageResizerTool() {
     <div className="tool-functional-container">
       <label className="drop-zone file-upload-card" htmlFor="img-resize-file">
         <FileUp size={36} className="text-emerald" />
-        <strong className="upload-title">{origFile ? origFile.name : 'Upload image to resize'}</strong>
+        <strong className="upload-title">{file?.name ?? 'Upload an image to resize'}</strong>
         <span className="upload-sub">
-          {origFile
-            ? `Original dimensions: ${origDim.w} × ${origDim.h} px`
-            : 'Resize to exact dimensions with pixel-perfect clarity'}
+          {image ? `Original: ${image.naturalWidth} × ${image.naturalHeight} px` : 'Choose a JPG, PNG, or WebP image'}
         </span>
-        <input id="img-resize-file" type="file" accept="image/*" onChange={handleFile} />
+        <input id="img-resize-file" type="file" accept={imageFileTypes} disabled={isExporting} onChange={(event) => {
+          const selected = event.currentTarget.files?.[0]
+          if (!selected) return
+          setImage(null)
+          setFile({ name: selected.name, url: URL.createObjectURL(selected) })
+          event.currentTarget.value = ''
+        }} />
       </label>
 
-      {imageSrc && (
+      {image && (
         <div className="tool-settings-card">
           <div className="form-grid-2">
             <div className="form-field">
-              <label>Target Width (px):</label>
-              <input
-                type="number"
-                value={targetW}
-                onChange={(e) => handleWidthChange(Number(e.target.value))}
-              />
+              <label htmlFor="img-resize-width">Width (px)</label>
+              <input id="img-resize-width" type="number" min={1} step={1} value={targetW} onChange={(event) => {
+                const value = event.target.valueAsNumber
+                setTargetW(Number.isNaN(value) ? '' : value)
+                if (lockAspect && value > 0) {
+                  setTargetH(Math.max(1, Math.round(value * image.naturalHeight / image.naturalWidth)))
+                }
+              }} />
             </div>
             <div className="form-field">
-              <label>Target Height (px):</label>
-              <input
-                type="number"
-                value={targetH}
-                onChange={(e) => handleHeightChange(Number(e.target.value))}
-              />
+              <label htmlFor="img-resize-height">Height (px)</label>
+              <input id="img-resize-height" type="number" min={1} step={1} value={targetH} onChange={(event) => {
+                const value = event.target.valueAsNumber
+                setTargetH(Number.isNaN(value) ? '' : value)
+                if (lockAspect && value > 0) {
+                  setTargetW(Math.max(1, Math.round(value * image.naturalWidth / image.naturalHeight)))
+                }
+              }} />
             </div>
           </div>
-
-          <div className="checkbox-row">
-            <label className="checkbox-label">
-              <input
-                type="checkbox"
-                checked={lockAspect}
-                onChange={(e) => setLockAspect(e.target.checked)}
-              />
-              <span>Maintain aspect ratio lock</span>
-            </label>
-          </div>
-
+          <label className="checkbox-label">
+            <input type="checkbox" checked={lockAspect} onChange={(event) => setLockAspect(event.target.checked)} />
+            <span>Keep original proportions</span>
+          </label>
           <div className="action-row">
-            <button type="button" className="button button-primary btn-lg" onClick={handleDownload}>
-              <Download size={16} /> Download Resized Image ({targetW} × {targetH} px)
+            <button type="button" className="button button-primary btn-lg" disabled={!canResize || isExporting} onClick={handleDownload}>
+              <Download size={16} aria-hidden="true" /> {isExporting ? 'Resizing…' : 'Download resized PNG'}
             </button>
           </div>
         </div>
@@ -452,44 +474,34 @@ export function ImageResizerTool() {
   )
 }
 
-export function FormatConverterTool({ targetFormat }: { targetFormat: 'png' | 'jpg' | 'webp' }) {
-  const [file, setFile] = useState<File | null>(null)
-  const [imageSrc, setImageSrc] = useState<string | null>(null)
+const imageFormats = {
+  png: { mime: 'image/png', note: 'PNG preserves any transparency in the source.' },
+  jpg: { mime: 'image/jpeg', note: 'Transparent areas become white in the JPG.' },
+  webp: { mime: 'image/webp', note: 'WebP can preserve transparency. File size depends on the source.' },
+} as const
 
-  const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const f = e.target.files?.[0]
-    if (!f) return
-    setFile(f)
-    setImageSrc(URL.createObjectURL(f))
-  }
+export function FormatConverterTool({ targetFormat }: { targetFormat: keyof typeof imageFormats }) {
+  const [file, setFile] = useState<{ name: string; url: string } | null>(null)
+  const [isExporting, setIsExporting] = useState(false)
+  const { showToast } = useToast()
+  const format = imageFormats[targetFormat]
+  const label = targetFormat.toUpperCase()
 
-  const handleConvertDownload = () => {
-    if (!imageSrc || !file) return
-    const img = new Image()
-    img.src = imageSrc
-    img.onload = () => {
-      const canvas = document.createElement('canvas')
-      canvas.width = img.width
-      canvas.height = img.height
-      const ctx = canvas.getContext('2d')
-      if (!ctx) return
-      if (targetFormat === 'jpg') {
-        ctx.fillStyle = '#ffffff'
-        ctx.fillRect(0, 0, canvas.width, canvas.height)
-      }
-      ctx.drawImage(img, 0, 0)
-      const mime = targetFormat === 'png' ? 'image/png' : targetFormat === 'webp' ? 'image/webp' : 'image/jpeg'
-      canvas.toBlob((blob) => {
-        if (!blob) return
-        const url = URL.createObjectURL(blob)
-        const a = document.createElement('a')
-        a.href = url
-        a.download = `${file.name.replace(/\.[^/.]+$/, '')}.${targetFormat}`
-        document.body.appendChild(a)
-        a.click()
-        document.body.removeChild(a)
-        URL.revokeObjectURL(url)
-      }, mime)
+  useEffect(() => () => {
+    if (file) URL.revokeObjectURL(file.url)
+  }, [file])
+
+  const handleConvert = async () => {
+    if (!file) return
+    setIsExporting(true)
+    try {
+      const decoded = await readImage(file.url)
+      const stem = file.name.replace(/\.[^/.]+$/, '')
+      await downloadImage(decoded, `${stem}.${targetFormat}`, format.mime)
+    } catch {
+      showToast(`Could not export ${label}`, 'Check the source image and try a browser that supports this format.', 'error')
+    } finally {
+      setIsExporting(false)
     }
   }
 
@@ -497,22 +509,24 @@ export function FormatConverterTool({ targetFormat }: { targetFormat: 'png' | 'j
     <div className="tool-functional-container">
       <label className="drop-zone file-upload-card" htmlFor={`format-${targetFormat}-file`}>
         <FileUp size={36} className="text-emerald" />
-        <strong className="upload-title">
-          {file ? file.name : `Upload image to convert to .${targetFormat.toUpperCase()}`}
-        </strong>
-        <span className="upload-sub">Transforms instantly in your browser with zero compression artifacts</span>
-        <input id={`format-${targetFormat}-file`} type="file" accept="image/*" onChange={handleFile} />
+        <strong className="upload-title">{file?.name ?? `Choose an image to convert to ${label}`}</strong>
+        <span className="upload-sub">Choose a JPG, PNG, or WebP image. {format.note}</span>
+        <input id={`format-${targetFormat}-file`} type="file" accept={imageFileTypes} disabled={isExporting} onChange={(event) => {
+          const selected = event.currentTarget.files?.[0]
+          if (!selected) return
+          setFile({ name: selected.name, url: URL.createObjectURL(selected) })
+          event.currentTarget.value = ''
+        }} />
       </label>
 
-      {imageSrc && (
+      {file && (
         <div className="tool-settings-card">
           <div className="image-preview-box">
-            <img src={imageSrc} alt="Preview" className="preview-img" />
+            <img src={file.url} alt="Source image preview" className="preview-img" />
           </div>
-
           <div className="action-row">
-            <button type="button" className="button button-primary btn-lg" onClick={handleConvertDownload}>
-              <Download size={16} /> Download as .{targetFormat.toUpperCase()}
+            <button type="button" className="button button-primary btn-lg" disabled={isExporting} onClick={handleConvert}>
+              <Download size={16} aria-hidden="true" /> {isExporting ? 'Converting…' : `Download as ${label}`}
             </button>
           </div>
         </div>

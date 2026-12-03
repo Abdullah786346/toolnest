@@ -120,7 +120,7 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
     {
       question: 'How do I convert PDF pages into high-resolution JPG images?',
       answer:
-        'Upload your PDF document to AiloTools PDF to JPG converter and click "Download as .JPG". Each page is rendered at high resolution for easy sharing.',
+        'Upload your PDF document to AiloTools PDF to JPG converter and click "Download as JPG". Each page is rendered at high resolution for easy sharing.',
     },
     {
       question: 'Can I convert multi-page PDFs to JPG images?',
@@ -176,24 +176,24 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
     {
       question: 'How do I resize an image to specific pixel dimensions?',
       answer:
-        'Upload your image, type your target width or height in pixels, and click Download. The tool resizes the image instantly using high-quality bicubic resampling.',
+        'Upload your image, type your target width or height in pixels, and click Download. Your resized copy downloads as a PNG.',
     },
     {
       question: 'Can I lock the aspect ratio while resizing?',
       answer:
-        'Yes. The "Maintain aspect ratio lock" checkbox ensures that changing width automatically updates height proportionally so your image never looks stretched or squished.',
+        'Yes. The "Keep original proportions" checkbox ensures that changing width automatically updates height proportionally so your image never looks stretched or squished.',
     },
     {
       question: 'Does AiloTools resize photos without quality loss?',
       answer:
-        'Yes. The canvas renderer applies anti-aliasing and smoothing algorithms to ensure resized graphics remain sharp.',
+        'Resizing changes the number of pixels. Enlarging a small image cannot recover detail that is missing from the original.',
     },
   ],
   'jpg-to-png': [
     {
       question: 'How do I convert a JPG picture to PNG format?',
       answer:
-        'Upload your JPG file to AiloTools JPG to PNG converter and click Download as .PNG. The conversion executes instantly in your browser.',
+        'Upload your JPG file to AiloTools JPG to PNG converter and click Download as PNG. The conversion executes instantly in your browser.',
     },
     {
       question: 'Why should I convert JPG to PNG?',
@@ -205,24 +205,24 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
     {
       question: 'How do I convert a PNG image to JPG?',
       answer:
-        'Upload your PNG file and click Download as .JPG. The tool renders the image against a clean white background and exports a lightweight JPG file.',
+        'Upload your PNG file and click Download as JPG. The tool renders the image against a clean white background and exports a lightweight JPG file.',
     },
     {
       question: 'Why is a JPG image file size smaller than PNG?',
       answer:
-        'JPG uses specialized lossy compression tuned for photographic color palettes, resulting in significantly smaller file sizes that load faster on web pages.',
+        'JPG often makes photos smaller by discarding some detail. Compare the actual output size and keep the PNG if you need transparency.',
     },
   ],
   'webp-converter': [
     {
       question: 'What are the benefits of converting images to WebP?',
       answer:
-        'WebP is a modern web image format developed by Google that provides superior lossless and lossy compression, reducing image file sizes by 25% to 35% compared to JPG/PNG at equivalent quality.',
+        'WebP can reduce file size and preserve transparency. Compare the downloaded image with the original to check file size and quality.',
     },
     {
       question: 'Are WebP images supported in all web browsers?',
       answer:
-        'Yes. All modern browsers including Google Chrome, Apple Safari, Mozilla Firefox, Microsoft Edge, and mobile browsers fully support WebP images.',
+        'Most current browsers can display WebP. Export also requires the browser to support WebP encoding.',
     },
   ],
   'image-cropper': [
