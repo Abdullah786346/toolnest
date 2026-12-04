@@ -95,6 +95,10 @@ export function BlogArticlePage({ slug }: { slug: string }) {
         <p className="blog-article-summary">{post.summary}</p>
         <div className="blog-article-meta">
           <time dateTime={post.publishedAt}>{formatPublicationDate(post.publishedAt)}</time>
+          {post.updatedAt && post.updatedAt > post.publishedAt && <>
+            <span aria-hidden="true">·</span>
+            <span>Updated <time dateTime={post.updatedAt}>{formatPublicationDate(post.updatedAt)}</time></span>
+          </>}
           <span aria-hidden="true">·</span>
           <ReadingTime post={post} />
         </div>

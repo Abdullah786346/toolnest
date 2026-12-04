@@ -17,6 +17,7 @@ export type BlogPost = {
   category: BlogCategory
   tags: string[]
   publishedAt: string
+  updatedAt?: string
   sections: {
     heading: string
     paragraphs: string[]
@@ -44,7 +45,8 @@ const postModules = import.meta.glob<BlogPost>('../../content/blog/*.json', {
 export const blogPosts = Object.entries(postModules).map(([filename, post]) => {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(post.slug) ||
       !filename.endsWith(`/${post.slug}.json`) ||
-      !/^\d{4}-\d{2}-\d{2}$/.test(post.publishedAt)) {
+      !/^\d{4}-\d{2}-\d{2}$/.test(post.publishedAt) ||
+      (post.updatedAt !== undefined && (!/^\d{4}-\d{2}-\d{2}$/.test(post.updatedAt) || post.updatedAt < post.publishedAt))) {
     throw new Error(`Invalid blog metadata in ${filename}`)
   }
   return post

@@ -130,7 +130,7 @@ export function getPageStructuredData(route: string, searchQueryParam = '') {
         ...(currentBlogPost
           ? {
               datePublished: currentBlogPost.publishedAt,
-              dateModified: currentBlogPost.publishedAt,
+              dateModified: currentBlogPost.updatedAt ?? currentBlogPost.publishedAt,
               articleSection: currentBlogPost.category,
               keywords: currentBlogPost.tags.join(', '),
               wordCount: currentBlogPost.sections

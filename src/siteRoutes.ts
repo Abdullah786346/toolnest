@@ -10,8 +10,11 @@ export const indexableRoutes = [
   ...workflows.map(({ slug }) => ({ pathname: `/workflows/${slug}` })),
   ...categories.map(({ slug }) => ({ pathname: `/category/${slug}` })),
   ...tools.map(({ slug }) => ({ pathname: `/tools/${slug}` })),
-  ...(blogPosts.length ? [{ pathname: '/blog', lastmod: blogPosts[0].publishedAt }] : []),
-  ...blogPosts.map(({ slug, publishedAt }) => ({ pathname: `/blog/${slug}`, lastmod: publishedAt })),
+  ...(blogPosts.length ? [{ pathname: '/blog', lastmod: blogPosts.reduce((latest, post) => {
+    const date = post.updatedAt ?? post.publishedAt
+    return date > latest ? date : latest
+  }, blogPosts[0].publishedAt) }] : []),
+  ...blogPosts.map(({ slug, publishedAt, updatedAt }) => ({ pathname: `/blog/${slug}`, lastmod: updatedAt ?? publishedAt })),
 ]
 
 export const indexablePaths = new Set(indexableRoutes.map(({ pathname }) => pathname))

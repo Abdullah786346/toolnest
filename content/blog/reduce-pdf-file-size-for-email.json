@@ -11,6 +11,7 @@
     "smaller PDF for email"
   ],
   "publishedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "heading": "Find out what is making your PDF large",
@@ -24,7 +25,8 @@
       "heading": "Verify the downloaded file",
       "paragraphs": [
         "Choose your PDF in onlinetoolnest.tech PDF Compressor and run lossless optimization. The tool shows the actual file size before and after processing. If an image-heavy PDF still exceeds the limit, try re-exporting the scans at a resolution that suits the recipient.",
-        "After exporting, compare the actual file sizes using your file manager. Open the new copy and review page count, orientation, small text, and selectable text where it matters. If the document contains forms, comments, or links, test them on the copy you intend to send."
+        "After exporting, compare the actual file sizes using your file manager. Open the new copy and review page count, orientation, small text, and selectable text where it matters. If the document contains forms, comments, or links, test them on the copy you intend to send.",
+        "If the mail provider caps the total message size, leave room for any other attachments and for email encoding. Base64 attachment encoding can add roughly a third to the raw file size before message headers and line breaks. A file that barely fits a published message limit may still be rejected. If the limit applies to each attachment instead, use that provider’s stated attachment size."
       ],
       "bullets": []
     },
