@@ -372,8 +372,16 @@ const heroToolSummaries = new Map([
   ['image-compressor', 'Reduce image file size.'],
   ['word-counter', 'Count words and characters.'],
   ['json-formatter', 'Make JSON easier to read.'],
+  ['pdf-merger', 'Combine PDFs in the order you choose.'],
+  ['pdf-compressor', 'Reduce PDF file size.'],
+  ['pdf-to-jpg', 'Save PDF pages as images.'],
+  ['image-resizer', 'Set new image dimensions.'],
+  ['webp-converter', 'Convert JPG or PNG images to WebP.'],
 ])
-const heroTools = tools.filter(({ slug }) => heroToolSummaries.has(slug))
+const heroTools = [...heroToolSummaries.keys()].flatMap((slug) => {
+  const tool = tools.find((item) => item.slug === slug)
+  return tool ? [tool] : []
+})
 
 function Home() {
   return (
