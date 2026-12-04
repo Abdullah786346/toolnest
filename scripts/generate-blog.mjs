@@ -422,22 +422,20 @@ async function generateValidatedArticles(apiKey, model, date, count, existingPos
 }
 
 export async function main() {
-  const apiKey = process.env.OPENAI_API_KEY
-  if (!apiKey) {
-    throw new Error('Missing OPENAI_API_KEY. Add it as a GitHub Actions repository secret to enable scheduled publishing.')
-  }
-  const model = process.env.OPENAI_MODEL?.trim() || 'gpt-4.1-mini'
   const date = new Date().toISOString().slice(0, 10)
   const existingPosts = await loadExistingPosts()
   const todaysPosts = existingPosts.filter((post) => post.publishedAt === date)
-  if (todaysPosts.length > POSTS_PER_DAY) {
-    throw new Error(`Found ${todaysPosts.length} existing posts for ${date}; refusing to publish beyond the daily limit of ${POSTS_PER_DAY}.`)
-  }
   const remaining = getRemainingDailyPosts(existingPosts, date)
   if (remaining === 0) {
     console.log(`Daily limit already reached: ${todaysPosts.length}/${POSTS_PER_DAY} articles for ${date} UTC. Nothing to do.`)
     return
   }
+
+  const apiKey = process.env.OPENAI_API_KEY
+  if (!apiKey) {
+    throw new Error('Missing OPENAI_API_KEY. Add it as a GitHub Actions repository secret to enable scheduled publishing.')
+  }
+  const model = process.env.OPENAI_MODEL?.trim() || 'gpt-4.1-mini'
 
   console.log(`Generating ${remaining} of ${POSTS_PER_DAY} articles for ${date} UTC with ${model}.`)
   const generated = await generateValidatedArticles(apiKey, model, date, remaining, existingPosts)
