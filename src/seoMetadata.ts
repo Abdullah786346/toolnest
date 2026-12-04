@@ -53,8 +53,8 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
     title = `${workflow.title} | onlinetoolnest.tech`
     description = workflow.description
   } else if (route === '/workflows') {
-    title = 'Photo and Text Workflows | onlinetoolnest.tech'
-    description = 'Browse practical online workflows for extracting text, preparing photos, cleaning lists, and checking word counts.'
+    title = 'PDF, Image, Text and Developer Workflows | onlinetoolnest.tech'
+    description = 'Browse workflows for preparing PDFs, resizing photos, extracting scanned text, reviewing JSON, and publishing Markdown.'
   } else if (route === '/popular') {
     title = 'Popular Free Online Tools | onlinetoolnest.tech'
     description = 'Explore popular free online tools for images, text, PDFs, and developer tasks.'

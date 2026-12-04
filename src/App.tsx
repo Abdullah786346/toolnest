@@ -9,7 +9,7 @@ import { CommandPalette } from './components/common/CommandPalette'
 import { ToolFeedback } from './components/common/ToolFeedback'
 import { blogPosts } from './data/blog'
 import { workflows } from './data/workflows'
-import { WorkflowPage, WorkflowsPage } from './components/workflows/WorkflowPages'
+import { HomeWorkflowSections, WorkflowPage, WorkflowsPage } from './components/workflows/WorkflowPages'
 import { BlogArticlePage, BlogIndexPage } from './components/blog/BlogPages'
 import { AboutPage, ContactPage, DisclaimerPage, PrivacyPolicyPage, SitemapPage, TermsPage } from './components/legal/LegalPages'
 import { getPageMetadata, getPageStructuredData } from './seoMetadata'
@@ -413,6 +413,8 @@ function Home() {
           ))}
         </div>
       </section>
+
+      <HomeWorkflowSections />
 
       <section className="section">
         <SectionHeading eyebrow="GOOD TO KNOW" title="Frequently asked questions" />

@@ -238,3 +238,65 @@
   .workflow-step h2 { font-size: 18px; }
   .workflow-actions { grid-column: 2; }
 }
+
+.home-workflows h2 {
+  margin: 0 0 24px;
+  font-size: clamp(28px, 4vw, 42px);
+  letter-spacing: -0.035em;
+}
+
+.home-workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.home-workflow {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 10px;
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.home-workflow .workflow-card-icon {
+  width: 46px;
+  height: 46px;
+}
+
+.home-workflow h3,
+.home-workflow p {
+  margin: 0;
+}
+
+.home-workflow h3 {
+  font-size: clamp(18px, 2vw, 23px);
+}
+
+.home-workflow p {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.home-workflow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.home-workflow-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .home-workflow-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

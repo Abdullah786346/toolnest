@@ -1,8 +1,32 @@
 import { ArrowRight, ArrowUpRight, ImagePlus, ListChecks } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { tools } from '../../data'
-import { workflows, type Workflow } from '../../data/workflows'
+import { homepageWorkflows, workflows, type Workflow } from '../../data/workflows'
 import './WorkflowPages.css'
+
+export function HomeWorkflowSections() {
+  return (
+    <div className="section home-workflows" aria-labelledby="home-workflows-title">
+      <h2 id="home-workflows-title">Practical tool workflows</h2>
+      <div className="home-workflow-grid">
+        {homepageWorkflows.map((workflow) => {
+          const Icon = tools.find((tool) => tool.slug === workflow.steps[0].tool)?.icon ?? ListChecks
+          return (
+            <section className="home-workflow" key={workflow.slug} aria-labelledby={`home-${workflow.slug}`}>
+              <span className="workflow-card-icon" aria-hidden="true"><Icon size={24} strokeWidth={1.6} /></span>
+              <h3 id={`home-${workflow.slug}`}>{workflow.title}</h3>
+              <p>{workflow.description}</p>
+              <Link to={`/workflows/${workflow.slug}`} className="home-workflow-link">
+                View workflow <span className="workflow-visually-hidden">for {workflow.title.toLowerCase()}</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </section>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
 
 export function WorkflowsPage() {
   return (
@@ -66,9 +90,9 @@ export function WorkflowPage({ workflow }: { workflow: Workflow }) {
                   Open tool <span className="workflow-visually-hidden">for {step.title.toLowerCase()}</span>
                   <ArrowUpRight aria-hidden="true" size={16} />
                 </Link>
-                <Link className="workflow-guide" to={`/blog/${step.article}`}>
+                {step.article && <Link className="workflow-guide" to={`/blog/${step.article}`}>
                   Read guide <span className="workflow-visually-hidden">for {step.title.toLowerCase()}</span>
-                </Link>
+                </Link>}
               </div>
             </article>
           )
