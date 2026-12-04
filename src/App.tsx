@@ -417,9 +417,9 @@ function Home() {
       <section className="section">
         <SectionHeading eyebrow="GOOD TO KNOW" title="Frequently asked questions" />
         <FAQ items={[
-          ['Are AiloTools tools really 100% free?', 'Yes. Every tool on AiloTools is free to use with no limits, hidden paywalls, or subscriptions.'],
+          ['Are onlinetoolnest.tech tools really 100% free?', 'Yes. Every tool on onlinetoolnest.tech is free to use with no limits, hidden paywalls, or subscriptions.'],
           ['Do you upload my PDF or private files to any server?', 'No. Our browser-based tools process documents and images locally on your device for complete privacy.'],
-          ['Can I extract text from images on my mobile phone?', 'Yes. AiloTools works seamlessly on modern mobile and desktop browsers including Chrome, Safari, and Edge.']
+          ['Can I extract text from images on my mobile phone?', 'Yes. onlinetoolnest.tech works seamlessly on modern mobile and desktop browsers including Chrome, Safari, and Edge.']
         ]} />
       </section>
     </>
@@ -605,11 +605,11 @@ function NotFound() {
 
 function BrandLink({ onClick }: { onClick?: () => void }) {
   return (
-    <Link to="/" className="brand" aria-label="AiloTools home" onClick={onClick}>
+    <Link to="/" className="brand" aria-label="onlinetoolnest.tech home" onClick={onClick}>
       <span className="brand-icon" aria-hidden="true">
         <img className="brand-mark" src="/Glossy%20Gradient%20A%20Icon%20with%20Sparkle.png" alt="" width={36} height={36} />
       </span>
-      <span>AiloTools</span>
+      <span>onlinetoolnest.tech</span>
     </Link>
   )
 }
@@ -652,7 +652,7 @@ function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© 2026 AiloTools. Built for real work. All rights reserved.</span>
+        <span>© 2026 onlinetoolnest.tech. Built for real work. All rights reserved.</span>
         <span>Runs 100% locally in your browser.</span>
       </div>
     </footer>

@@ -32,7 +32,7 @@
     {
       "heading": "Convert the image to editable text",
       "paragraphs": [
-        "Open the AiloTools Image to Text Converter below and choose a JPG, PNG, or WebP file. The tool recognizes English text in your browser. Wait for the result, then edit it in the text area. You can copy the corrected result or download it as a text file.",
+        "Open the onlinetoolnest.tech Image to Text Converter below and choose a JPG, PNG, or WebP file. The tool recognizes English text in your browser. Wait for the result, then edit it in the text area. You can copy the corrected result or download it as a text file.",
         "If the result is empty, try a sharper crop with larger characters and stronger contrast. English is the supported recognition language, so use an OCR tool for the appropriate language when the image contains other scripts."
       ],
       "bullets": []
@@ -58,7 +58,7 @@
       "answer": "It depends on how many clear pixels form each character. If you can, zoom in on the original page and take a new screenshot."
     },
     {
-      "question": "Does AiloTools retain the original layout?",
+      "question": "Does onlinetoolnest.tech retain the original layout?",
       "answer": "The editable result is plain text. Review line breaks, column order, and spacing against the original image."
     }
   ],
@@ -70,7 +70,7 @@
   ],
   "internalLinks": [
     {
-      "label": "Extract text with the AiloTools Image to Text Converter",
+      "label": "Extract text with the onlinetoolnest.tech Image to Text Converter",
       "href": "/tools/image-to-text"
     },
     {

@@ -3257,6 +3257,12 @@ footer {
   .site-header :is(.icon-btn, .header-search-btn) { min-width: 44px; min-height: 44px; }
 }
 
+@media (max-width: 400px) {
+  .header-inner { gap: 8px; padding-inline: 10px; }
+  .site-header .brand { font-size: 16px; }
+  .site-header .brand-icon { width: 24px; height: 24px; }
+}
+
 /* Media Queries for Tablets & Mobile (max-width: 900px) */
 @media (max-width: 900px) {
   .hero { padding: 44px 16px 44px; min-height: auto; }

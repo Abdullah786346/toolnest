@@ -24,7 +24,7 @@
       "heading": "Combine with a PDF-aware application",
       "paragraphs": [
         "Use an app that imports actual PDF pages. On a Mac, you can use Preview to show page thumbnails, insert pages from another PDF, drag thumbnails into order, and save a separate copy. Keep the original files because accidental replacements can be difficult to undo.",
-        "In AiloTools PDF Merger, choose your PDFs and use the arrow buttons to put the files in order. Select Merge PDFs and download the combined file. The tool copies the pages into a new PDF in the order you chose."
+        "In onlinetoolnest.tech PDF Merger, choose your PDFs and use the arrow buttons to put the files in order. Select Merge PDFs and download the combined file. The tool copies the pages into a new PDF in the order you chose."
       ],
       "bullets": []
     },
@@ -49,7 +49,7 @@
   "references": [],
   "internalLinks": [
     {
-      "label": "Open the AiloTools PDF Merger page",
+      "label": "Open the onlinetoolnest.tech PDF Merger page",
       "href": "/tools/pdf-merger"
     }
   ]

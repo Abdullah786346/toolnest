@@ -24,14 +24,14 @@
     {
       "heading": "Check dimensions and file size separately",
       "paragraphs": [
-        "Dimensions describe how many pixels the image contains. File size describes how much data the browser needs to download. Lowering JPEG quality reduces file size while keeping the same pixel dimensions in AiloTools. If the source photo is much larger than the space it needs to fill, crop or resize a copy in your image editor before compressing it."
+        "Dimensions describe how many pixels the image contains. File size describes how much data the browser needs to download. Lowering JPEG quality reduces file size while keeping the same pixel dimensions in onlinetoolnest.tech. If the source photo is much larger than the space it needs to fill, crop or resize a copy in your image editor before compressing it."
       ],
       "bullets": []
     },
     {
-      "heading": "Compress a photo in AiloTools",
+      "heading": "Compress a photo in onlinetoolnest.tech",
       "paragraphs": [
-        "Use the Image Compressor linked below to choose a local file. AiloTools processes the image in the browser and exports a JPEG. Start at the default quality setting of 75, then use the preview and the original and compressed size readings to decide whether to adjust it."
+        "Use the Image Compressor linked below to choose a local file. onlinetoolnest.tech processes the image in the browser and exports a JPEG. Start at the default quality setting of 75, then use the preview and the original and compressed size readings to decide whether to adjust it."
       ],
       "bullets": [
         "Look for visible changes around faces, product edges, and smooth areas such as sky or painted walls.",
@@ -42,7 +42,7 @@
     {
       "heading": "When a different format makes sense",
       "paragraphs": [
-        "JPEG is useful for photographs with many colors and gradual changes in tone. If a logo or graphic needs transparency, keep a format that supports it, such as PNG or WebP. The AiloTools compressor outputs JPEG, which cannot preserve transparent areas. For screenshots with small text, compare the JPEG against your original and keep whichever version makes the text easier to read at a suitable file size."
+        "JPEG is useful for photographs with many colors and gradual changes in tone. If a logo or graphic needs transparency, keep a format that supports it, such as PNG or WebP. The onlinetoolnest.tech compressor outputs JPEG, which cannot preserve transparent areas. For screenshots with small text, compare the JPEG against your original and keep whichever version makes the text easier to read at a suitable file size."
       ],
       "bullets": []
     },
@@ -57,7 +57,7 @@
   "faqs": [
     {
       "question": "Will compressing a JPEG change its dimensions?",
-      "answer": "AiloTools keeps the source pixel dimensions. Adjust the dimensions in an image editor first if the source is larger than your page needs."
+      "answer": "onlinetoolnest.tech keeps the source pixel dimensions. Adjust the dimensions in an image editor first if the source is larger than your page needs."
     },
     {
       "question": "Can I compress a PNG with this tool?",
@@ -72,7 +72,7 @@
   ],
   "internalLinks": [
     {
-      "label": "Compress a photo with the AiloTools Image Compressor",
+      "label": "Compress a photo with the onlinetoolnest.tech Image Compressor",
       "href": "/tools/image-compressor"
     }
   ]
