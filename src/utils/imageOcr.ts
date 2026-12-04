@@ -2,6 +2,16 @@ import { createWorker, type Worker } from 'tesseract.js'
 import workerPath from 'tesseract.js/dist/worker.min.js?url'
 import corePath from 'tesseract.js-core/tesseract-core-lstm.wasm.js?url'
 
+export function createEnglishOcrWorker(errorHandler?: (message: unknown) => void) {
+  return createWorker('eng', undefined, {
+    workerPath,
+    corePath,
+    langPath: '/ocr',
+    workerBlobURL: false,
+    errorHandler,
+  })
+}
+
 export async function recognizeImageText(image: Blob, signal: AbortSignal) {
   let worker: Worker | undefined
   let closed = false
@@ -14,13 +24,7 @@ export async function recognizeImageText(image: Blob, signal: AbortSignal) {
   try {
     signal.throwIfAborted()
     const recognize = async () => {
-      const activeWorker = await createWorker('eng', undefined, {
-        workerPath,
-        corePath,
-        langPath: '/ocr',
-        workerBlobURL: false,
-        errorHandler: (message) => rejectJob(new Error(String(message))),
-      })
+      const activeWorker = await createEnglishOcrWorker((message) => rejectJob(new Error(String(message))))
       worker = activeWorker
       try {
         if (closed) return ''

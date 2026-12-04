@@ -1,24 +1,24 @@
-import { PdfCompressorTool, PdfMergerTool, PdfSplitterTool, JpgToPdfTool } from './PdfTools'
+import { JpgToPdfTool } from './PdfTools'
 import { ImageCompressorTool, ImageResizerTool, FormatConverterTool, ImageToTextTool } from './ImageTools'
 import { PercentageCalculatorTool, AgeCalculatorTool, BmiCalculatorTool, DiscountCalculatorTool, GstCalculatorTool, LoanCalculatorTool } from './CalculatorTools'
 import { JsonFormatterTool, JsonValidatorTool, PasswordGeneratorTool, UuidGeneratorTool, Base64Tool, UrlEncoderTool } from './DeveloperTools'
 import { WordCounterTool, CaseConverterTool, RemoveDuplicatesTool, TextSorterTool, LoremIpsumTool } from './TextTools'
 import { MarkdownTool } from './MarkdownTool'
 import { ColorConverterTool } from './ColorTool'
+import { HtmlToPdfTool } from './HtmlToPdfTool'
+import { PdfWorkspace } from './PdfWorkspace'
+import { isPdfTool } from '../../data/pdfTools'
 import type { Tool } from '../../data'
 
 export function ToolDispatcher({ tool }: { tool: Tool }) {
+  if (isPdfTool(tool.slug)) return <PdfWorkspace key={tool.slug} slug={tool.slug} />
   switch (tool.slug) {
-    case 'pdf-compressor':
-      return <PdfCompressorTool />
-    case 'pdf-merger':
-      return <PdfMergerTool />
-    case 'pdf-splitter':
-      return <PdfSplitterTool />
+    case 'html-to-pdf':
+      return <HtmlToPdfTool />
+    case 'scan-to-pdf':
+      return <JpgToPdfTool scan />
     case 'jpg-to-pdf':
       return <JpgToPdfTool />
-    case 'pdf-to-jpg':
-      return <FormatConverterTool targetFormat="jpg" />
     case 'image-to-text':
       return <ImageToTextTool />
     case 'image-compressor':

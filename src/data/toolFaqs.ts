@@ -59,12 +59,12 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
     {
       question: 'How do I reduce PDF file size without losing quality?',
       answer:
-        'Select your PDF in AiloTools PDF Compressor and choose your desired compression level (Basic, Recommended, or Maximum). The tool optimizes document streams and images directly in your browser.',
+        'Choose a PDF and select Compress PDF. The tool losslessly optimizes PDF streams in your browser and shows the measured size of the result.',
     },
     {
       question: 'How much can my PDF file size be reduced?',
       answer:
-        'Depending on the document composition and embedded images, file size can typically be reduced by 30% to over 60% while maintaining crisp vector text and readable graphics.',
+        'Savings depend on how the PDF was created. A PDF that is already optimized may stay the same size. Current compression preserves image resolution and selectable text.',
     },
     {
       question: 'Does PDF compression upload my documents to the cloud?',
@@ -89,9 +89,9 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
         'Yes. You can review all selected files in the sequence list and remove or add documents before generating your final merged file.',
     },
     {
-      question: 'Will merging PDFs preserve original document formatting and bookmarks?',
+      question: 'Will merging PDFs preserve original page formatting?',
       answer:
-        'Yes. Document pages, text formatting, and image resolutions are preserved intact in the merged output document.',
+        'The tool copies pages with their formatting and images. Check document-level features such as bookmarks, forms, and signatures independently.',
     },
     {
       question: 'Is there a limit on how many PDF files I can merge?',
@@ -101,14 +101,14 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
   ],
   'pdf-splitter': [
     {
-      question: 'How do I extract specific pages from a PDF?',
+      question: 'How do I split a PDF into separate files?',
       answer:
-        'Upload your PDF file to AiloTools PDF Splitter, enter your desired page range (for example "1-3, 5, 8-10"), and click "Extract Selected Pages" to save them as a new PDF.',
+        'Choose a PDF and enter ranges such as 1–3, 5, 8–10. Each range becomes a PDF in a ZIP download. Leave the ranges blank to create one file per page.',
     },
     {
-      question: 'Can I split non-consecutive pages into a new document?',
+      question: 'How do I keep non-consecutive pages in a single PDF?',
       answer:
-        'Yes. You can specify single pages, ranges, or custom commas-separated combinations to extract precisely the pages you need.',
+        'Use Extract PDF Pages and enter the individual pages and ranges in the order you want them in the new document.',
     },
     {
       question: 'Does AiloTools add watermarks to split PDF pages?',
@@ -120,7 +120,7 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
     {
       question: 'How do I convert PDF pages into high-resolution JPG images?',
       answer:
-        'Upload your PDF document to AiloTools PDF to JPG converter and click "Download as JPG". Each page is rendered at high resolution for easy sharing.',
+        'Upload your PDF document to AiloTools PDF to JPG converter and select Convert to JPG, then download the result. Multiple pages come in a ZIP file.',
     },
     {
       question: 'Can I convert multi-page PDFs to JPG images?',

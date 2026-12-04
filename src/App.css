@@ -3537,3 +3537,70 @@ footer {
     margin-bottom: 30px;
   }
 }
+
+.pdf-workspace fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.pdf-workspace .file-list-wrap {
+  padding: 0;
+  margin: 0;
+}
+
+.pdf-workspace .file-list-item {
+  justify-content: space-between;
+}
+
+.pdf-workspace .file-list-item .action-row {
+  gap: 6px;
+  margin: 0;
+}
+
+.pdf-workspace .file-list-item button {
+  padding: 8px;
+  min-width: 36px;
+  min-height: 36px;
+}
+
+.pdf-file-name {
+  overflow-wrap: anywhere;
+}
+
+.pdf-workspace .form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 14px;
+}
+
+.pdf-workspace select {
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  font: inherit;
+}
+
+.pdf-workspace .file-upload-card:focus-within {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.pdf-workspace button:disabled {
+  opacity: 0.55;
+  cursor: default;
+  transform: none;
+}
+
+.html-pdf-preview {
+  width: 100%;
+  min-height: 340px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}

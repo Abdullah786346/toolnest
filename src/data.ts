@@ -1,3 +1,4 @@
+import { pdfTools } from './data/pdfTools'
 import {
   Braces, FileImage, FileText, Image, KeyRound, ScanText, Scale, ShieldCheck, Sparkles, TextCursorInput, Type, Palette, FileCode,
 } from 'lucide-react'
@@ -14,13 +15,6 @@ export type Tool = {
   popular?: boolean
 }
 
-export const categories = [
-  { name: 'PDF Tools', slug: 'pdf-tools', icon: FileText, count: 3, tone: 'coral' },
-  { name: 'Image Tools', slug: 'image-tools', icon: Image, count: 6, tone: 'cyan' },
-  { name: 'Text Tools', slug: 'text-tools', icon: Type, count: 5, tone: 'violet' },
-  { name: 'Developer Tools', slug: 'developer-tools', icon: Braces, count: 4, tone: 'blue' },
-]
-
 const tool = (name: string, slug: string, category: string, description: string, icon: Tool['icon'], popular = false, customSeoTitle?: string, customSeoDesc?: string): Tool => ({
   name, slug, category, description, icon, popular,
   seoTitle: customSeoTitle || `${name} - Free Online Tool | AiloTools | ${category}`,
@@ -29,8 +23,9 @@ const tool = (name: string, slug: string, category: string, description: string,
 
 export const tools: Tool[] = [
   tool('Image to Text Converter', 'image-to-text', 'Image Tools', 'Extract text from images online for free. Convert JPG, PNG, and photos into editable text with client-side OCR.', ScanText, true, 'Image to Text Converter Online Free - Extract Text from Image | AiloTools', 'Convert image to text online for free with AiloTools. Extract text from JPG, PNG, and photos instantly in your browser. 100% free OCR tool with no signup required.'),
-  tool('PDF Compressor', 'pdf-compressor', 'PDF Tools', 'Reduce PDF file size while keeping documents easy to share.', FileText, true),
-  tool('PDF Merger', 'pdf-merger', 'PDF Tools', 'Combine multiple PDF files into one organized document.', FileText),
+  ...Object.entries(pdfTools).map(([slug, definition]) => tool(definition.name, slug, 'PDF Tools', definition.description, FileText, slug === 'pdf-compressor')),
+  tool('HTML to PDF', 'html-to-pdf', 'PDF Tools', 'Turn pasted HTML into a printable document. Save it as a PDF using the browser print dialog. Supports basic HTML formatting.', FileCode),
+  tool('Scan to PDF', 'scan-to-pdf', 'PDF Tools', 'Take photos of pages with a supported phone camera or upload existing scans, then save them as a PDF.', FileImage),
   tool('JPG to PDF', 'jpg-to-pdf', 'PDF Tools', 'Convert JPG images into a clean PDF document.', FileImage),
   tool('Image Compressor', 'image-compressor', 'Image Tools', 'Compress images for faster websites and smaller uploads.', Image, true),
   tool('PNG to JPG Converter', 'png-to-jpg', 'Image Tools', 'Convert PNG images to JPG in your browser. Transparent areas are filled with white.', FileImage),
@@ -47,3 +42,10 @@ export const tools: Tool[] = [
   tool('UUID Generator', 'uuid-generator', 'Developer Tools', 'Generate random UUIDs for apps, APIs, and databases.', KeyRound),
   tool('Color Code Converter', 'color-converter', 'Developer Tools', 'Convert colors between HEX, RGB, HSL, and CSS formats.', Palette),
 ]
+
+export const categories = [
+  { name: 'PDF Tools', slug: 'pdf-tools', icon: FileText, tone: 'coral' },
+  { name: 'Image Tools', slug: 'image-tools', icon: Image, tone: 'cyan' },
+  { name: 'Text Tools', slug: 'text-tools', icon: Type, tone: 'violet' },
+  { name: 'Developer Tools', slug: 'developer-tools', icon: Braces, tone: 'blue' },
+].map((category) => ({ ...category, count: tools.filter((item) => item.category === category.name).length }))
