@@ -40,6 +40,10 @@ export const tools: Tool[] = [
   tool('JSON Formatter', 'json-formatter', 'Developer Tools', 'Format and inspect JSON data with readable indentation.', Braces, true),
   tool('JSON Validator', 'json-validator', 'Developer Tools', 'Check JSON syntax and get clear validation feedback.', ShieldCheck),
   tool('UUID Generator', 'uuid-generator', 'Developer Tools', 'Generate random UUIDs for apps, APIs, and databases.', KeyRound),
+  tool('CSV to JSON Converter', 'csv-to-json', 'Developer Tools', 'Turn comma-separated data with a header row into JSON. Preserve text values and leading zeros.', FileCode),
+  tool('Base64 Encoder and Decoder', 'base64-encoder-decoder', 'Developer Tools', 'Encode UTF-8 text to standard Base64 or decode Base64 text in your browser.', Braces),
+  tool('URL Encoder and Decoder', 'url-encoder-decoder', 'Developer Tools', 'Percent-encode a query parameter value or decode percent escapes in a URL component.', FileCode),
+  tool('Text Case Converter', 'case-converter', 'Text Tools', 'Change text to uppercase, lowercase, title case, sentence case, camelCase, kebab-case, or snake_case.', Type),
   tool('Color Code Converter', 'color-converter', 'Developer Tools', 'Convert colors between HEX, RGB, HSL, and CSS formats.', Palette),
 ]
 

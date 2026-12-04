@@ -5,6 +5,7 @@ import { JsonFormatterTool, JsonValidatorTool, PasswordGeneratorTool, UuidGenera
 import { WordCounterTool, CaseConverterTool, RemoveDuplicatesTool, TextSorterTool, LoremIpsumTool } from './TextTools'
 import { MarkdownTool } from './MarkdownTool'
 import { ColorConverterTool } from './ColorTool'
+import { CsvToJsonTool } from './CsvToJsonTool'
 import { HtmlToPdfTool } from './HtmlToPdfTool'
 import { PdfWorkspace } from './PdfWorkspace'
 import { isPdfTool } from '../../data/pdfTools'
@@ -57,6 +58,8 @@ export function ToolDispatcher({ tool }: { tool: Tool }) {
       return <GstCalculatorTool />
     case 'loan-calculator':
       return <LoanCalculatorTool />
+    case 'csv-to-json':
+      return <CsvToJsonTool />
     case 'json-formatter':
       return <JsonFormatterTool />
     case 'json-validator':

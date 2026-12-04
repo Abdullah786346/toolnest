@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, CheckCircle2, ShieldCheck, Zap } from 'lucide-react'
 import type { Tool } from '../../data'
+import { blogPosts } from '../../data/blog'
 import { getToolFaqs } from '../../data/toolFaqs'
 import { tools } from '../../data'
 
 export function ToolArticle({ tool }: { tool: Tool }) {
   const faqs = getToolFaqs(tool)
+  const guides = blogPosts.filter((post) => post.internalLinks.some(({ href }) => href === `/tools/${tool.slug}`)).slice(0, 3)
   const relatedTools = tools
     .filter((t) => t.category === tool.category && t.slug !== tool.slug)
     .slice(0, 4)
@@ -42,6 +44,13 @@ export function ToolArticle({ tool }: { tool: Tool }) {
           </div>
         </div>
       </div>
+
+      {guides.length > 0 && <>
+        <h2>Related guides</h2>
+        <ul>
+          {guides.map((guide) => <li key={guide.slug}><Link to={`/blog/${guide.slug}`}>{guide.title}</Link></li>)}
+        </ul>
+      </>}
 
       <h2>Why Choose onlinetoolnest.tech {tool.name}?</h2>
       <div className="seo-features-grid">

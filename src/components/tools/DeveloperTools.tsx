@@ -397,6 +397,7 @@ export function Base64Tool() {
 
   const process = () => {
     setError('')
+    setOutput('')
     try {
       if (mode === 'encode') {
         setOutput(btoa(unescape(encodeURIComponent(input))))
@@ -440,8 +441,9 @@ export function Base64Tool() {
       </div>
 
       <div className="form-field">
-        <label>{mode === 'encode' ? 'Plain Text Input:' : 'Base64 Encoded Input:'}</label>
+        <label htmlFor="base64-input">{mode === 'encode' ? 'Plain Text Input:' : 'Base64 Encoded Input:'}</label>
         <textarea
+          id="base64-input"
           className="code-textarea"
           value={input}
           onChange={(e) => setInput(e.target.value)}
@@ -473,7 +475,7 @@ export function Base64Tool() {
 }
 
 export function UrlEncoderTool() {
-  const [input, setInput] = useState('https://www.onlinetoolnest.tech/tools/json-formatter?source=google&query=free online tool')
+  const [input, setInput] = useState('notes & drafts')
   const [output, setOutput] = useState('')
   const [mode, setMode] = useState<'encode' | 'decode'>('encode')
   const [copied, setCopied] = useState(false)
@@ -516,18 +518,19 @@ export function UrlEncoderTool() {
       </div>
 
       <div className="form-field">
-        <label>URL or String:</label>
+        <label htmlFor="url-component-input">URL component</label>
         <textarea
           className="code-textarea"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Paste URL or query string..."
+          id="url-component-input"
+          placeholder="Paste a query value or percent-encoded text..."
         />
       </div>
 
       <div className="action-row">
         <button type="button" className="button button-primary" onClick={process}>
-          {mode === 'encode' ? 'Encode Component' : 'Decode URI'}
+          {mode === 'encode' ? 'Encode Component' : 'Decode Component'}
         </button>
       </div>
 

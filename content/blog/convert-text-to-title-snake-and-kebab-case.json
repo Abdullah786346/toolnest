@@ -1,0 +1,55 @@
+{
+  "title": "When to Use Title Case, Snake Case, and Kebab Case",
+  "slug": "convert-text-to-title-snake-and-kebab-case",
+  "topic": "text case converter",
+  "metaDescription": "Convert headings, field names, and URL slugs to a suitable text case and check the result before reusing it.",
+  "summary": "Convert headings, field names, and URL slugs to a suitable text case and check the result before reusing it.",
+  "category": "Text Tools",
+  "tags": [
+    "text case converter"
+  ],
+  "publishedAt": "2026-12-04",
+  "sections": [
+    {
+      "heading": "Choose a format for the destination",
+      "paragraphs": [
+        "Use title case for display headings if it fits your style guide. For code, follow the conventions already used in the project. A data field could be order_status in snake case, while a readable URL slug could be order-status in kebab case.",
+        "Try order status in the case converter. Title Case produces Order Status. The same input produces order_status and order-status with the two separator-based options."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Review capitalization in display text",
+      "paragraphs": [
+        "Automatic title case can capitalize short connecting words and change the spelling of names or acronyms. After converting a heading, review words such as of and the, and restore any brand capitalization that matters.",
+        "Keep a copy of the original text if it includes exact identifiers, commands or product names. Changing capitalization can change what those strings mean to another application."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Test identifiers and published slugs",
+      "paragraphs": [
+        "The identifier options are designed around ASCII letters and numbers. Review the output before using names with accents or non-Latin writing, since some characters may be removed.",
+        "For a new URL, check whether the generated slug is already in use. Changing the slug of a page that is already published also changes the address that existing visitors and links use."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the difference between snake case and kebab case?",
+      "answer": "Snake case separates words with underscores. Kebab case uses hyphens."
+    },
+    {
+      "question": "Will automatic title case follow every style guide?",
+      "answer": "No. Review short words, names and acronyms for the style you need."
+    }
+  ],
+  "references": [],
+  "internalLinks": [
+    {
+      "label": "Open the Text Case Converter",
+      "href": "/tools/case-converter"
+    }
+  ]
+}

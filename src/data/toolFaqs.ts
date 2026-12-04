@@ -420,6 +420,20 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
         'For valid JSON, onlinetoolnest.tech reports root structure type (Object or Array), top-level property count, and total payload size in bytes.',
     },
   ],
+  'csv-to-json': [
+    {
+      question: 'Does the CSV to JSON converter need a header row?',
+      answer: 'Yes. Give each column a unique name in the first row. Each data row becomes one JSON object.',
+    },
+    {
+      question: 'Will CSV values keep their leading zeros?',
+      answer: 'Yes. CSV fields are exported as JSON strings, so an identifier such as 00501 keeps its zeros.',
+    },
+    {
+      question: 'Can CSV values contain commas?',
+      answer: 'Yes. Put the entire field in double quotes. Use two double quotes to represent a literal quote inside that field.',
+    },
+  ],
   'base64-encoder-decoder': [
     {
       question: 'What is Base64 encoding and why is it used?',

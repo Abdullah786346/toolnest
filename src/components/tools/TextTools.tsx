@@ -155,12 +155,13 @@ export function CaseConverterTool() {
 
       <div className="form-field">
         <div className="field-header">
-          <label>Text Content:</label>
+          <label htmlFor="case-input">Text content</label>
           <button type="button" className="text-btn" onClick={copy}>
             {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? 'Copied' : 'Copy'}
           </button>
         </div>
         <textarea
+          id="case-input"
           className="code-textarea text-input-area"
           value={text}
           onChange={(e) => setText(e.target.value)}

@@ -1,0 +1,64 @@
+{
+  "title": "How to Convert CSV to JSON With Column Headers",
+  "slug": "convert-csv-to-json-with-headers",
+  "topic": "CSV to JSON",
+  "metaDescription": "Convert a CSV header into JSON property names while preserving leading zeros and handling commas inside quoted fields.",
+  "summary": "Convert a CSV header into JSON property names while preserving leading zeros and handling commas inside quoted fields.",
+  "category": "Developer Tools",
+  "tags": [
+    "CSV to JSON"
+  ],
+  "publishedAt": "2026-12-04",
+  "sections": [
+    {
+      "heading": "Check the header row",
+      "paragraphs": [
+        "Copy the CSV as plain text so you can see the actual separators. The first row should name every column, such as name,city,zip. Each later row should have one field for each name. Rename any duplicate header so each column has its own property in the result.",
+        "A blank field between two commas is still a field. For example, Amina,,00501 has an empty city and a ZIP code of 00501. Writing only Amina,00501 gives the converter two fields instead of three."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Keep commas and line breaks inside the correct field",
+      "paragraphs": [
+        "If a name includes a comma, surround it with double quotes: \"Ali, Jr.\",Lahore,00501. The quotes tell the CSV parser to treat Ali, Jr. as one value. To include a literal double quote inside an already quoted value, write it twice.",
+        "Paste the header and your data into CSV to JSON and select Convert to JSON. Read the preview before downloading. After conversion the ZIP code appears as a string, which keeps the original characters intact."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Check a few rows before importing",
+      "paragraphs": [
+        "Compare the first and last records with the CSV. Pay special attention to ZIP codes, product identifiers, empty cells and values with punctuation. A JSON validator can check the output syntax, but only a comparison with the source can confirm that the values landed under the right keys.",
+        "If the receiving application needs numeric or Boolean fields, convert those fields according to its schema. Keep identifiers as text when their exact spelling or leading zeros are meaningful."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can I convert a file without headers?",
+      "answer": "Add a first row of unique column names before converting."
+    },
+    {
+      "question": "Why are numbers in quotation marks?",
+      "answer": "The converter preserves CSV fields as text, including values such as 00501."
+    }
+  ],
+  "references": [
+    {
+      "title": "RFC 4180 on CSV fields and quoting",
+      "url": "https://www.rfc-editor.org/rfc/rfc4180"
+    }
+  ],
+  "internalLinks": [
+    {
+      "label": "Convert CSV to JSON",
+      "href": "/tools/csv-to-json"
+    },
+    {
+      "label": "Validate the result",
+      "href": "/tools/json-validator"
+    }
+  ]
+}

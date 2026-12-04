@@ -1,0 +1,60 @@
+{
+  "title": "How to Encode a URL Query Parameter Value",
+  "slug": "encode-url-query-parameter-values",
+  "topic": "URL query parameter encoding",
+  "metaDescription": "Encode spaces, ampersands, plus signs, and other characters when inserting a value into a URL query parameter.",
+  "summary": "Encode spaces, ampersands, plus signs, and other characters when inserting a value into a URL query parameter.",
+  "category": "Developer Tools",
+  "tags": [
+    "URL query parameter encoding"
+  ],
+  "publishedAt": "2026-12-04",
+  "sections": [
+    {
+      "heading": "Identify the value inside the query",
+      "paragraphs": [
+        "Suppose you are building a search link and its q value is notes & drafts. A raw ampersand is commonly used to separate query parameters. Putting the text directly into the URL can make the receiving site treat drafts as a different parameter.",
+        "Paste only notes & drafts into the URL Encoder and select Encode Component. The result is notes%20%26%20drafts. Use it after q= so the literal ampersand stays inside the value."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Keep the URL structure in place",
+      "paragraphs": [
+        "Encode each value separately. Keep the question mark that starts the query and the ampersands between parameters outside the encoder. Encoding a complete URL is appropriate only when that URL itself needs to become a value inside another URL.",
+        "When writing code, a URL builder such as URLSearchParams can handle form-style encoding. It may write a space as a plus sign. A literal plus sign in that format should be encoded as %2B."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Recognize double encoding",
+      "paragraphs": [
+        "If an already encoded percent sign passes through a second encoder, %20 becomes %2520. A page may then receive the text %20 instead of a space. Decode a sample to find out which stage is adding the extra layer.",
+        "Test the completed URL by opening it and checking that the destination displays the expected value."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why does a space become %20?",
+      "answer": "The component encoder represents the byte for a space using its hexadecimal value, 20."
+    },
+    {
+      "question": "Does the decode tool turn + into a space?",
+      "answer": "It decodes percent escapes. A literal plus stays a plus. Form-encoded data needs a parser that follows that format."
+    }
+  ],
+  "references": [
+    {
+      "title": "MDN documentation for encodeURIComponent",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent"
+    }
+  ],
+  "internalLinks": [
+    {
+      "label": "Encode or decode a URL component",
+      "href": "/tools/url-encoder-decoder"
+    }
+  ]
+}

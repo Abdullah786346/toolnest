@@ -1,0 +1,60 @@
+{
+  "title": "How to Encode UTF-8 Text as Base64",
+  "slug": "encode-utf8-text-as-base64",
+  "topic": "Base64 text encoding",
+  "metaDescription": "Encode text with accented characters or emoji as Base64, then decode it to verify that the original text round-trips.",
+  "summary": "Encode text with accented characters or emoji as Base64, then decode it to verify that the original text round-trips.",
+  "category": "Developer Tools",
+  "tags": [
+    "Base64 text encoding"
+  ],
+  "publishedAt": "2026-12-04",
+  "sections": [
+    {
+      "heading": "Start with a known text sample",
+      "paragraphs": [
+        "Paste café into the Base64 text input and select Encode to Base64. A UTF-8 encoder produces Y2Fmw6k=. The equals sign is padding used by standard Base64 and should be copied with the rest of the output when the receiving system requires it.",
+        "Try a short sample before encoding a large message. When the sample includes an accent or emoji, it can catch a mismatch between systems that use different text encodings."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Decode the result and compare it",
+      "paragraphs": [
+        "Switch to Base64 to Text, paste the encoded value, and select Decode Base64. Check the result against the original, including spaces and punctuation. If the tool rejects the value, make sure you pasted the encoded text itself. A data URL can have a prefix before the first comma that must be removed first.",
+        "This workflow is for UTF-8 text. A decoded image or PDF consists of bytes that may have no readable text representation."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Choose the alphabet your system expects",
+      "paragraphs": [
+        "Standard Base64 can contain plus and slash. Base64url uses different characters in those positions and some Base64url formats omit padding. Follow the format required by your API or file specification.",
+        "Base64 changes how data is represented. Anyone with the encoded value can decode it, so it provides no confidentiality."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can Base64 preserve emoji?",
+      "answer": "Yes, when the source text is encoded as UTF-8 and decoded as UTF-8."
+    },
+    {
+      "question": "Can I use Base64 instead of encryption?",
+      "answer": "No. Base64 is a reversible encoding that requires no secret key."
+    }
+  ],
+  "references": [
+    {
+      "title": "RFC 4648 on Base64 and Base64url",
+      "url": "https://www.rfc-editor.org/rfc/rfc4648"
+    }
+  ],
+  "internalLinks": [
+    {
+      "label": "Open the Base64 tool",
+      "href": "/tools/base64-encoder-decoder"
+    }
+  ]
+}
