@@ -1,17 +1,36 @@
-import { JpgToPdfTool } from './PdfTools'
-import { ImageCompressorTool, ImageResizerTool, FormatConverterTool, ImageToTextTool } from './ImageTools'
-import { PercentageCalculatorTool, AgeCalculatorTool, BmiCalculatorTool, DiscountCalculatorTool, GstCalculatorTool, LoanCalculatorTool } from './CalculatorTools'
-import { JsonFormatterTool, JsonValidatorTool, PasswordGeneratorTool, UuidGeneratorTool, Base64Tool, UrlEncoderTool } from './DeveloperTools'
-import { WordCounterTool, CaseConverterTool, RemoveDuplicatesTool, TextSorterTool, LoremIpsumTool } from './TextTools'
-import { MarkdownTool } from './MarkdownTool'
-import { ColorConverterTool } from './ColorTool'
-import { CsvToJsonTool } from './CsvToJsonTool'
-import { HtmlToPdfTool } from './HtmlToPdfTool'
-import { PdfWorkspace } from './PdfWorkspace'
+import { lazy, Suspense } from 'react'
 import { isPdfTool } from '../../data/pdfTools'
 import type { Tool } from '../../data'
 
-export function ToolDispatcher({ tool }: { tool: Tool }) {
+const JpgToPdfTool = lazy(() => import('./PdfTools').then((m) => ({ default: m.JpgToPdfTool })))
+const ImageCompressorTool = lazy(() => import('./ImageTools').then((m) => ({ default: m.ImageCompressorTool })))
+const ImageResizerTool = lazy(() => import('./ImageTools').then((m) => ({ default: m.ImageResizerTool })))
+const FormatConverterTool = lazy(() => import('./ImageTools').then((m) => ({ default: m.FormatConverterTool })))
+const ImageToTextTool = lazy(() => import('./ImageTools').then((m) => ({ default: m.ImageToTextTool })))
+const PercentageCalculatorTool = lazy(() => import('./CalculatorTools').then((m) => ({ default: m.PercentageCalculatorTool })))
+const AgeCalculatorTool = lazy(() => import('./CalculatorTools').then((m) => ({ default: m.AgeCalculatorTool })))
+const BmiCalculatorTool = lazy(() => import('./CalculatorTools').then((m) => ({ default: m.BmiCalculatorTool })))
+const DiscountCalculatorTool = lazy(() => import('./CalculatorTools').then((m) => ({ default: m.DiscountCalculatorTool })))
+const GstCalculatorTool = lazy(() => import('./CalculatorTools').then((m) => ({ default: m.GstCalculatorTool })))
+const LoanCalculatorTool = lazy(() => import('./CalculatorTools').then((m) => ({ default: m.LoanCalculatorTool })))
+const JsonFormatterTool = lazy(() => import('./DeveloperTools').then((m) => ({ default: m.JsonFormatterTool })))
+const JsonValidatorTool = lazy(() => import('./DeveloperTools').then((m) => ({ default: m.JsonValidatorTool })))
+const PasswordGeneratorTool = lazy(() => import('./DeveloperTools').then((m) => ({ default: m.PasswordGeneratorTool })))
+const UuidGeneratorTool = lazy(() => import('./DeveloperTools').then((m) => ({ default: m.UuidGeneratorTool })))
+const Base64Tool = lazy(() => import('./DeveloperTools').then((m) => ({ default: m.Base64Tool })))
+const UrlEncoderTool = lazy(() => import('./DeveloperTools').then((m) => ({ default: m.UrlEncoderTool })))
+const WordCounterTool = lazy(() => import('./TextTools').then((m) => ({ default: m.WordCounterTool })))
+const CaseConverterTool = lazy(() => import('./TextTools').then((m) => ({ default: m.CaseConverterTool })))
+const RemoveDuplicatesTool = lazy(() => import('./TextTools').then((m) => ({ default: m.RemoveDuplicatesTool })))
+const TextSorterTool = lazy(() => import('./TextTools').then((m) => ({ default: m.TextSorterTool })))
+const LoremIpsumTool = lazy(() => import('./TextTools').then((m) => ({ default: m.LoremIpsumTool })))
+const MarkdownTool = lazy(() => import('./MarkdownTool').then((m) => ({ default: m.MarkdownTool })))
+const ColorConverterTool = lazy(() => import('./ColorTool').then((m) => ({ default: m.ColorConverterTool })))
+const CsvToJsonTool = lazy(() => import('./CsvToJsonTool').then((m) => ({ default: m.CsvToJsonTool })))
+const HtmlToPdfTool = lazy(() => import('./HtmlToPdfTool').then((m) => ({ default: m.HtmlToPdfTool })))
+const PdfWorkspace = lazy(() => import('./PdfWorkspace').then((m) => ({ default: m.PdfWorkspace })))
+
+function renderTool(tool: Tool) {
   if (isPdfTool(tool.slug)) return <PdfWorkspace key={tool.slug} slug={tool.slug} />
   switch (tool.slug) {
     case 'html-to-pdf':
@@ -77,4 +96,12 @@ export function ToolDispatcher({ tool }: { tool: Tool }) {
     default:
       return null
   }
+}
+
+export function ToolDispatcher({ tool }: { tool: Tool }) {
+  return (
+    <Suspense fallback={<div className="tool-card" style={{ padding: '24px', color: 'var(--muted)' }}>Loading {tool.name}...</div>}>
+      {renderTool(tool)}
+    </Suspense>
+  )
 }

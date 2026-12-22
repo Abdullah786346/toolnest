@@ -4,7 +4,7 @@
   "topic": "extract text from screenshot",
   "metaDescription": "Learn how to extract English text from a screenshot with browser-based OCR, improve the image, and check the result before you copy it.",
   "summary": "OCR turns the visible words in a screenshot into editable text. This guide shows how to get a cleaner result and check details such as numbers and punctuation.",
-  "category": "AI Tools",
+  "category": "Image Tools",
   "tags": [
     "extract text from screenshot",
     "image to text",

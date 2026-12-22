@@ -1,0 +1,49 @@
+# onlinetoolnest.tech
+
+> Free, private, client-side browser tools for PDFs, images, text, and developer workflows. Every tool runs locally in the user's browser with zero file uploads, no watermarks, and no signup required.
+
+onlinetoolnest.tech provides 46 browser-based utility tools organized into four categories (PDF Tools, Image Tools, Text Tools, and Developer Tools), plus step-by-step workflows and practical guides.
+
+- Site: https://www.onlinetoolnest.tech/
+- Contact: hello@onlinetoolnest.tech
+- Privacy model: 100% client-side execution (HTML5 Canvas, WebAssembly, PDF-lib, PDF.js, Tesseract.js). Files are never uploaded to external servers.
+- Pricing: Free, no registration or subscription required.
+
+## Core Tool Categories
+
+- [PDF Tools](https://www.onlinetoolnest.tech/category/pdf-tools): 27 browser-based tools to merge, compress, split, rotate, crop, redact, protect, unlock, OCR, sign, fill forms, compare, and convert PDFs.
+- [Image Tools](https://www.onlinetoolnest.tech/category/image-tools): 6 tools for client-side English OCR (image to text), JPEG compression, resizing, PNG/JPG conversion, and WebP conversion.
+- [Text Tools](https://www.onlinetoolnest.tech/category/text-tools): 6 tools including word counter, case converter, duplicate line remover, alphabetical sorter, Lorem Ipsum generator, and live Markdown editor.
+- [Developer Tools](https://www.onlinetoolnest.tech/category/developer-tools): 7 tools including JSON formatter, JSON validator, UUID v4 generator, CSV to JSON converter, Base64 encoder/decoder, URL encoder/decoder, and HEX/RGB/HSL color converter.
+
+## Popular Tools
+
+- [Image to Text Converter (OCR)](https://www.onlinetoolnest.tech/tools/image-to-text): Extract English text from JPG, PNG, and WebP images locally in the browser.
+- [PDF Compressor](https://www.onlinetoolnest.tech/tools/pdf-compressor): Losslessly optimize PDF streams without rasterizing selectable text.
+- [PDF Merger](https://www.onlinetoolnest.tech/tools/pdf-merger): Combine multiple PDF documents in custom order locally.
+- [Redact PDF Area](https://www.onlinetoolnest.tech/tools/redact-pdf): Permanently black out rectangular areas by rebuilding pages from rendered images.
+- [Protect PDF](https://www.onlinetoolnest.tech/tools/protect-pdf): Encrypt PDFs with AES-256 passwords directly in browser memory.
+- [OCR PDF](https://www.onlinetoolnest.tech/tools/ocr-pdf): Turn scanned English PDFs into searchable PDFs locally.
+- [Image Compressor](https://www.onlinetoolnest.tech/tools/image-compressor): Reduce JPEG/PNG/WebP upload sizes while preserving pixel dimensions.
+- [Word Counter](https://www.onlinetoolnest.tech/tools/word-counter): Count words, characters, sentences, reading time (200 WPM), and speaking time (130 WPM).
+- [Markdown Editor & Preview](https://www.onlinetoolnest.tech/tools/markdown-editor): Live split Markdown editor with sanitized HTML preview.
+- [JSON Formatter](https://www.onlinetoolnest.tech/tools/json-formatter): Pretty-print (2 or 4 spaces) or minify JSON locally.
+- [CSV to JSON Converter](https://www.onlinetoolnest.tech/tools/csv-to-json): Convert CSV with headers to JSON strings while preserving leading zeros.
+
+## Workflows
+
+- [All Workflows](https://www.onlinetoolnest.tech/workflows): Task-oriented combinations of tools with pre-share verification checks.
+- [Prepare a PDF for Email](https://www.onlinetoolnest.tech/workflows/prepare-a-pdf-for-email)
+- [Build an Application Packet](https://www.onlinetoolnest.tech/workflows/build-an-application-packet)
+- [Make a Scan Searchable](https://www.onlinetoolnest.tech/workflows/make-a-scan-searchable)
+- [Fill and Protect a PDF Form](https://www.onlinetoolnest.tech/workflows/fill-and-protect-a-pdf-form)
+- [Prepare Images for a Website](https://www.onlinetoolnest.tech/workflows/prepare-images-for-a-website)
+- [Review JSON Before Sharing](https://www.onlinetoolnest.tech/workflows/review-json-before-sharing)
+
+## Guides & Reference
+
+- [Blog Index](https://www.onlinetoolnest.tech/blog): Practical task-based guides for PDFs, images, text, and developer tools.
+- [HTML Sitemap](https://www.onlinetoolnest.tech/sitemap): Complete directory of all tools, categories, workflows, and articles.
+- [XML Sitemap](https://www.onlinetoolnest.tech/sitemap.xml)
+- [About](https://www.onlinetoolnest.tech/about)
+- [Privacy Policy](https://www.onlinetoolnest.tech/privacy)

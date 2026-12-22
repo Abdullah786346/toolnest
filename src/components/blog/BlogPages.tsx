@@ -25,7 +25,7 @@ export function BlogIndexPage() {
       </nav>
 
       <div className="page-intro">
-        <div className="eyebrow">THE TOOLNEST BLOG</div>
+        <div className="eyebrow">ONLINETOOLNEST.TECH BLOG</div>
         <h1>Practical guides for your digital work</h1>
         <p>
           Helpful, researched articles on AI, PDFs, developer tools, technology,

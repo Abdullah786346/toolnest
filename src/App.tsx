@@ -118,11 +118,32 @@ function App() {
     const metaKwElem = document.querySelector('meta[name="keywords"]')
     if (metaKwElem) metaKwElem.setAttribute('content', keywords)
 
+    const canonicalUrl = `${SITE_URL}${route}`
+    const isIndexable = indexablePaths.has(route) && !searchQueryParam
+
     const canonicalElem = document.querySelector('link[rel="canonical"]')
-    if (canonicalElem) canonicalElem.setAttribute('href', `${SITE_URL}${route}`)
+    if (canonicalElem) canonicalElem.setAttribute('href', canonicalUrl)
+
+    let hreflangElem = document.querySelector('link[rel="alternate"][hreflang="en"]')
+    if (isIndexable) {
+      if (!hreflangElem) {
+        hreflangElem = document.createElement('link')
+        hreflangElem.setAttribute('rel', 'alternate')
+        hreflangElem.setAttribute('hreflang', 'en')
+        document.head.appendChild(hreflangElem)
+      }
+      hreflangElem.setAttribute('href', canonicalUrl)
+    } else if (hreflangElem) {
+      hreflangElem.remove()
+    }
 
     for (const meta of document.querySelectorAll('meta[name="robots"], meta[name="googlebot"]')) {
-      meta.setAttribute('content', indexablePaths.has(route) && !searchQueryParam ? 'index, follow' : 'noindex, follow')
+      meta.setAttribute(
+        'content',
+        isIndexable
+          ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+          : 'noindex, follow',
+      )
     }
 
     const metaOgTitle = document.querySelector('meta[property="og:title"]')
@@ -609,7 +630,7 @@ function BrandLink({ onClick }: { onClick?: () => void }) {
   return (
     <Link to="/" className="brand" aria-label="onlinetoolnest.tech home" onClick={onClick}>
       <span className="brand-icon" aria-hidden="true">
-        <img className="brand-mark" src="/Glossy%20Gradient%20A%20Icon%20with%20Sparkle.png" alt="" width={36} height={36} />
+        <img className="brand-mark" src="/logo-mark.png" alt="" width={36} height={36} />
       </span>
       <span>onlinetoolnest.tech</span>
     </Link>

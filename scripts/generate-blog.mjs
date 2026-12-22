@@ -7,9 +7,11 @@ export const POSTS_PER_DAY = 2
 export const MIN_ARTICLE_WORDS = 800
 export const MAX_ARTICLE_WORDS = 1200
 export const BLOG_CATEGORIES = [
-  'AI Tools',
   'PDF Tools',
+  'Image Tools',
+  'Text Tools',
   'Developer Tools',
+  'AI Tools',
   'Technology News',
   'Online Earning',
 ]

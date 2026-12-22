@@ -185,8 +185,8 @@ export function AboutPage() {
       </nav>
 
       <div className="page-intro">
-        <div className="eyebrow">ABOUT TOOLNEST</div>
-        <h1>Fast, Private & Essential Online Utilities</h1>
+        <div className="eyebrow">ABOUT ONLINETOOLNEST.TECH</div>
+        <h1>Fast, Private &amp; Essential Online Utilities</h1>
         <p>
           onlinetoolnest.tech is an independent digital toolbox providing high-performance browser utilities with privacy at its core.
         </p>
@@ -195,7 +195,7 @@ export function AboutPage() {
       <div className="article-content">
         <h2>Our Mission</h2>
         <p>
-          In a world crowded with online converters that require paid subscriptions, impose daily quotas, or mandate email sign-ups, onlinetoolnest.tech was built to offer a clean, fast, and free alternative. Every tool on our platform is designed to fulfill everyday tasks—converting PDF to PowerPoint, compressing images, calculating financial parameters, or checking SIM balances—without friction or privacy risks.
+          In a world crowded with online converters that require paid subscriptions, impose daily quotas, or mandate email sign-ups, onlinetoolnest.tech was built to offer a clean, fast, and free alternative. Every tool on our platform is designed to fulfill everyday tasks—merging and compressing PDFs, extracting text from images with OCR, optimizing photos, and formatting JSON or CSV data—without friction or privacy risks.
         </p>
 
         <h2>Client-Side Browser Privacy Architecture</h2>

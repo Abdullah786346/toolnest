@@ -36,12 +36,19 @@ try {
     const canonicalUrl = `${SITE_URL}${route}`
     const schema = getPageStructuredData(route)
 
+    const isIndexable = indexablePaths.has(route)
+    const articleMeta = currentBlogPost
+      ? `<meta property="article:published_time" content="${currentBlogPost.publishedAt}" /><meta property="article:modified_time" content="${currentBlogPost.updatedAt ?? currentBlogPost.publishedAt}" />`
+      : ''
+
     const html = template
       .replace('<div id="root"></div>', () => `<div id="root">${appHtml}</div>`)
       .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escapeHtml(title)}</title>`)
       .replace(/(<meta name="description" content=")[^"]*(")/, (_, start, end) => `${start}${escapeHtml(description)}${end}`)
       .replace(/(<meta name="keywords" content=")[^"]*(")/, (_, start, end) => `${start}${escapeHtml(keywords)}${end}`)
       .replace(/(<link rel="canonical" href=")[^"]*(")/, (_, start, end) => `${start}${canonicalUrl}${end}`)
+      .replace(/\s*<link rel="alternate" hreflang="en" href="[^"]*"\s*\/>/, () =>
+        isIndexable ? `\n    <link rel="alternate" hreflang="en" href="${canonicalUrl}" />` : '')
       .replace(/(<meta property="og:title" content=")[^"]*(")/, (_, start, end) => `${start}${escapeHtml(title)}${end}`)
       .replace(/(<meta property="og:description" content=")[^"]*(")/, (_, start, end) => `${start}${escapeHtml(description)}${end}`)
       .replace(/(<meta property="og:url" content=")[^"]*(")/, (_, start, end) => `${start}${canonicalUrl}${end}`)
@@ -49,8 +56,8 @@ try {
       .replace(/(<meta name="twitter:title" content=")[^"]*(")/, (_, start, end) => `${start}${escapeHtml(title)}${end}`)
       .replace(/(<meta name="twitter:description" content=")[^"]*(")/, (_, start, end) => `${start}${escapeHtml(description)}${end}`)
       .replace(/(<meta name="(?:robots|googlebot)" content=")[^"]*(")/g, (match, start, end) =>
-        indexablePaths.has(route) ? match : `${start}noindex, follow${end}`)
-      .replace('</head>', () => `<script id="toolnest-schema" type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script></head>`)
+        isIndexable ? match : `${start}noindex, follow${end}`)
+      .replace('</head>', () => `${articleMeta}<script id="toolnest-schema" type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script></head>`)
 
     for (const [, href] of appHtml.matchAll(/<a\b[^>]*href="(\/[^"?#]*)/g)) {
       if (!routeSet.has(href)) {

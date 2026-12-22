@@ -16,57 +16,57 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
   const isImageToText = currentTool?.slug === 'image-to-text'
   const isSearchRoute = route === '/search' || Boolean(searchQueryParam)
 
-  let title = 'onlinetoolnest.tech | Free Online Tools for Images, PDF, Text & Code'
-  let description = 'Free online image, PDF, text, and developer tools.'
+  let title = 'onlinetoolnest.tech | Free PDF, Image, Text & Dev Tools'
+  let description = 'Free browser-based tools for PDFs, images, text, and code. Process files locally with zero uploads and no signup required.'
   let keywords = 'free online tools, image to text, image compressor, pdf compressor, pdf merger, jpg to pdf, word counter, text sorter, json formatter, json validator'
 
   if (!publicPaths.has(route)) {
     title = 'Page Not Found | onlinetoolnest.tech'
     description = 'This onlinetoolnest.tech page could not be found.'
   } else if (isSearchRoute) {
-    title = searchQueryParam ? `Search Results for "${searchQueryParam}" | onlinetoolnest.tech` : 'All Tools | onlinetoolnest.tech'
+    title = searchQueryParam ? `Search: "${searchQueryParam}" | onlinetoolnest.tech` : 'All Free Tools | onlinetoolnest.tech'
     description = searchQueryParam
       ? `Find free online tools matching "${searchQueryParam}" on onlinetoolnest.tech.`
       : 'Browse all onlinetoolnest.tech tools for images, PDFs, text, and code.'
   } else if (isImageToText) {
-    title = 'Image to Text Converter Online Free - Extract Text from Image | onlinetoolnest.tech'
+    title = 'Image to Text Converter Online Free | onlinetoolnest.tech'
     description = 'Convert image to text online for free with onlinetoolnest.tech. Extract English text from JPG, PNG, and WebP images in your browser. 100% free OCR tool with no signup required.'
     keywords = 'image to text, image to text converter, image to text converter online free, extract text from image, ocr online, picture to text, photo to text'
   } else if (currentTool) {
     title = currentTool.seoTitle
     description = currentTool.seoDescription
   } else if (currentBlogPost) {
-    title = `${currentBlogPost.title} | onlinetoolnest.tech Blog`
+    title = `${currentBlogPost.title} | onlinetoolnest.tech`
     description = currentBlogPost.metaDescription
     keywords = currentBlogPost.tags.join(', ')
   } else if (isBlogIndex) {
-    title = 'onlinetoolnest.tech Blog | Practical AI, PDF & Technology Guides'
-    description = 'Research-backed, practical guides on AI tools, PDFs, developer tools, technology, and online work.'
-    keywords = 'onlinetoolnest.tech blog, AI tools, PDF tools, developer tools, technology guides'
+    title = 'Guides & Tutorials | onlinetoolnest.tech Blog'
+    description = 'Practical guides on PDFs, image optimization, OCR, text processing, and developer utilities.'
+    keywords = 'onlinetoolnest.tech blog, PDF guides, image compression, developer tools, OCR tutorials'
   } else if (isBlogArticle) {
     title = 'Article Not Found | onlinetoolnest.tech Blog'
     description = 'This onlinetoolnest.tech blog article could not be found.'
   } else if (category) {
-    title = `${category.name} | Free Online Tools | onlinetoolnest.tech`
+    title = `${category.name} — Free Online | onlinetoolnest.tech`
     description = `Browse free ${category.name.toLowerCase()} for fast, practical work online. Private, browser-based tools with no registration required.`
   } else if (workflow) {
     title = `${workflow.title} | onlinetoolnest.tech`
     description = workflow.description
   } else if (route === '/workflows') {
-    title = 'PDF, Image, Text and Developer Workflows | onlinetoolnest.tech'
+    title = 'PDF, Image, Text & Dev Workflows | onlinetoolnest.tech'
     description = 'Browse workflows for preparing PDFs, resizing photos, extracting scanned text, reviewing JSON, and publishing Markdown.'
   } else if (route === '/popular') {
     title = 'Popular Free Online Tools | onlinetoolnest.tech'
     description = 'Explore popular free online tools for images, text, PDFs, and developer tasks.'
   } else if (route === '/about') {
-    title = 'About onlinetoolnest.tech - Fast, Private Online Utilities'
-    description = 'onlinetoolnest.tech is an independent digital toolbox providing high-performance browser utilities.'
+    title = 'About onlinetoolnest.tech — Private Browser Utilities'
+    description = 'onlinetoolnest.tech is an independent digital toolbox providing free, client-side browser utilities.'
   } else if (route === '/contact') {
-    title = 'Contact onlinetoolnest.tech - Support & Feedback'
-    description = 'Contact onlinetoolnest.tech team for feedback, feature suggestions, bug reports, or partnership inquiries.'
+    title = 'Contact onlinetoolnest.tech — Support & Feedback'
+    description = 'Contact the onlinetoolnest.tech team for feedback, feature suggestions, bug reports, or partnership inquiries.'
   } else if (route === '/privacy') {
     title = 'Privacy Policy | onlinetoolnest.tech'
-    description = 'onlinetoolnest.tech Privacy Policy. Learn about our browser local storage privacy model and Google AdSense cookie guidelines.'
+    description = 'onlinetoolnest.tech Privacy Policy. Learn about our client-side processing model and advertising disclosures.'
   } else if (route === '/terms') {
     title = 'Terms of Service | onlinetoolnest.tech'
     description = 'Terms of Service governing the use of onlinetoolnest.tech free online tools and utility guides.'
@@ -75,91 +75,182 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
     description = 'onlinetoolnest.tech legal disclaimer for browser-based tools.'
   } else if (route === '/sitemap') {
     title = 'HTML Sitemap | onlinetoolnest.tech'
-    description = 'Browse all free online tools, categories, and blog articles on onlinetoolnest.tech.'
+    description = 'Browse all free online tools, categories, workflows, and guides on onlinetoolnest.tech.'
   }
 
-  return { title, description, keywords, currentTool, currentBlogPost, isBlogIndex }
+  return { title, description, keywords, currentTool, currentBlogPost, isBlogIndex, category, workflow }
+}
+
+const HOME_FAQS = [
+  {
+    question: 'Are onlinetoolnest.tech tools really 100% free?',
+    answer: 'Yes. Every tool on onlinetoolnest.tech is free to use with no limits, hidden paywalls, or subscriptions.',
+  },
+  {
+    question: 'Do you upload my PDF or private files to any server?',
+    answer: 'No. Our browser-based tools process documents and images locally on your device for complete privacy.',
+  },
+  {
+    question: 'Can I extract text from images on my mobile phone?',
+    answer: 'Yes. onlinetoolnest.tech works seamlessly on modern mobile and desktop browsers including Chrome, Safari, and Edge.',
+  },
+]
+
+const slugifyCategory = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+
+function getBreadcrumbs(route: string, metadata: ReturnType<typeof getPageMetadata>) {
+  if (route === '/' || !publicPaths.has(route)) return null
+  const items: { name: string; item: string }[] = [{ name: 'Home', item: `${SITE_URL}/` }]
+
+  if (metadata.currentTool) {
+    items.push({
+      name: metadata.currentTool.category,
+      item: `${SITE_URL}/category/${slugifyCategory(metadata.currentTool.category)}`,
+    })
+    items.push({ name: metadata.currentTool.name, item: `${SITE_URL}${route}` })
+  } else if (metadata.currentBlogPost) {
+    items.push({ name: 'Blog', item: `${SITE_URL}/blog` })
+    items.push({ name: metadata.currentBlogPost.title, item: `${SITE_URL}${route}` })
+  } else if (metadata.isBlogIndex) {
+    items.push({ name: 'Blog', item: `${SITE_URL}/blog` })
+  } else if (metadata.category) {
+    items.push({ name: metadata.category.name, item: `${SITE_URL}${route}` })
+  } else if (metadata.workflow) {
+    items.push({ name: 'Workflows', item: `${SITE_URL}/workflows` })
+    items.push({ name: metadata.workflow.title, item: `${SITE_URL}${route}` })
+  } else if (route === '/workflows') {
+    items.push({ name: 'Workflows', item: `${SITE_URL}/workflows` })
+  } else if (route === '/popular') {
+    items.push({ name: 'Popular Tools', item: `${SITE_URL}/popular` })
+  } else if (route === '/search') {
+    items.push({ name: 'All Tools', item: `${SITE_URL}/search` })
+  } else {
+    const label = route.slice(1).replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+    items.push({ name: label, item: `${SITE_URL}${route}` })
+  }
+
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((entry, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: entry.name,
+      item: entry.item,
+    })),
+  }
 }
 
 export function getPageStructuredData(route: string, searchQueryParam = '') {
-  const { title, description, currentTool, currentBlogPost, isBlogIndex } =
-    getPageMetadata(route, searchQueryParam)
-  const faqEntries = currentTool
+  const metadata = getPageMetadata(route, searchQueryParam)
+  const { title, description, currentTool, currentBlogPost, isBlogIndex } = metadata
+  const publisher = {
+    '@type': 'Organization',
+    '@id': `${SITE_URL}/#organization`,
+    name: 'onlinetoolnest.tech',
+    alternateName: ['Online Tool Nest', 'ToolNest'],
+    url: `${SITE_URL}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE_URL}/logo-mark.png`,
+      width: 128,
+      height: 128,
+    },
+    email: 'hello@onlinetoolnest.tech',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      email: 'hello@onlinetoolnest.tech',
+      contactType: 'customer support',
+    },
+  }
+
+  // Only emit FAQPage schema on routes where the exact FAQs are rendered in the DOM
+  const visibleFaqs = currentTool
     ? getToolFaqs(currentTool)
     : currentBlogPost
     ? currentBlogPost.faqs
-    : [
-        { question: 'Are the tools on onlinetoolnest.tech free?', answer: 'Yes. onlinetoolnest.tech offers 100% free online tools without subscription fees.' },
-        { question: 'Does onlinetoolnest.tech require an account or registration?', answer: 'No. Every tool is available immediately without signing in.' },
-      ]
+    : route === '/'
+    ? HOME_FAQS
+    : []
+
+  const breadcrumbSchema = getBreadcrumbs(route, metadata)
+
+  const graph: Record<string, unknown>[] = [
+    publisher,
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: 'onlinetoolnest.tech',
+      alternateName: ['Online Tool Nest', 'ToolNest'],
+      url: `${SITE_URL}/`,
+      description: 'Free client-side browser tools for PDF, image, text, and developer tasks.',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+    {
+      '@type': currentBlogPost
+        ? 'BlogPosting'
+        : currentTool
+        ? 'WebApplication'
+        : isBlogIndex
+        ? 'CollectionPage'
+        : 'WebPage',
+      name: title,
+      ...(currentBlogPost ? { headline: currentBlogPost.title } : {}),
+      url: `${SITE_URL}${route}`,
+      description,
+      inLanguage: 'en',
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      ...(currentBlogPost
+        ? {
+            image: `${SITE_URL}/og-image.jpg`,
+            datePublished: currentBlogPost.publishedAt,
+            dateModified: currentBlogPost.updatedAt ?? currentBlogPost.publishedAt,
+            articleSection: currentBlogPost.category,
+            keywords: currentBlogPost.tags.join(', '),
+            wordCount: currentBlogPost.sections
+              .flatMap((section) => [...section.paragraphs, ...section.bullets])
+              .join(' ')
+              .trim()
+              .split(/\s+/)
+              .filter(Boolean).length,
+            author: { '@type': 'Organization', name: 'onlinetoolnest.tech Editorial Team', url: `${SITE_URL}/about` },
+            publisher: { '@id': `${SITE_URL}/#organization` },
+            mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}${route}` },
+          }
+        : {}),
+      ...(currentTool
+        ? {
+            applicationCategory: 'UtilitiesApplication',
+            applicationSubCategory: currentTool.category,
+            operatingSystem: 'All',
+            browserRequirements: 'Requires a modern browser with JavaScript enabled.',
+            featureList: [
+              '100% client-side browser processing',
+              'No file uploads to external servers',
+              'Free to use with no account required',
+            ],
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+          }
+        : {}),
+    },
+  ]
+
+  if (breadcrumbSchema) {
+    graph.push(breadcrumbSchema)
+  }
+
+  if (visibleFaqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: visibleFaqs.map((entry) => ({
+        '@type': 'Question',
+        name: entry.question,
+        acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+      })),
+    })
+  }
 
   return {
     '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebSite',
-        name: 'onlinetoolnest.tech',
-        alternateName: ['KaamKit', 'ToolNest'],
-        url: `${SITE_URL}/`,
-        description: 'Free online tools for image, PDF, text, and developer tasks',
-        potentialAction: {
-          '@type': 'SearchAction',
-          target: `${SITE_URL}/?q={search_term_string}`,
-          'query-input': 'required name=search_term_string',
-        },
-        publisher: {
-          '@type': 'Organization',
-          name: 'onlinetoolnest.tech',
-          url: `${SITE_URL}/`,
-        },
-      },
-      {
-        '@type': currentBlogPost
-          ? 'BlogPosting'
-          : currentTool
-          ? 'WebApplication'
-          : isBlogIndex
-          ? 'CollectionPage'
-          : 'WebPage',
-        name: title,
-        headline: currentBlogPost?.title,
-        url: `${SITE_URL}${route}`,
-        description,
-        inLanguage: 'en',
-        isPartOf: { '@type': 'WebSite', name: 'onlinetoolnest.tech', url: `${SITE_URL}/` },
-        ...(currentBlogPost
-          ? {
-              datePublished: currentBlogPost.publishedAt,
-              dateModified: currentBlogPost.updatedAt ?? currentBlogPost.publishedAt,
-              articleSection: currentBlogPost.category,
-              keywords: currentBlogPost.tags.join(', '),
-              wordCount: currentBlogPost.sections
-                .flatMap((section) => [...section.paragraphs, ...section.bullets])
-                .join(' ')
-                .trim()
-                .split(/\s+/)
-                .filter(Boolean).length,
-              author: { '@type': 'Organization', name: 'onlinetoolnest.tech Editorial Team' },
-              publisher: { '@type': 'Organization', name: 'onlinetoolnest.tech', url: `${SITE_URL}/` },
-              mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}${route}` },
-            }
-          : {}),
-        ...(currentTool
-          ? {
-              applicationCategory: currentTool.category,
-              operatingSystem: 'All',
-              offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-            }
-          : {}),
-      },
-      {
-        '@type': 'FAQPage',
-        mainEntity: faqEntries.map((entry) => ({
-          '@type': 'Question',
-          name: entry.question,
-          acceptedAnswer: { '@type': 'Answer', text: entry.answer },
-        })),
-      },
-    ],
+    '@graph': graph,
   }
 }

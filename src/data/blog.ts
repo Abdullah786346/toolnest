@@ -1,7 +1,9 @@
 export const BLOG_CATEGORIES = [
-  'AI Tools',
   'PDF Tools',
+  'Image Tools',
+  'Text Tools',
   'Developer Tools',
+  'AI Tools',
   'Technology News',
   'Online Earning',
 ] as const
