@@ -253,8 +253,6 @@ async def root():
     - Redirects to static HTML file
     """
     from fastapi.responses import HTMLResponse
-import utils.transport
-import utils.session
     static_dir = Path(__file__).parent.parent / "static"
     html_file = static_dir / "index.html"
     
