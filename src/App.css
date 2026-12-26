@@ -3376,7 +3376,8 @@ footer {
   font-weight: 700;
 }
 
-.blog-card h2 {
+.blog-card h2,
+.featured-guides .blog-card h3 {
   margin: 20px 0 10px;
   font-size: 22px;
   line-height: 1.35;
@@ -3384,6 +3385,7 @@ footer {
 }
 
 .blog-card h2 a:hover,
+.featured-guides .blog-card h3 a:hover,
 .blog-card-footer a:hover,
 .blog-back-link a:hover {
   color: var(--green);
@@ -3609,4 +3611,12 @@ footer {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #fff;
+}
+
+/* Compact, crawlable editorial entry points on the home page. */
+.featured-guides .section-heading { flex-wrap: wrap; gap: 16px; }
+.featured-guides .blog-card { min-height: 0; }
+.featured-guides .blog-card > p { margin-bottom: 0; }
+@media (min-width: 1000px) {
+  .featured-guides .blog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

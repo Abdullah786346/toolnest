@@ -437,6 +437,8 @@ function Home() {
 
       <HomeWorkflowSections />
 
+      <FeaturedGuides />
+
       <section className="section">
         <SectionHeading eyebrow="GOOD TO KNOW" title="Frequently asked questions" />
         <FAQ items={[
@@ -446,6 +448,40 @@ function Home() {
         ]} />
       </section>
     </>
+  )
+}
+
+function FeaturedGuides() {
+  // Editorial links help visitors (and crawlers) reach useful guides from the home page.
+  const selected = [
+    'reduce-pdf-file-size-for-email',
+    'compress-jpeg-for-website',
+    'check-word-count-and-speaking-time',
+    'ocr-english-text-from-photo',
+    'convert-csv-to-json-with-headers',
+    'combine-pdf-files-in-page-order',
+  ]
+  const featured = selected.flatMap((slug) => blogPosts.filter((post) => post.slug === slug))
+  if (featured.length === 0) return null
+  return (
+    <section className="section featured-guides" aria-labelledby="featured-guides-title">
+      <div className="section-heading">
+        <div>
+          <div className="eyebrow">LEARN BY DOING</div>
+          <h2 id="featured-guides-title">Practical guides for PDFs, images and text</h2>
+        </div>
+        <Link to="/blog" className="button button-ghost">All guides <ArrowRight size={16} aria-hidden="true" /></Link>
+      </div>
+      <div className="blog-grid">
+        {featured.map((post) => (
+          <article className="blog-card" key={post.slug}>
+            <span className="blog-category">{post.category}</span>
+            <h3><Link to={`/blog/${post.slug}`}>{post.title}</Link></h3>
+            <p>{post.summary}</p>
+          </article>
+        ))}
+      </div>
+    </section>
   )
 }
 
@@ -514,6 +550,9 @@ function FAQ({ items }: { items: [string, string][] }) {
 function CategoryPage({ slug }: { slug: string }) {
   const category = categories.find((item) => item.slug === slug)
   const list = tools.filter((tool) => slugify(tool.category) === slug)
+  const guideList = blogPosts.filter((post) => post.category === category?.name)
+  const slugs = new Set(list.map((tool) => tool.slug))
+  const categoryWorkflows = workflows.filter((workflow) => workflow.steps.some((step) => slugs.has(step.tool)))
 
   return (
     <div className="page-wrap">
@@ -533,6 +572,14 @@ function CategoryPage({ slug }: { slug: string }) {
           <ToolCard key={tool.slug} tool={tool} />
         ))}
       </div>
+      {guideList.length > 0 && <section className="article-content" aria-label={`${category?.name} guides`}>
+        <h2>How-to guides for {category?.name}</h2>
+        <ul>{guideList.map((post) => <li key={post.slug}><Link to={`/blog/${post.slug}`}>{post.title}</Link></li>)}</ul>
+      </section>}
+      {categoryWorkflows.length > 0 && <section className="article-content" aria-label={`${category?.name} workflows`}>
+        <h2>Practical workflows</h2>
+        <ul>{categoryWorkflows.map((workflow) => <li key={workflow.slug}><Link to={`/workflows/${workflow.slug}`}>{workflow.title}</Link></li>)}</ul>
+      </section>}
     </div>
   )
 }
@@ -545,9 +592,6 @@ function ToolPage({ slug }: { slug: string }) {
 
 function ToolContent({ tool }: { tool: Tool }) {
   const Icon = tool.icon
-  const guides = blogPosts.filter((post) =>
-    post.internalLinks.some(({ href }) => href === `/tools/${tool.slug}`),
-  )
   return (
     <div className="page-wrap tool-page">
       <nav className="breadcrumbs" aria-label="Breadcrumb">
@@ -578,16 +622,7 @@ function ToolContent({ tool }: { tool: Tool }) {
 
           {/* SEO Rich article content */}
           <ToolArticle tool={tool} />
-          {guides.length > 0 && (
-            <section className="article-content" aria-label={`${tool.name} guides`}>
-              <h2>Related guides</h2>
-              <ul>
-                {guides.map((guide) => (
-                  <li key={guide.slug}><Link to={`/blog/${guide.slug}`}>{guide.title}</Link></li>
-                ))}
-              </ul>
-            </section>
-          )}
+
         </article>
 
         <aside>
@@ -645,7 +680,7 @@ function Footer() {
           <BrandLink />
           <p>
             Fast, private, and free online utilities for modern workflows.<br />
-            Transform documents, compress images, and calculate instantly.
+            Transform documents, compress images, and edit text.
           </p>
         </div>
         <div className="footer-links">
@@ -660,6 +695,7 @@ function Footer() {
             <strong>Categories</strong>
             <Link to="/category/pdf-tools">PDF Tools</Link>
             <Link to="/category/image-tools">Image Tools</Link>
+            <Link to="/category/text-tools">Text Tools</Link>
             <Link to="/category/developer-tools">Developer Tools</Link>
             <Link to="/workflows">Workflows</Link>
           </div>

@@ -4,51 +4,58 @@ import type { Tool } from '../../data'
 import { blogPosts } from '../../data/blog'
 import { getToolFaqs } from '../../data/toolFaqs'
 import { tools } from '../../data'
+import { toolSeo } from '../../data/toolSeo'
+import { workflows } from '../../data/workflows'
 
 export function ToolArticle({ tool }: { tool: Tool }) {
   const faqs = getToolFaqs(tool)
-  const guides = blogPosts.filter((post) => post.internalLinks.some(({ href }) => href === `/tools/${tool.slug}`)).slice(0, 3)
-  const relatedTools = tools
-    .filter((t) => t.category === tool.category && t.slug !== tool.slug)
+  const seo = toolSeo[tool.slug]
+  const guides = blogPosts.filter((post) => post.internalLinks.some(({ href }) => href === `/tools/${tool.slug}`))
+  const relatedWorkflows = workflows.filter((workflow) => workflow.steps.some((step) => step.tool === tool.slug))
+  const relatedSlugs = relatedWorkflows.flatMap(({ steps }) => steps.map(({ tool: slug }) => slug))
+  const relatedTools = [...new Set([...relatedSlugs, ...tools.filter((t) => t.category === tool.category).map((t) => t.slug)])]
+    .filter((slug) => slug !== tool.slug)
+    .map((slug) => tools.find((item) => item.slug === slug))
+    .filter((item): item is Tool => Boolean(item))
     .slice(0, 4)
+  const steps = seo?.steps ?? [
+    'Select a file from your device or enter the information in the workspace above, depending on the tool.',
+    'Review the available settings and choose the result you need.',
+    'Review the output before copying it or saving a new file to your device.',
+  ]
 
   return (
     <div className="article-content" style={{ marginTop: '36px' }}>
       <h2>How to Use {tool.name}</h2>
-      <p>
-        Using the <strong>{tool.name}</strong> on onlinetoolnest.tech is fast, private, and effortless. Simply enter your input in the workspace box above, adjust any settings to fit your needs, and receive your processed output instantly.
-      </p>
+      <p>{seo?.intro ?? tool.description}</p>
 
       <div className="steps-list">
-        <div className="step-card">
-          <div className="step-number">1</div>
-          <div className="step-content">
-            <h3>Provide Your Input</h3>
-            <p>Upload your document, paste your text or code snippet, or select parameters in the tool workplace above.</p>
+        {steps.map((step, index) => (
+          <div className="step-card" key={step}>
+            <div className="step-number">{index + 1}</div>
+            <div className="step-content">
+              <h3>{['Provide your input', 'Run the tool', 'Review the result'][index]}</h3>
+              <p>{step}</p>
+            </div>
           </div>
-        </div>
-
-        <div className="step-card">
-          <div className="step-number">2</div>
-          <div className="step-content">
-            <h3>Configure Options</h3>
-            <p>Select formatting presets, aspect ratios, compression levels, or custom parameters in real time.</p>
-          </div>
-        </div>
-
-        <div className="step-card">
-          <div className="step-number">3</div>
-          <div className="step-content">
-            <h3>Copy or Download Results</h3>
-            <p>Click to copy the processed output to your clipboard or download the generated file to your device with zero fees.</p>
-          </div>
-        </div>
+        ))}
       </div>
+
+      {seo?.note && <p><strong>What to know:</strong> {seo.note}</p>}
 
       {guides.length > 0 && <>
         <h2>Related guides</h2>
         <ul>
           {guides.map((guide) => <li key={guide.slug}><Link to={`/blog/${guide.slug}`}>{guide.title}</Link></li>)}
+        </ul>
+      </>}
+
+      {relatedWorkflows.length > 0 && <>
+        <h2>Use this tool in a workflow</h2>
+        <ul>
+          {relatedWorkflows.map((workflow) => (
+            <li key={workflow.slug}><Link to={`/workflows/${workflow.slug}`}>{workflow.title}</Link> — {workflow.description}</li>
+          ))}
         </ul>
       </>}
 
@@ -91,7 +98,7 @@ export function ToolArticle({ tool }: { tool: Tool }) {
 
       {relatedTools.length > 0 && (
         <>
-          <h2>Related Tools in {tool.category}</h2>
+          <h2>Related tools</h2>
           <div className="related-tools">
             {relatedTools.map((item) => (
               <Link to={`/tools/${item.slug}`} key={item.slug}>
