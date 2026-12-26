@@ -28,13 +28,10 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
     description = searchQueryParam
       ? `Find free online tools matching "${searchQueryParam}" on onlinetoolnest.tech.`
       : 'Browse all onlinetoolnest.tech tools for images, PDFs, text, and code.'
-  } else if (isImageToText) {
-    title = 'Image to Text Converter Online Free | onlinetoolnest.tech'
-    description = 'Convert image to text online for free with onlinetoolnest.tech. Extract English text from JPG, PNG, and WebP images in your browser. 100% free OCR tool with no signup required.'
-    keywords = 'image to text, image to text converter, image to text converter online free, extract text from image, ocr online, picture to text, photo to text'
   } else if (currentTool) {
     title = currentTool.seoTitle
     description = currentTool.seoDescription
+    if (isImageToText) keywords = 'image to text, image to text converter, extract text from image, English OCR, picture to text'
   } else if (currentBlogPost) {
     title = `${currentBlogPost.title} | onlinetoolnest.tech`
     description = currentBlogPost.metaDescription

@@ -1,4 +1,5 @@
 import { pdfTools } from './data/pdfTools'
+import { toolSeo } from './data/toolSeo'
 import {
   Braces, FileImage, FileText, Image, KeyRound, ScanText, Scale, ShieldCheck, Sparkles, TextCursorInput, Type, Palette, FileCode,
 } from 'lucide-react'
@@ -25,8 +26,8 @@ const buildSeoTitle = (name: string) => {
 
 const tool = (name: string, slug: string, category: string, description: string, icon: Tool['icon'], popular = false, customSeoTitle?: string, customSeoDesc?: string): Tool => ({
   name, slug, category, description, icon, popular,
-  seoTitle: customSeoTitle || buildSeoTitle(name),
-  seoDescription: customSeoDesc || `${description} Free, private, browser-based ${name.toLowerCase()} with no file uploads or signup required.`,
+  seoTitle: toolSeo[slug]?.title || customSeoTitle || buildSeoTitle(name),
+  seoDescription: toolSeo[slug]?.description || customSeoDesc || `${description} Free, private, browser-based ${name.toLowerCase()} with no file uploads or signup required.`,
 })
 
 export const tools: Tool[] = [
