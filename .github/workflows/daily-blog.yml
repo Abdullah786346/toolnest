@@ -9,29 +9,31 @@ concurrency:
   group: daily-blog-${{ github.ref }}
   cancel-in-progress: false
 
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
   generate:
+    permissions:
+      contents: write
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - name: Check out main
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: main
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 22
-          cache: npm
+          package-manager-cache: false
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Generate up to two articles for today
         env:
@@ -40,9 +42,11 @@ jobs:
         run: node scripts/generate-blog.mjs
 
       - name: Build and prerender the site
-        run: npm run build
+        run: npm --ignore-scripts run build
 
       - name: Commit and push published articles
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -51,5 +55,5 @@ jobs:
             echo "No new articles or sitemap changes to commit."
           else
             git commit -m "Publish ToolNest blog articles for $(date -u +%F)"
-            git push origin HEAD:main
+            git -c 'credential.https://github.com.helper=!gh auth git-credential' push origin HEAD:main
           fi
