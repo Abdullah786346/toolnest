@@ -124,7 +124,7 @@ export function PrivacyPolicyPage() {
       </nav>
 
       <div className="page-intro">
-        <div className="eyebrow">LAST UPDATED: 2026</div>
+        <div className="eyebrow">LAST UPDATED: DECEMBER 27, 2026</div>
         <h1>Privacy Policy</h1>
         <p>
           At onlinetoolnest.tech (accessible from https://www.onlinetoolnest.tech), one of our main priorities is the privacy of our visitors.
@@ -132,34 +132,40 @@ export function PrivacyPolicyPage() {
       </div>
 
       <div className="article-content">
-        <h2>1. Client-Side Processing Privacy Guarantee</h2>
+        <h2>1. Your files and tool input</h2>
         <p>
-          onlinetoolnest.tech provides web-based productivity tools including PDF utilities, image compressors, text utilities, and code formatters. All file transformations and data processing occur strictly inside your web browser (client-side) using HTML5 APIs, WebAssembly, and JavaScript. <strong>We do not upload, collect, store, or inspect your documents, images, or input text on any server.</strong>
+          ToolNest provides PDF, image, text and developer utilities. File conversions, document edits, OCR and text formatting run in your browser using JavaScript and WebAssembly. The tools do not send the contents of your selected files or pasted tool input to ToolNest servers. Your browser may download tool code, fonts, recognition data and other resources needed to run the tools. Website visits are different from tool input, and may involve the services described below.
         </p>
 
-        <h2>2. Log Files</h2>
+        <h2>2. Website logs, analytics and browser storage</h2>
         <p>
-          onlinetoolnest.tech follows a standard procedure of using log files. These files log visitors when they visit websites. All hosting companies do this as part of hosting services&apos; analytics. The information collected by log files includes internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date and time stamp, referring/exit pages, and possibly the number of clicks. These are not linked to any information that is personally identifiable.
+          Our hosting provider may process information such as IP addresses, browser information, requested URLs, timestamps and referring pages to deliver and protect the website. ToolNest also includes Google Analytics and Google Tag Manager to help understand website usage. These technologies may process device information, approximate location, page views, cookies and other identifiers. We do not ask you to enter personal details to use the file tools.
+        </p>
+        <p>
+          ToolNest uses browser local storage for preferences such as your theme, bookmarks and tool feedback. You can clear this information using your browser's site data settings. Clearing it may reset those preferences.
         </p>
 
-        <h2>3. Google DoubleClick DART Cookie & Third-Party Advertising</h2>
+        <h2>3. Google AdSense and advertising cookies</h2>
         <p>
-          Google is one of a third-party vendor on our site. It also uses cookies, known as DART cookies, to serve ads to our site visitors based upon their visit to www.onlinetoolnest.tech and other sites on the internet.
+          ToolNest includes Google AdSense code to support our free utilities through advertising. Google and other advertising vendors may place or read cookies, use web beacons, and process IP addresses or similar identifiers to deliver, measure and protect ads. Advertising cookies may be used to personalize ads based on activity on this and other websites, depending on your choices and applicable settings. AdSense ads may appear once the site is approved for advertising.
+        </p>
+        <p>
+          Learn more about <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from sites that use its services</a> and review the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
         </p>
         <ul>
-          <li>Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to your website or other websites.</li>
-          <li>Google&apos;s use of advertising cookies enables it and its partners to serve ads to your users based on their visit to your sites and/or other sites on the Internet.</li>
-          <li>Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>. Alternatively, you can opt out of a third-party vendor&apos;s use of cookies for personalized advertising by visiting <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer">www.aboutads.info</a>.</li>
+          <li>Manage Google ad personalization at <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">My Ad Center</a>.</li>
+          <li>Manage third-party interest-based advertising choices at <a href="https://optout.aboutads.info/" target="_blank" rel="noopener noreferrer">AdChoices</a>.</li>
+          <li>Use browser settings to control or clear cookies and local storage. Where a consent prompt is provided, use its choices to manage your preferences.</li>
         </ul>
 
-        <h2>4. Advertising Partners Privacy Policies</h2>
+        <h2>4. Contacting us</h2>
         <p>
-          You may consult this list to find the Privacy Policy for each of the advertising partners of onlinetoolnest.tech. Third-party ad servers or ad networks use technologies like cookies, JavaScript, or Web Beacons that are used in their respective advertisements and links that appear on onlinetoolnest.tech, which are sent directly to users&apos; browsers. They automatically receive your IP address when this occurs. These technologies are used to measure the effectiveness of their advertising campaigns and/or to personalize the advertising content that you see on websites that you visit.
+          Our contact form prepares an email draft in Gmail; you choose whether to send it. If you email us, we receive the address and information you include so we can respond to your request. Please do not send passwords or sensitive documents in a support message.
         </p>
 
-        <h2>5. Third Party Privacy Policies</h2>
+        <h2>5. External services and links</h2>
         <p>
-          onlinetoolnest.tech&apos;s Privacy Policy does not apply to other advertisers or websites. Thus, we are advising you to consult the respective Privacy Policies of these third-party ad servers for more detailed information. It may include their practices and instructions about how to opt-out of certain options.
+          Links to other websites and third-party services are governed by their own privacy practices. We encourage you to review their policies before sharing information. Please contact us if you have questions about ToolNest's handling of your information or wish to make a privacy request.
         </p>
 
         <h2>6. Children&apos;s Information</h2>
@@ -195,7 +201,7 @@ export function AboutPage() {
       <div className="article-content">
         <h2>Our Mission</h2>
         <p>
-          In a world crowded with online converters that require paid subscriptions, impose daily quotas, or mandate email sign-ups, onlinetoolnest.tech was built to offer a clean, fast, and free alternative. Every tool on our platform is designed to fulfill everyday tasks—merging and compressing PDFs, extracting text from images with OCR, optimizing photos, and formatting JSON or CSV data—without friction or privacy risks.
+          In a world crowded with online converters that require paid subscriptions, impose daily quotas, or mandate email sign-ups, onlinetoolnest.tech was built to offer a clean, fast, and free alternative. Every tool on our platform is designed to fulfill everyday tasks—merging and compressing PDFs, extracting text from images with OCR, optimizing photos, and formatting JSON or CSV data—without requiring an account or uploading the contents of your files.
         </p>
 
         <h2>Client-Side Browser Privacy Architecture</h2>
@@ -212,15 +218,27 @@ export function AboutPage() {
           <div className="seo-feature-card">
             <Globe size={28} className="text-emerald" />
             <h3>Universal Compatibility</h3>
-            <p>Runs seamlessly on Windows, macOS, Linux, iOS, and Android across Google Chrome, Safari, Firefox, and Edge.</p>
+            <p>Designed for modern desktop and mobile browsers. Available features and performance depend on your browser, device and file size.</p>
           </div>
           <div className="seo-feature-card">
             <CheckCircle size={28} className="text-emerald" />
-            <h3>100% Free Forever</h3>
-            <p>No subscriptions, no hidden limits, no mandatory account registration, and no paywalls.</p>
+            <h3>Free to Use</h3>
+            <p>No subscription or account is needed for the available utilities. Large files may be limited by the memory and capabilities of your device.</p>
           </div>
         </div>
 
+        <h2>How to choose the right tool</h2>
+        <p>
+          Start with the task you need to finish: <Link to="/tools/pdf-merger">combine PDF pages</Link>, <Link to="/tools/image-compressor">reduce image size</Link>, <Link to="/tools/image-to-text">extract text from a photo</Link>, or <Link to="/tools/csv-to-json">convert tabular data to JSON</Link>. If a task involves multiple steps, our <Link to="/workflows">workflows</Link> explain which utilities to use and in what order. The <Link to="/blog">guide library</Link> explains common file problems, trade-offs and ways to check the output.
+        </p>
+        <h2>Limitations and trust</h2>
+        <p>
+          Not every conversion preserves every property of the original. Scanned PDFs and text-based PDFs behave differently; some conversions preserve text but not page layout. Keep the original file and verify the result before submitting important documents. Tool pages describe their supported inputs, outputs and limitations. If a guide or result seems incorrect, tell us which tool you used and what happened so we can investigate.
+        </p>
+        <h2>How ToolNest is supported</h2>
+        <p>
+          We aim to keep the available utilities accessible without charging for individual conversions. ToolNest may use advertising to help cover operating costs. Advertisements, if displayed, are separate from the tool actions. Learn about website analytics and advertising in our <Link to="/privacy">Privacy Policy</Link>.
+        </p>
         <h2>Contact & Feedback</h2>
         <p>
           Have questions or suggestions for a new tool? Feel free to reach out to us at <a href="mailto:hello@onlinetoolnest.tech">hello@onlinetoolnest.tech</a> or visit our <Link to="/contact">Contact Page</Link>.
