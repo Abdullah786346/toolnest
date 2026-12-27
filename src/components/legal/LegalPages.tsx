@@ -338,6 +338,7 @@ export function SitemapPage() {
             <Link to="/">Home</Link>
             <Link to="/popular">Popular Tools</Link>
             <Link to="/workflows">Workflows</Link>
+            <Link to="/scholarships-abroad">Scholarships abroad</Link>
             {workflows.map(({ slug, title }) => <Link key={slug} to={`/workflows/${slug}`}>{title}</Link>)}
             <Link to="/about">About Us</Link>
             <Link to="/contact">Contact Us</Link>

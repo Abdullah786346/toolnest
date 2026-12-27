@@ -29,7 +29,7 @@ export function BlogIndexPage() {
         <h1>Practical guides for your digital work</h1>
         <p>
           Helpful, researched articles on AI, PDFs, developer tools, technology,
-          and online work.
+          online work, and scholarship applications.
         </p>
       </div>
 

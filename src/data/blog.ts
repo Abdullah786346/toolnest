@@ -6,6 +6,7 @@ export const BLOG_CATEGORIES = [
   'AI Tools',
   'Technology News',
   'Online Earning',
+  'Scholarships',
 ] as const
 
 export type BlogCategory = (typeof BLOG_CATEGORIES)[number]

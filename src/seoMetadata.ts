@@ -35,10 +35,10 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
   } else if (currentBlogPost) {
     title = `${currentBlogPost.title} | onlinetoolnest.tech`
     description = currentBlogPost.metaDescription
-    keywords = currentBlogPost.tags.join(', ')
+    keywords = currentBlogPost.category === 'Scholarships' ? '' : currentBlogPost.tags.join(', ')
   } else if (isBlogIndex) {
     title = 'Guides & Tutorials | onlinetoolnest.tech Blog'
-    description = 'Practical guides on PDFs, image optimization, OCR, text processing, and developer utilities.'
+    description = 'Practical guides on PDFs, images, OCR, text, developer utilities, and scholarship applications.'
     keywords = 'onlinetoolnest.tech blog, PDF guides, image compression, developer tools, OCR tutorials'
   } else if (isBlogArticle) {
     title = 'Article Not Found | onlinetoolnest.tech Blog'
@@ -52,6 +52,10 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
   } else if (route === '/workflows') {
     title = 'PDF, Image, Text & Dev Workflows | onlinetoolnest.tech'
     description = 'Browse workflows for preparing PDFs, resizing photos, extracting scanned text, reviewing JSON, and publishing Markdown.'
+  } else if (route === '/scholarships-abroad') {
+    title = 'Scholarships Abroad for Pakistani Students | ToolNest'
+    description = 'Find official scholarship websites for Pakistani students, compare study levels and funding, and prepare your scholarship application documents.'
+    keywords = ''
   } else if (route === '/popular') {
     title = 'Popular Free Online Tools | onlinetoolnest.tech'
     description = 'Explore popular free online tools for images, text, PDFs, and developer tasks.'
