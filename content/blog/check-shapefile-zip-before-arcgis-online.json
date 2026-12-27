@@ -1,0 +1,96 @@
+{
+  "title": "How to Check a Shapefile ZIP Before Uploading to ArcGIS Online",
+  "slug": "check-shapefile-zip-before-arcgis-online",
+  "topic": "check shapefile ZIP before ArcGIS Online upload",
+  "metaDescription": "Find missing SHP, SHX, DBF and PRJ files, mismatched names and nested folders in shapefile ZIP packages before uploading to ArcGIS Online.",
+  "summary": "A directory-only preflight checklist for GIS users preparing shapefiles to publish. Compare ZIP packages, identify missing components and organise complete layers before testing them in GIS software.",
+  "category": "Technology News",
+  "tags": [
+    "shapefile ZIP package checker",
+    "check shapefile ZIP before ArcGIS Online upload",
+    "missing SHX file",
+    "shapefile ZIP missing PRJ"
+  ],
+  "publishedAt": "2026-12-27",
+  "sections": [
+    {
+      "heading": "Know which files make up a shapefile",
+      "paragraphs": [
+        "A shapefile is not just a single .shp file. Its geometry, index and attribute table are stored in separate companion files, and coordinate system information is typically supplied in a .prj file. Those components need to describe the same dataset. An ArcGIS Online package combines the related files into a ZIP archive. For its conservative package profile, the ToolNest checker expects four components with the same path and file stem."
+      ],
+      "bullets": [
+        ".shp: geometry data.",
+        ".shx: an index associated with the geometry.",
+        ".dbf: the attribute table.",
+        ".prj: the coordinate reference system information expected by the package profile.",
+        ".cpg: optional character encoding information."
+      ]
+    },
+    {
+      "heading": "Check for missing companion files and inconsistent names",
+      "paragraphs": [
+        "If your ZIP contains roads.shp and roads.dbf but no roads.shx, the package is incomplete under the profile. Avoid filling the gap with an empty file or renaming an unrelated index. Instead, export the complete layer again from the source GIS or use the repair procedure your GIS application recommends. If you receive the package from someone else, ask them for a complete replacement.",
+        "Matching the file stems matters as well as collecting every extension. The files roads.shp and roads-2025.shx do not constitute an exact matching pair. Case variants may be treated differently on different systems, so use consistent spelling and capitalization. Duplicate entries with the same ZIP path should also be resolved rather than relying on the importer to choose one."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Place complete layer groups in the ZIP root",
+      "paragraphs": [
+        "ArcGIS Online’s shapefile reference recommends putting the components at the top level of the ZIP, without enclosing folders. For example, a roads.shp stored in a folder called exports should be checked along with its companions in that folder, not against files with the same stem elsewhere in the archive. When preparing the final ZIP, select the files themselves instead of zipping an enclosing folder.",
+        "A ZIP can contain more than one complete shapefile. Give each layer its own distinct stem and include the corresponding files together. In the official publishing documentation, Esri describes a conditional exception for absent .prj in certain workflows depending on the coordinate extent. The checker cannot inspect that extent, so it flags a missing projection file rather than assuming the exception applies."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Run a batch preflight without extracting the data",
+      "paragraphs": [
+        "Open the shapefile ZIP package checker and select several ZIP files. Each archive receives an independent directory report. Inspect the positional layer groups and expand the details for missing components, nested folders, duplicate paths, case mismatches and zero-length entries. If the archive is encrypted, truncated, uses unsupported filename encoding or an unsupported ZIP feature, it is reported as not checked.",
+        "Try the built-in synthetic example. It has placeholder entries for a complete roads group and an incomplete plots group in a nested folder. It should produce a clean packaging result for roads and a missing .shx plus nested-folder warning for plots. These dummy bytes are not real geographic data. Do not upload the sample."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Recreate the package from trusted source data, then test",
+      "paragraphs": [
+        "Save a copy of the report if useful. Its positional CSV does not include archive or layer names, but the local results show those names for your own review. Re-export incomplete shapefiles from their trusted source, keep the companion files together, and make a fresh archive. Ensure each complete layer is in the ZIP root.",
+        "Finally, open the source dataset in your intended GIS application and check geometry, attributes, coordinate reference system and relevant publishing settings. The ZIP preflight never decompresses file payloads or verifies CRC, geometry or data quality. A clean package report does not mean that the upload will be accepted. Follow the current ArcGIS Online publishing guide and use a test layer if appropriate."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What if the SHX file is missing?",
+      "answer": "Re-export the complete shapefile or follow your GIS application’s supported repair workflow. Do not use an empty placeholder."
+    },
+    {
+      "question": "Can multiple shapefiles be stored in one ZIP?",
+      "answer": "Yes, separate complete layer groups may share one archive. Use distinct stems and follow the destination’s package rules."
+    },
+    {
+      "question": "Does the ZIP checker validate geometry?",
+      "answer": "No. It checks directory and header metadata only. GIS software is needed to validate geometry, projection and attributes."
+    },
+    {
+      "question": "Are my spatial data uploaded?",
+      "answer": "No. The checker reads ZIP metadata in your browser without extracting or transferring payload contents."
+    }
+  ],
+  "references": [
+    {
+      "title": "Esri: ArcGIS Online shapefile reference",
+      "url": "https://doc.esri.com/en/arcgis-online/latest/reference/shapefiles.html"
+    },
+    {
+      "title": "Esri: Publish hosted feature layers",
+      "url": "https://doc.esri.com/en/arcgis-online/latest/manage-data/publish-features.html"
+    }
+  ],
+  "internalLinks": [
+    {
+      "label": "Check shapefile ZIP packages",
+      "href": "/tools/shapefile-zip-checker"
+    }
+  ]
+}
