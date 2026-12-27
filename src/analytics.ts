@@ -6,7 +6,7 @@ const SITE_ORIGIN = 'https://www.onlinetoolnest.tech'
 type Consent = { analyticsStoragePurposeConsentStatus?: number }
 type Queue = { push: (item: Record<string, () => void>) => unknown }
 type GoogleFC = { callbackQueue: Queue; getGoogleConsentModeValues?: () => Consent }
-type TCF = (command: string, version: number, callback: (data: {eventStatus?:string}, success:boolean) => void) => void
+type TCF = (command: string, version: number, callback: (data: {eventStatus?:string}|null, success:boolean) => void) => void
 type AnalyticsWindow = Window & {
   googlefc?: GoogleFC
   __tcfapi?: TCF
@@ -92,8 +92,9 @@ export function createAnalyticsController(w:AnalyticsWindow, d:Document) {
   // or an updated decision arrives; the next actual page reload can re-evaluate it.
   try {
     w.googlefc?.callbackQueue.push({CONSENT_API_READY:()=>{
-      w.__tcfapi?.('addEventListener',2.2,(data,success)=>{
-        if(!success){consentEventsReady=false;stopAfterConsentChange();return}
+      // The CMP API expects the integer API generation (2), not the TCF policy revision (2.2).
+      w.__tcfapi?.('addEventListener',2,(data,success)=>{
+        if(!success||!data){consentEventsReady=false;stopAfterConsentChange();return}
         if(data.eventStatus==='cmpuishown'){consentEventsReady=false;stopAfterConsentChange();return}
         if(data.eventStatus!=='tcloaded'&&data.eventStatus!=='useractioncomplete'){consentEventsReady=false;stopAfterConsentChange();return}
         consentEventsReady=true

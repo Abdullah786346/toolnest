@@ -6,11 +6,11 @@ import {createAnalyticsController,granted,cleanReferrer,MEASUREMENT_ID,DATA_LAYE
 function fake(status=0){
  const callbacks=[],scripts=[],listeners={}
  let listener
- const w={googlefc:{callbackQueue:{push: item=>callbacks.push(item)},getGoogleConsentModeValues:()=>({analyticsStoragePurposeConsentStatus:status})},__tcfapi:(command,version,fn)=>{assert.equal(command,'addEventListener');assert.equal(version,2.2);listener=fn}}
+ const w={googlefc:{callbackQueue:{push: item=>callbacks.push(item)},getGoogleConsentModeValues:()=>({analyticsStoragePurposeConsentStatus:status})},__tcfapi:(command,version,fn)=>{assert.equal(command,'addEventListener');if(!Number.isInteger(version)||version!==2){fn(null,false);return}listener=fn}}
  const d={referrer:'https://search.example/path?q=FAKE-PERSON%40example.test#PRIVATE',head:{appendChild:script=>scripts.push(script)},createElement:()=>({}),addEventListener:(name,fn)=>{listeners[name]=fn},visibilityState:'visible'}
  const controller=createAnalyticsController(w,d)
  // Real callback execution is asynchronous; simulate native consent lifecycle.
- function api(){const next=callbacks.find(x=>x.CONSENT_API_READY);next.CONSENT_API_READY();listener({eventStatus:'tcloaded'},true)}
+ function api(){const next=callbacks.find(x=>x.CONSENT_API_READY);next.CONSENT_API_READY();listener?.({eventStatus:'tcloaded'},true)}
  function mode(value=status){status=value;const next=callbacks.find(x=>x.CONSENT_MODE_DATA_READY);if(next){callbacks.splice(callbacks.indexOf(next),1);next.CONSENT_MODE_DATA_READY()}}
  return {w,d,controller,api,mode,scripts,callbacks,update:(eventStatus)=>listener({eventStatus},true),listeners}
 }
@@ -39,3 +39,5 @@ test('application search and contact retry do not serialize user inputs to page 
 })
 
 test('a stale grant cannot start measurement while CMP UI is open',()=>{const x=fake(1);x.api();x.controller.page('/','Home');x.update('cmpuishown');x.mode(1);assert.equal(x.scripts.length,0);x.update('useractioncomplete');x.mode(2);assert.equal(x.scripts.length,0)})
+
+test('integer v2 listener works with a spec-compatible CMP and explicit analytics grant',()=>{const x=fake(1);x.api();x.controller.page('/','Home');x.mode(1);assert.equal(x.scripts.length,1);assert.equal(x.w.toolnestAnalyticsLayer.filter(c=>c[0]==='event').length,1)})
