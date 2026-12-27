@@ -10,6 +10,7 @@ import { ToolFeedback } from './components/common/ToolFeedback'
 import { blogPosts } from './data/blog'
 import { workflows } from './data/workflows'
 import { HomeWorkflowSections, WorkflowPage, WorkflowsPage } from './components/workflows/WorkflowPages'
+import { ScholarshipsPage } from './components/scholarships/ScholarshipsPage'
 import { BlogArticlePage, BlogIndexPage } from './components/blog/BlogPages'
 import { AboutPage, ContactPage, DisclaimerPage, PrivacyPolicyPage, SitemapPage, TermsPage } from './components/legal/LegalPages'
 import { getPageMetadata, getPageStructuredData } from './seoMetadata'
@@ -25,6 +26,7 @@ const primaryLinks = [
   { to: '/popular', label: 'Popular' },
   { to: '/workflows', label: 'Workflows' },
   { to: '/blog', label: 'Blog' },
+  { to: '/scholarships-abroad', label: 'Scholarships' },
   { to: '/about', label: 'About' },
 ]
 
@@ -206,6 +208,8 @@ function App() {
     page = <DisclaimerPage />
   } else if (route === '/sitemap') {
     page = <SitemapPage />
+  } else if (route === '/scholarships-abroad') {
+    page = <ScholarshipsPage />
   } else if (route === '/blog') {
     page = <BlogIndexPage />
   } else if (pathParts[0] === 'blog') {
@@ -438,6 +442,10 @@ function Home() {
       <HomeWorkflowSections />
 
       <FeaturedGuides />
+      <section className="section">
+        <div className="section-heading"><div><div className="eyebrow">STUDENT RESOURCES</div><h2>Planning to study abroad?</h2></div></div>
+        <div className="blog-card"><p>Find official scholarship programmes for Pakistani students and learn how to prepare application documents.</p><Link to="/scholarships-abroad" className="button button-ghost">Explore scholarships abroad <ArrowRight size={16} aria-hidden="true" /></Link></div>
+      </section>
 
       <section className="section">
         <SectionHeading eyebrow="GOOD TO KNOW" title="Frequently asked questions" />
@@ -707,6 +715,7 @@ function Footer() {
             <Link to="/terms">Terms of Service</Link>
             <Link to="/sitemap">Sitemap</Link>
             <Link to="/blog">Blog</Link>
+            <Link to="/scholarships-abroad">Scholarships abroad</Link>
           </div>
         </div>
       </div>

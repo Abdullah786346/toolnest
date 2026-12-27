@@ -1,0 +1,138 @@
+{
+  "title": "How to Prepare PDF Documents for a Scholarship Application in Pakistan",
+  "slug": "prepare-pdf-documents-scholarship-application-pakistan",
+  "topic": "scholarship application PDF documents checklist Pakistani students",
+  "metaDescription": "Prepare readable scholarship application PDFs: scan documents, name files, combine or compress as requested, and verify official portal upload requirements.",
+  "summary": "Avoid unreadable scans, wrong file types and rejected uploads. Follow a practical scholarship document workflow for Pakistani students, from checking the official checklist to testing the final PDF before submission.",
+  "category": "Scholarships",
+  "tags": [
+    "scholarship documents checklist",
+    "scholarship application PDF",
+    "compress scholarship documents"
+  ],
+  "publishedAt": "2026-12-27",
+  "sections": [
+    {
+      "heading": "Start with the official scholarship document checklist",
+      "paragraphs": [
+        "Every scholarship portal is different. Do not assume that a file accepted by one institution will be accepted by another. Some require one transcript PDF per degree; others require a single application package. Some ask for identity pictures separately as JPEG files. Start with the latest official checklist for your specific programme and intake, then record the file format, maximum size and whether translation or attestation is required.",
+        "For example, an HEC scholarship user manual for a specific programme describes a 5 MB upload limit. That is not a universal HEC limit: the active portal and current programme instructions decide. Stipendium Hungaricum publishes programme checklists with its annual application materials. Read both the host requirements and any applicable Pakistani nomination checklist."
+      ],
+      "bullets": [
+        "Academic transcript and certificate or permitted interim records.",
+        "Passport or other identity document only where explicitly required.",
+        "CV, motivation letter, language-test evidence and references if requested.",
+        "Translation, attestation or portfolio materials where specified."
+      ]
+    },
+    {
+      "heading": "Scan readable copies before editing",
+      "paragraphs": [
+        "For a paper document, place it flat under even lighting and avoid shadows, glare or fingers in the image. Capture all four corners of the page. Save an original scan first. Check that stamps, fine print, signatures and dates are legible. Use colour where a coloured mark is relevant, and do not remove any content from official documents.",
+        "If the programme accepts a PDF, an image-to-PDF tool can convert photos to the requested format. If the portal asks for a JPEG photo, follow its dimensions and background rules instead of converting to PDF. Never retouch a passport photo or academic document in ways that change material information."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Keep separate files or merge only if instructed",
+      "paragraphs": [
+        "Make a folder for the relevant programme. Keep original issued PDFs and scans in a separate originals folder. Make working copies for upload. If the portal has separate slots for each document, upload the corresponding file to each slot. Do not merge everything simply to reduce the number of files.",
+        "When the provider specifically wants a single multi-page PDF, combine just the requested pages in their correct order. For example, place the cover followed by transcript pages in chronological order if the checklist requires it. A PDF merger may help here. Do not merge, OCR, annotate or rewrite a digitally signed official PDF unless the receiving institution confirms that an altered copy is acceptable: these actions can invalidate digital signatures."
+      ],
+      "bullets": [
+        "Use descriptive names such as transcript-bs.pdf, passport.pdf and expected-graduation-letter.pdf unless the portal gives a specific format.",
+        "Avoid unnecessary sensitive information such as identity numbers in the filenames.",
+        "Keep the original digitally signed file unchanged."
+      ]
+    },
+    {
+      "heading": "Compress scholarship documents without losing readability",
+      "paragraphs": [
+        "Check the final size in your file manager against the actual portal limit. If the file is too large, first export a fresh copy from the original document or reduce oversized scan images before conversion. A PDF compressor may reduce a working copy; test the result because different PDFs respond differently and some compression changes image quality.",
+        "For example, if the portal requires a file below 2 MB, do not assume a 1.9 MB document is satisfactory just because it fits. Zoom in and check whether small type or a seal is still readable, then re-export at a higher quality if necessary. Do not delete mandatory pages to hit a size restriction. If you cannot meet the limit while keeping the document readable, ask the official portal support team how to submit an acceptable copy."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Check every upload before submitting",
+      "paragraphs": [
+        "Open the final file using a separate PDF viewer or browser and review all pages from the first to the last. Confirm page orientation, correct file type, names, dates, stamps and page order. If the PDF needs to be password-free under the portal rules, check this without trying to bypass protections on a document you are not authorised to change.",
+        "Compare the final document with the original, and verify that the right file is in the right upload slot. If the portal offers a preview, open it before submitting. After submission, save a confirmation receipt or application number and the exact submitted copies in a secure folder."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Example: a three-page transcript with a 2 MB upload cap",
+      "paragraphs": [
+        "Imagine you have three photos of a transcript, each roughly 2 MB, and the university asks for one PDF under 2 MB. Keep the original photos safe, make smaller working copies, then create a three-page PDF in order. If the first version is still too large, try moderate compression. Inspect the transcript totals and all text before comparing its file size with the required cap.",
+        "If any stamp or grade becomes unclear, go back to the originals and choose a higher-quality setting. This example is a workflow, not a promise that every 6 MB set of photos can become a readable 2 MB PDF. The right outcome is a complete, legible submission, not merely the smallest file."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Protect sensitive scholarship documents",
+      "paragraphs": [
+        "Scholarship applications can contain passport details, transcripts and addresses. Use trusted services and check their privacy and file-handling practices before sharing sensitive documents. ToolNest provides file preparation utilities, not an application submission portal. Submit files only through the named official platform, and do not send them to people promising a guaranteed admission or award."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the usual PDF file-size limit for scholarship applications?",
+      "answer": "There is no universal limit. Follow the specific programme and upload field instructions."
+    },
+    {
+      "question": "Should I merge all scholarship documents into a single PDF?",
+      "answer": "Only when the programme requires one combined file. Otherwise keep the required documents separate."
+    },
+    {
+      "question": "Can I compress a digitally signed academic certificate?",
+      "answer": "Compression can invalidate a signature. Preserve the original and ask the institution whether a modified copy is acceptable."
+    },
+    {
+      "question": "How do I check whether a scan is readable?",
+      "answer": "Open the final version at a comfortable zoom, inspect small text and stamps, and compare every page with the original."
+    }
+  ],
+  "references": [
+    {
+      "title": "HEC document upload manual",
+      "url": "https://eservices.hec.gov.pk/assets/manuals/DocumentUpload-Manual.pdf"
+    },
+    {
+      "title": "HEC scholarship programme user manual (example upload requirements)",
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Documents/User-Manual-BF3.pdf"
+    },
+    {
+      "title": "Stipendium Hungaricum 2027 application checklist",
+      "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/Checklist_2027.pdf"
+    }
+  ],
+  "internalLinks": [
+    {
+      "label": "Scholarships abroad for Pakistani students",
+      "href": "/scholarships-abroad"
+    },
+    {
+      "label": "Final-year BS scholarship application guide",
+      "href": "/blog/apply-scholarships-abroad-final-year-bs-pakistan"
+    },
+    {
+      "label": "PDF compressor",
+      "href": "/tools/pdf-compressor"
+    },
+    {
+      "label": "JPG to PDF",
+      "href": "/tools/jpg-to-pdf"
+    },
+    {
+      "label": "PDF merger",
+      "href": "/tools/pdf-merger"
+    },
+    {
+      "label": "Image resizer",
+      "href": "/tools/image-resizer"
+    }
+  ]
+}

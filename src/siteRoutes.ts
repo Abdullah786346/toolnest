@@ -5,7 +5,7 @@ import { workflows } from './data/workflows'
 export const SITE_URL = 'https://www.onlinetoolnest.tech'
 
 export const indexableRoutes = [
-  ...['/', '/popular', '/about', '/contact', '/privacy', '/terms', '/disclaimer', '/sitemap', '/workflows']
+  ...['/', '/popular', '/about', '/contact', '/privacy', '/terms', '/disclaimer', '/sitemap', '/workflows', '/scholarships-abroad']
     .map((pathname) => ({ pathname })),
   ...workflows.map(({ slug }) => ({ pathname: `/workflows/${slug}` })),
   ...categories.map(({ slug }) => ({ pathname: `/category/${slug}` })),
