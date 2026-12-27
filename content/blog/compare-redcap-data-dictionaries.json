@@ -1,0 +1,99 @@
+{
+  "title": "How to Compare Two REDCap Data Dictionaries Before Importing Changes",
+  "slug": "compare-redcap-data-dictionaries",
+  "topic": "REDCap data dictionary comparison before importing changes",
+  "metaDescription": "Compare current and draft REDCap CSV data dictionaries to find removed fields, changed types, choice codes and branching logic before an import.",
+  "summary": "A practical metadata review guide for authorized REDCap project designers, using a local comparison of current and draft dictionaries before making changes.",
+  "category": "Technology News",
+  "tags": [
+    "REDCap data dictionary comparison tool",
+    "compare REDCap data dictionaries",
+    "REDCap data dictionary diff",
+    "REDCap choice codes"
+  ],
+  "publishedAt": "2026-12-28",
+  "sections": [
+    {
+      "heading": "Start with the current and draft metadata",
+      "paragraphs": [
+        "A REDCap data dictionary describes project fields and instruments. It is different from a participant or record CSV export. When preparing a project change, an authorized designer can use two versions of the dictionary to see how the field definitions differ before considering an import. UConn’s guide describes downloading current and draft data dictionaries while a production project is in draft mode. The exact controls depend on your version, permissions and configuration.",
+        "Use only authorized, non-sensitive metadata exports. Do not open participant records or sensitive project content in a general-purpose browser utility. Keep the original current dictionary intact, and create a clearly marked draft copy for review. Follow your institution’s security policies and consult the project administrator if the metadata itself contains sensitive information."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Match fields by variable name, not row position",
+      "paragraphs": [
+        "A draft may contain new or reordered fields. Comparing row 10 in one CSV directly with row 10 in another can therefore produce misleading differences. Match definitions by the original variable name first, then review fields that occur only in the current or draft dictionary. The checker separately notes when the order of common variables changes, because order can affect instrument layout without implying that a field was deleted.",
+        "A change to a variable name appears as a removed field and an added field under this matching rule. It might be an intentional rename, or an unrelated replacement. Do not automatically assume these are the same field. Check references from branching logic, calculated fields and other project features before making a decision."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Check metadata differences with attention to choice codes",
+      "paragraphs": [
+        "Consider a fictional field named preferred_colour using choices 1, Blue and 2, Green. In the draft, suppose the definitions become 1, Green and 2, Blue. The number of choices is unchanged, but both existing codes now have different labels. If the project already contains data, changing a label may change the meaning displayed for an existing code. A metadata comparison cannot establish what happened to existing records or decide whether the change is appropriate.",
+        "Review any changes to field type, form name, validation, required settings, choice labels or codes, and branching logic. The same applies to calculated field definitions and annotations. Text differences reveal changes to inspect, not whether the formula or logic is correct. Choice syntax can also be ambiguous; review the original definitions rather than guessing how to repair them."
+      ],
+      "bullets": [
+        "Review added and removed fields with the administrator.",
+        "Check type or form moves and dependent logic.",
+        "Distinguish choice-code changes from label-only or common-code order differences."
+      ]
+    },
+    {
+      "heading": "Run a local dictionary comparison",
+      "paragraphs": [
+        "Open ToolNest’s REDCap dictionary comparator and select two authorized dictionary CSV files, current first and draft second. Confirm that the files are non-sensitive metadata, not records. The standard English data dictionary header must be recognizable; duplicate headers, duplicate variables and malformed rows are rejected rather than silently paired.",
+        "Try the fictional example to see how a swapped label, changed branching rule and added or removed variable appear. The local results show variable names and the current/draft data-row positions. The downloadable CSV lists positions, changed column names and counts, not raw definitions or filenames. If export headers differ, the tool only compares supported shared columns and tells you which columns were unmatched."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Review changes in an approved test project",
+      "paragraphs": [
+        "Do not use a successful comparison as permission to import directly into a production project. The report cannot validate the project’s current configuration, existing records, instrument settings, calculation results, or operational consequences. Review proposed changes with the project owner or REDCap administrator and use an approved test project where appropriate. UW-Madison’s production changes guidance is a useful example of an institutional workflow; your own institution’s rules take priority.",
+        "After review, retain the original metadata snapshot and approved change notes, and follow the supported import and approval process within REDCap. Do not create or alter a production project solely using a generic comparator."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does the comparison infer variable renames?",
+      "answer": "No. Different names appear as an added and a removed field; confirm the intended migration with your administrator."
+    },
+    {
+      "question": "Does changing row order count as changing field definitions?",
+      "answer": "No. Variables are matched by name; relative order changes are flagged independently."
+    },
+    {
+      "question": "Can changed choice labels affect how existing codes are displayed?",
+      "answer": "Potentially. Review the old and new definitions with the administrator. This tool does not inspect participant records or determine actual effects."
+    },
+    {
+      "question": "Can this validate an import or compare participant records?",
+      "answer": "No. It is a local metadata comparison only, for authorized non-sensitive dictionary exports."
+    }
+  ],
+  "references": [
+    {
+      "title": "UConn Clinical Research Center: How to Use a REDCap Data Dictionary",
+      "url": "https://health.uconn.edu/clinical-research-center/wp-content/uploads/sites/50/2026/09/REDCap-DataDictionaryGuide.pdf"
+    },
+    {
+      "title": "UW–Madison: REDCap production changes",
+      "url": "https://kb.wisc.edu/smph/informatics/page.php?id=118374"
+    }
+  ],
+  "internalLinks": [
+    {
+      "label": "Compare REDCap data dictionaries",
+      "href": "/tools/redcap-data-dictionary-compare"
+    },
+    {
+      "label": "CSV to JSON converter for non-sensitive metadata",
+      "href": "/tools/csv-to-json"
+    }
+  ]
+}
