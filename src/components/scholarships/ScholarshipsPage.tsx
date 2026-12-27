@@ -5,7 +5,7 @@ const programmes = [
   { name: 'HEC Overseas Scholarships', region: 'Multiple destinations', level: 'Varies by call', funding: 'Government and partner awards; check the individual scheme for coverage, eligibility and nomination rules.', url: 'https://www.hec.gov.pk/english/scholarshipsgrants/lao/pages/default.aspx' },
   { name: 'Erasmus Mundus Joint Masters', region: 'Europe and partner countries', level: 'Master’s', funding: 'Competitive scholarships for selected joint programmes. Apply directly to each consortium; some accept final-year students who graduate before the programme starts.', url: 'https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters' },
   { name: 'Türkiye Scholarships', region: 'Türkiye', level: 'Undergraduate, master’s, doctorate', funding: 'Government scholarship programmes with degree-specific eligibility and benefits. Check the current application window and graduation rules.', url: 'https://www.turkiyeburslari.gov.tr/fulltimeprograms' },
-  { name: 'Stipendium Hungaricum', region: 'Hungary', level: 'Varies by sending partner', funding: 'Awards include tuition support and other benefits under programme rules. Pakistani applicants should check both the host call and the HEC nomination process, which may have separate deadlines.', url: 'https://stipendiumhungaricum.hu/apply/' },
+  { name: 'Stipendium Hungaricum', region: 'Hungary', level: 'Varies by sending partner', funding: 'Awards include tuition support and other benefits under programme rules. Pakistani applicants should check both the host call and the HEC nomination process, which may have separate deadlines.', url: 'https://apply.stipendiumhungaricum.hu/' },
   { name: 'Chinese Government Scholarship via HEC', region: 'China', level: 'Varies by call', funding: 'Check the HEC nomination route and its current requirements. Incomplete degrees may make applicants ineligible under this route.', url: 'https://www.hec.gov.pk/english/scholarshipsgrants/lao/CGSP/Pages/Eligibility-Criteria.aspx' },
 ]
 
@@ -26,7 +26,8 @@ export function ScholarshipsPage() {
           <h3>{programme.name}</h3>
           <p><strong>Study level:</strong> {programme.level}</p>
           <p>{programme.funding}</p>
-          <div className="blog-card-footer"><a href={programme.url} target="_blank" rel="noopener noreferrer">Official programme <ExternalLink size={14} aria-hidden="true" /></a></div>
+          <div className="blog-card-footer"><a href={programme.url} target="_blank" rel="noopener noreferrer">{programme.name === 'Stipendium Hungaricum' ? 'Hungary application portal' : 'Official programme'} <ExternalLink size={14} aria-hidden="true" /></a></div>
+          {programme.name === 'Stipendium Hungaricum' && <p><a href="https://www.hec.gov.pk/english/scholarshipsgrants/lao/pages/default.aspx" target="_blank" rel="noopener noreferrer">HEC nomination and current calls <ExternalLink size={14} aria-hidden="true" /></a> · <a href="https://en.tka.hu/application-deadline-extended-to-1-february-2027-important-updates-for-applicants" target="_blank" rel="noopener noreferrer">Official application update <ExternalLink size={14} aria-hidden="true" /></a></p>}
         </article>)}
       </div>
     </section>
