@@ -1,0 +1,19 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import JSZip from 'jszip'
+import {readDirectory,checkZip,classify,sampleZip,reportCSV,MAX_BYTES} from '../src/components/shapefile/check.ts'
+const file=(blob,name='data.zip')=>new File([blob],name)
+const sample=(names)=>file(sampleZip(names))
+const get=async names=>checkZip(sample(names),1)
+const mutate=async(fn)=>{const a=await sampleZip(['x.shp']).arrayBuffer(),d=new DataView(a);fn(d,a);return file(a)}
+test('real directory-only sample detects missing SHX and nested folder',async()=>{const r=await checkZip(file(sampleZip()),1);assert.equal(r.entries,7);assert.equal(r.layers.length,2);assert.deepEqual(r.layers[0].missing,[]);assert.deepEqual(r.layers[1].missing,['shx']);assert.match(r.layers[1].issues.join(' '),/Nested/)})
+test('individual root layers and optional CPG',async()=>{const r=await get(['r.shp','r.shx','r.dbf','r.prj','r.cpg','p.shp','p.shx','p.dbf','p.prj']);assert.equal(r.layers.length,2);assert.equal(r.layers[0].cpg,true);assert.equal(r.layers[1].cpg,false);assert.ok(r.layers.every(l=>!l.missing.length&&!l.issues.length))})
+test('exact path/stem, case collisions, orphan and duplicate paths',async()=>{const r=await get(['ROADS.shp','roads.shx','roads.dbf','roads.dbf','roads.prj','roads.DBF','other/a.shx']);assert.ok(r.issues.includes('Duplicate archive entry path'));assert.ok(r.issues.includes('Case-colliding archive entry paths'));assert.ok(r.layers[0].issues.some(x=>x.includes('Case mismatch')));assert.ok(r.layers[1].issues.includes('Orphaned components: no matching .shp'));assert.ok(r.layers[1].issues.includes('Duplicate .dbf component'));assert.ok(r.layers[2].issues.some(x=>x.includes('Nested')))})
+test('unsafe paths, zero lengths and missing PRJ are warnings',()=>{const r=classify([{name:'../bad.shp',size:1,directory:false},{name:'a.shp',size:0,directory:false},{name:'a.shx',size:1,directory:false},{name:'a.dbf',size:1,directory:false}],1,'data.zip');assert.ok(r.issues.includes('Unsafe or nonstandard entry path'));assert.deepEqual(r.layers[0].missing,['prj']);assert.ok(r.layers[0].issues.includes('Zero-length .shp component'))})
+test('invalid, truncated and non-ZIP independently fail',async()=>{const b=sampleZip(['a.shp']);assert.match((await checkZip(file(b.slice(0,b.size-8)),1)).error,/end-of-directory/);assert.match((await checkZip(file(new Blob(['hello'])),2)).error,/size/);assert.match((await checkZip(file(b,'data.rar'),3)).error,/\.zip/);await assert.rejects(()=>readDirectory({size:MAX_BYTES+1}))})
+test('ZIP64, multi-disk, encryption, unsupported filename and corrupt local header',async()=>{
+ const cd=(d)=>d.getUint32(d.byteLength-6,true)
+ for(const [fn,msg] of [[d=>d.setUint16(d.byteLength-12,65535,true),/ZIP64/],[d=>d.setUint16(d.byteLength-18,1,true),/Multi-disk/],[d=>d.setUint16(cd(d)+8,1,true),/Encrypted/],[d=>{const o=cd(d);d.setUint16(o+8,0,true);d.setUint8(o+46,0xff)},/encoding/],[d=>d.setUint32(0,0,true),/Local ZIP header/],[d=>d.setUint32(cd(d)+42,999999,true),/local header reference/]])assert.match((await checkZip(await mutate(fn),1)).error,msg)
+})
+test('normal DEFLATE ZIP with actual directory entries',async()=>{const zip=new JSZip();zip.file('street.shp','dummy');zip.file('street.shx','dummy');zip.file('street.dbf','dummy');zip.file('street.prj','dummy');const bytes=await zip.generateAsync({type:'uint8array',compression:'DEFLATE'});const r=await checkZip(file(bytes),1);assert.equal(r.error,undefined);assert.equal(r.layers.length,1);assert.deepEqual(r.layers[0].missing,[])})
+test('default CSV never includes archive names, stems or untrusted formulas',async()=>{const r=await checkZip(file(sampleZip(['=SECRET.shp','x.dbf']),'+private.zip'),3);const csv=reportCSV([r]);assert.ok(csv.includes('"3","1"'));assert.ok(!csv.includes('SECRET'));assert.ok(!csv.includes('private'));assert.ok(csv.startsWith('\uFEFF'))})

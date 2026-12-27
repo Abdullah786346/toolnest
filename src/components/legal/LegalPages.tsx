@@ -341,6 +341,7 @@ export function SitemapPage() {
             <Link to="/scholarships-abroad">Scholarships abroad</Link>
             <Link to="/es/tools/comprobar-bc3" lang="es">Comprobar BC3</Link>
             <Link to="/tools/moodle-duplicate-question-checker">Moodle duplicate question checker</Link>
+            <Link to="/tools/shapefile-zip-checker">Shapefile ZIP checker</Link>
             <Link to="/es/blog/comprobar-archivo-bc3-antes-importar" lang="es">Guía BC3</Link>
             {workflows.map(({ slug, title }) => <Link key={slug} to={`/workflows/${slug}`}>{title}</Link>)}
             <Link to="/about">About Us</Link>

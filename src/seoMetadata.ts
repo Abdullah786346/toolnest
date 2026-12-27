@@ -31,6 +31,7 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
   } else if (currentTool) {
     title = currentTool.seoTitle
     description = currentTool.seoDescription
+    if (currentTool.slug === 'shapefile-zip-checker') keywords = ''
     if (isImageToText) keywords = 'image to text, image to text converter, extract text from image, English OCR, picture to text'
   } else if (currentBlogPost) {
     title = `${currentBlogPost.title} | onlinetoolnest.tech`
@@ -177,7 +178,9 @@ export function getPageStructuredData(route: string, searchQueryParam = '') {
   }
 
   // Only emit FAQPage schema on routes where the exact FAQs are rendered in the DOM
-  const visibleFaqs = currentTool
+  const visibleFaqs = currentTool?.slug === 'shapefile-zip-checker'
+    ? [] // Custom page has its own visible FAQ copy.
+    : currentTool
     ? getToolFaqs(currentTool)
     : currentBlogPost
     ? currentBlogPost.faqs

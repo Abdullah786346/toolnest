@@ -53,6 +53,7 @@ export const tools: Tool[] = [
   tool('Base64 Encoder and Decoder', 'base64-encoder-decoder', 'Developer Tools', 'Encode UTF-8 text to standard Base64 or decode Base64 text in your browser.', Braces),
   tool('URL Encoder and Decoder', 'url-encoder-decoder', 'Developer Tools', 'Percent-encode a query parameter value or decode percent escapes in a URL component.', FileCode),
   tool('Text Case Converter', 'case-converter', 'Text Tools', 'Change text to uppercase, lowercase, title case, sentence case, camelCase, kebab-case, or snake_case.', Type),
+  tool('Shapefile ZIP Package Checker', 'shapefile-zip-checker', 'Developer Tools', 'Inspect shapefile ZIP metadata for missing SHP, SHX, DBF or PRJ files, mismatched names and nested folders before ArcGIS Online upload.', FileCode, false, 'Shapefile ZIP Package Checker | ToolNest', 'Check multiple shapefile ZIP archives for missing SHP, SHX, DBF or PRJ files, mismatched names and nested folders before ArcGIS Online upload. Local directory-only check.'),
   tool('Color Code Converter', 'color-converter', 'Developer Tools', 'Convert colors between HEX, RGB, HSL, and CSS formats.', Palette),
 ]
 
