@@ -4,14 +4,17 @@ import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import App from './App.tsx'
 
+const takeLegacySearch = (window as Window & {__toolnestTakeLegacySearch?: () => string}).__toolnestTakeLegacySearch
+const legacySearch = takeLegacySearch?.() ?? ''
+
 const rootElement = document.getElementById('root')!
 const app = (
   <StrictMode>
-    <BrowserRouter><App /></BrowserRouter>
+    <BrowserRouter><App initialSearchQuery={legacySearch} /></BrowserRouter>
   </StrictMode>
 )
 
-if (rootElement.hasChildNodes() && !new URLSearchParams(window.location.search).get('q')) {
+if (rootElement.hasChildNodes() && !takeLegacySearch) {
   hydrateRoot(rootElement, app)
 } else {
   createRoot(rootElement).render(app)

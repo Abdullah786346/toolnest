@@ -105,7 +105,7 @@ export function ContactPage() {
             </button>
             {draftUrl && (
               <p className="contact-form-note" role="status">
-                Didn’t open? <a href={draftUrl} target="_blank" rel="noopener noreferrer">Open the draft in Gmail</a>.
+                Didn’t open? <button type="button" className="button button-ghost" onClick={() => window.open(draftUrl, '_blank', 'noopener,noreferrer')}>Open the draft in Gmail</button>.
               </p>
             )}
           </form>
@@ -142,7 +142,7 @@ export function PrivacyPolicyPage() {
           Our hosting provider may process information such as IP addresses, browser information, requested URLs, timestamps and referring pages to deliver and protect the website. ToolNest also includes Google Analytics and Google Tag Manager to help understand website usage. These technologies may process device information, approximate location, page views, cookies and other identifiers. We do not ask you to enter personal details to use the file tools.
         </p>
         <p>
-          ToolNest uses browser local storage for preferences such as your theme, bookmarks and tool feedback. You can clear this information using your browser's site data settings. Clearing it may reset those preferences.
+          ToolNest keeps search text in temporary browser state; it is not included in search URLs or page titles. Old search links are cleaned before the page initializes tags, although the initial requested URL may be present in hosting logs. Our direct Analytics integration is designed to start only after an explicit analytics consent signal and sends page views for known site routes, without search or contact text. The existing Tag Manager container is a separate integration. ToolNest uses browser local storage for preferences such as your theme, bookmarks and tool feedback. You can clear this information using your browser's site data settings. Clearing it may reset those preferences.
         </p>
 
         <h2>3. Google AdSense and advertising cookies</h2>

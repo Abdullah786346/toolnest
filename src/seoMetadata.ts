@@ -24,10 +24,9 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
     title = 'Page Not Found | onlinetoolnest.tech'
     description = 'This onlinetoolnest.tech page could not be found.'
   } else if (isSearchRoute) {
-    title = searchQueryParam ? `Search: "${searchQueryParam}" | onlinetoolnest.tech` : 'All Free Tools | onlinetoolnest.tech'
-    description = searchQueryParam
-      ? `Find free online tools matching "${searchQueryParam}" on onlinetoolnest.tech.`
-      : 'Browse all onlinetoolnest.tech tools for images, PDFs, text, and code.'
+    title = 'Search Tools | onlinetoolnest.tech'
+    description = 'Browse and search free onlinetoolnest.tech tools for images, PDFs, text, and code.'
+    keywords = ''
   } else if (currentTool) {
     title = currentTool.seoTitle
     description = currentTool.seoDescription
