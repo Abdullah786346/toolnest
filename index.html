@@ -3,6 +3,32 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="referrer" content="no-referrer" />
+    <script>
+      // Consume old search links before any Google or other third-party tags.
+      (function () {
+        const url = new URL(window.location.href);
+        if (url.searchParams.has('q')) {
+          const query = url.searchParams.get('q') || '';
+          window.history.replaceState(null, '', '/search');
+          window.__toolnestTakeLegacySearch = function () {
+            delete window.__toolnestTakeLegacySearch;
+            return query;
+          };
+        }
+      })();
+      window['ga-disable-G-9P5DBRBD7H'] = true;
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      window.googlefc = window.googlefc || {};
+      window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+    </script>
     <!-- Google Tag Manager -->
     <script>
       (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -53,15 +79,6 @@
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2607800826981704"
       crossorigin="anonymous"></script>
-
-    <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-F7TQPVRMR1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-F7TQPVRMR1');
-    </script>
 
     <title>onlinetoolnest.tech | Free PDF, Image, Text &amp; Dev Tools</title>
   </head>

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
-import { Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { ArrowRight, ChevronDown, FileSearch, Menu, Moon, Search, ShieldCheck, Sun, X } from 'lucide-react'
 import { categories, tools, type Tool } from './data'
 import { ToolDispatcher } from './components/tools/ToolDispatcher'
@@ -17,6 +17,7 @@ import { ScholarshipsPage } from './components/scholarships/ScholarshipsPage'
 import { BlogArticlePage, BlogIndexPage } from './components/blog/BlogPages'
 import { AboutPage, ContactPage, DisclaimerPage, PrivacyPolicyPage, SitemapPage, TermsPage } from './components/legal/LegalPages'
 import { getPageMetadata, getPageStructuredData } from './seoMetadata'
+import { recordAnalyticsPage } from './analytics'
 import { indexablePaths, publicPaths, SITE_URL } from './siteRoutes'
 import './App.css'
 
@@ -57,7 +58,7 @@ function useTheme() {
   return [dark, setDark] as const
 }
 
-function App() {
+function App({ initialSearchQuery = '' }: { initialSearchQuery?: string }) {
   const [dark, setDark] = useTheme()
   const [menu, setMenu] = useState(false)
   const [cmdOpen, setCmdOpen] = useState(false)
@@ -66,8 +67,6 @@ function App() {
   const firstNavLinkRef = useRef<HTMLAnchorElement>(null)
   const location = useLocation()
   const route = location.pathname.replace(/\/+$/, '') || '/'
-  const [searchParams] = useSearchParams()
-  const searchQueryParam = searchParams.get('q') || ''
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -109,11 +108,11 @@ function App() {
   useEffect(() => {
     window.scrollTo(0, 0)
     setMenu(false)
-  }, [route, searchQueryParam])
+  }, [route])
 
   // SEO & Dynamic Metadata Effect
   useEffect(() => {
-    const { title, description, keywords, currentBlogPost } = getPageMetadata(route, searchQueryParam)
+    const { title, description, keywords, currentBlogPost } = getPageMetadata(route)
 
     const language = route.startsWith('/es/') ? 'es' : 'en'
     document.documentElement.lang = language
@@ -126,7 +125,7 @@ function App() {
     if (metaKwElem) metaKwElem.setAttribute('content', keywords)
 
     const canonicalUrl = `${SITE_URL}${route}`
-    const isIndexable = indexablePaths.has(route) && !searchQueryParam
+    const isIndexable = indexablePaths.has(route)
 
     const canonicalElem = document.querySelector('link[rel="canonical"]')
     if (canonicalElem) canonicalElem.setAttribute('href', canonicalUrl)
@@ -179,8 +178,9 @@ function App() {
       script.type = 'application/ld+json'
       document.head.appendChild(script)
     }
-    script.textContent = JSON.stringify(getPageStructuredData(route, searchQueryParam))
-  }, [route, searchQueryParam])
+    script.textContent = JSON.stringify(getPageStructuredData(route))
+    if (publicPaths.has(route)) recordAnalyticsPage(route, title)
+  }, [route])
 
   // Page Routing Logic
   let page = route === '/' ? <Home /> : <NotFound />
@@ -189,8 +189,8 @@ function App() {
 
   if (!publicPaths.has(route)) {
     page = <NotFound />
-  } else if (route === '/search' || searchQueryParam) {
-    page = <SearchPage initialQuery={searchQueryParam} />
+  } else if (route === '/search') {
+    page = <SearchPage initialQuery={location.key === 'default' ? initialSearchQuery : ''} />
   } else if (route === '/tools/shapefile-zip-checker') {
     page = <ShapefilePage />
   } else if (route === '/tools/moodle-duplicate-question-checker') {
@@ -287,8 +287,6 @@ function App() {
 function SearchPage({ initialQuery }: { initialQuery: string }) {
   const [query, setQuery] = useState(initialQuery)
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
-  const navigate = useNavigate()
-
   const matchedTools = useMemo(() => {
     if (!query.trim()) return tools
     const q = query.toLowerCase()
@@ -307,9 +305,7 @@ function SearchPage({ initialQuery }: { initialQuery: string }) {
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    if (query.trim()) {
-      navigate(`/?q=${encodeURIComponent(query.trim())}`)
-    }
+    setQuery(query.trim())
   }
 
   return (
@@ -320,7 +316,7 @@ function SearchPage({ initialQuery }: { initialQuery: string }) {
       </nav>
 
       <div className="page-intro">
-        <h1>{query ? `Search results for "${query}"` : 'All Tools'}</h1>
+        <h1>{query ? 'Search results' : 'All Tools'}</h1>
         <p>Explore online tools, file converters and utilities.</p>
       </div>
 
