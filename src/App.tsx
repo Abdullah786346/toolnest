@@ -11,6 +11,7 @@ import { blogPosts } from './data/blog'
 import { workflows } from './data/workflows'
 import { HomeWorkflowSections, WorkflowPage, WorkflowsPage } from './components/workflows/WorkflowPages'
 import { BC3Page, BC3Blog } from './components/bc3/BC3Page'
+import { MoodlePage } from './components/moodle/MoodlePage'
 import { ScholarshipsPage } from './components/scholarships/ScholarshipsPage'
 import { BlogArticlePage, BlogIndexPage } from './components/blog/BlogPages'
 import { AboutPage, ContactPage, DisclaimerPage, PrivacyPolicyPage, SitemapPage, TermsPage } from './components/legal/LegalPages'
@@ -189,6 +190,8 @@ function App() {
     page = <NotFound />
   } else if (route === '/search' || searchQueryParam) {
     page = <SearchPage initialQuery={searchQueryParam} />
+  } else if (route === '/tools/moodle-duplicate-question-checker') {
+    page = <MoodlePage />
   } else if (pathParts[0] === 'tools' && pathParts[1]) {
     page = <ToolPage slug={pathParts[1]} />
   } else if (route === '/popular') {
@@ -450,6 +453,7 @@ function Home() {
       <HomeWorkflowSections />
 
       <FeaturedGuides />
+      <section className="section"><div className="section-heading"><div><div className="eyebrow">TEACHER UTILITIES</div><h2>Review Moodle question banks</h2></div></div><div className="blog-card"><p>Compare authorised XML question bank exports locally and review potential duplicates.</p><Link to="/tools/moodle-duplicate-question-checker">Moodle duplicate question checker <ArrowRight size={16} aria-hidden="true" /></Link><Link to="/blog/find-duplicate-moodle-questions">Moodle question bank review guide</Link></div></section>
       <section className="section" lang="es"><div className="section-heading"><div><div className="eyebrow">HERRAMIENTAS EN ESPAÑOL</div><h2>Comprobar archivos BC3</h2></div></div><div className="blog-card"><p>Comprueba presupuestos y bases de precios FIEBDC antes de importar.</p><Link to="/es/tools/comprobar-bc3">Verificador BC3 por lotes <ArrowRight size={16} aria-hidden="true" /></Link><Link to="/es/blog/comprobar-archivo-bc3-antes-importar">Guía para comprobar archivos BC3</Link></div></section>
       <section className="section">
         <div className="section-heading"><div><div className="eyebrow">STUDENT RESOURCES</div><h2>Planning to study abroad?</h2></div></div>
@@ -726,6 +730,7 @@ function Footer() {
             <Link to="/blog">Blog</Link>
             <Link to="/scholarships-abroad">Scholarships abroad</Link>
             <Link to="/es/tools/comprobar-bc3" lang="es">Comprobar BC3</Link>
+            <Link to="/tools/moodle-duplicate-question-checker">Moodle duplicate question checker</Link>
           </div>
         </div>
       </div>

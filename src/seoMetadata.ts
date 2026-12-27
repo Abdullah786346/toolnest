@@ -52,6 +52,10 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
   } else if (route === '/workflows') {
     title = 'PDF, Image, Text & Dev Workflows | onlinetoolnest.tech'
     description = 'Browse workflows for preparing PDFs, resizing photos, extracting scanned text, reviewing JSON, and publishing Markdown.'
+  } else if (route === '/tools/moodle-duplicate-question-checker') {
+    title = 'Moodle XML Question Bank Duplicate Checker | ToolNest'
+    description = 'Find potential duplicate questions in authorised Moodle XML exports. Compare question stems and supported answer signatures locally; download a candidate report.'
+    keywords = ''
   } else if (route === '/es/tools/comprobar-bc3') {
     title = 'Comprobar archivos BC3 por lotes | ToolNest'
     description = 'Comprueba archivos BC3 FIEBDC-3 antes de importar: versión, codificación, conceptos y referencias. Informe CSV local, sin modificar archivos.'
@@ -199,7 +203,7 @@ export function getPageStructuredData(route: string, searchQueryParam = '') {
         ? 'BlogPosting'
         : route.startsWith('/es/blog/')
         ? 'BlogPosting'
-        : currentTool || route === '/es/tools/comprobar-bc3'
+        : currentTool || route === '/es/tools/comprobar-bc3' || route === '/tools/moodle-duplicate-question-checker'
         ? 'WebApplication'
         : isBlogIndex
         ? 'CollectionPage'
