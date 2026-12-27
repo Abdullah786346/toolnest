@@ -37,3 +37,5 @@ test('application search and contact retry do not serialize user inputs to page 
  const app=readFileSync('src/App.tsx','utf8'),meta=readFileSync('src/seoMetadata.ts','utf8'),contact=readFileSync('src/components/legal/LegalPages.tsx','utf8')
  assert.ok(!app.includes('?q='));assert.ok(!meta.includes('${searchQueryParam}'));assert.ok(!contact.includes('href={draftUrl}'));assert.ok(contact.includes("onClick={() => window.open(draftUrl, '_blank', 'noopener,noreferrer')}"))
 })
+
+test('a stale grant cannot start measurement while CMP UI is open',()=>{const x=fake(1);x.api();x.controller.page('/','Home');x.update('cmpuishown');x.mode(1);assert.equal(x.scripts.length,0);x.update('useractioncomplete');x.mode(2);assert.equal(x.scripts.length,0)})

@@ -94,8 +94,9 @@ export function createAnalyticsController(w:AnalyticsWindow, d:Document) {
     w.googlefc?.callbackQueue.push({CONSENT_API_READY:()=>{
       w.__tcfapi?.('addEventListener',2.2,(data,success)=>{
         if(!success){consentEventsReady=false;stopAfterConsentChange();return}
+        if(data.eventStatus==='cmpuishown'){consentEventsReady=false;stopAfterConsentChange();return}
+        if(data.eventStatus!=='tcloaded'&&data.eventStatus!=='useractioncomplete'){consentEventsReady=false;stopAfterConsentChange();return}
         consentEventsReady=true
-        if(data.eventStatus==='cmpuishown'){stopAfterConsentChange();return}
         if(data.eventStatus==='useractioncomplete'&&loaded){stopAfterConsentChange();return}
         requestConsent()
       })
