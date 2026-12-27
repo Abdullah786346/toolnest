@@ -5,8 +5,9 @@ import { workflows } from './data/workflows'
 export const SITE_URL = 'https://www.onlinetoolnest.tech'
 
 export const indexableRoutes = [
-  ...['/', '/popular', '/about', '/contact', '/privacy', '/terms', '/disclaimer', '/sitemap', '/workflows', '/scholarships-abroad']
+  ...['/', '/popular', '/about', '/contact', '/privacy', '/terms', '/disclaimer', '/sitemap', '/workflows', '/scholarships-abroad', '/es/tools/comprobar-bc3']
     .map((pathname) => ({ pathname })),
+  { pathname: '/es/blog/comprobar-archivo-bc3-antes-importar', lastmod: '2026-12-27' },
   ...workflows.map(({ slug }) => ({ pathname: `/workflows/${slug}` })),
   ...categories.map(({ slug }) => ({ pathname: `/category/${slug}` })),
   ...tools.map(({ slug }) => ({ pathname: `/tools/${slug}` })),
