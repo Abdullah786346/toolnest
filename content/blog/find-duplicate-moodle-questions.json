@@ -1,0 +1,111 @@
+{
+  "title": "How to Find Duplicate Questions in Moodle Without Installing a Plugin",
+  "slug": "find-duplicate-moodle-questions",
+  "topic": "Moodle XML question bank duplicate checker",
+  "metaDescription": "Compare authorised Moodle XML question banks locally. Find repeated question stems, review answer signature differences, and check duplicates before import.",
+  "summary": "A practical question bank review workflow for teachers and course administrators: export an authorised Moodle XML file, compare candidate locations without installing a plugin, and review them safely in Moodle.",
+  "category": "Technology News",
+  "tags": [
+    "Moodle question bank duplicate checker",
+    "find duplicate questions in Moodle",
+    "Moodle XML duplicate questions",
+    "compare Moodle question banks before import"
+  ],
+  "publishedAt": "2026-12-27",
+  "sections": [
+    {
+      "heading": "Why review duplicated questions before importing a course?",
+      "paragraphs": [
+        "Building a question bank over several academic years can leave multiple copies of a question. A department may also combine course content from different modules, so initially identical questions can acquire different names, categories or answer options. Reviewing potential duplicates before import helps educators understand what is being transferred and identify items that need a closer look. It does not mean all repeated stems should be deleted.",
+        "You need permission to manage the source question bank and to handle any exported questions. If your institution has an assessment security policy, use its approved devices and keep confidential exports within that environment. Never export a question bank you are not authorised to access. This workflow uses question bank exports you already possess and does not attempt to retrieve quiz content or hidden answers."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Step 1: Export the authorised question bank as Moodle XML",
+      "paragraphs": [
+        "Open the course or quiz that contains the question bank you administer. Moodle’s navigation can differ between versions and site configurations. Locate the Question bank and choose its Export option. Select Moodle XML as the output format and choose the category you want to inspect. If the export settings allow category and context information, include those labels when they are useful for locating your candidates.",
+        "Download the export. Keep an unchanged backup. If you intend to compare two courses, create separate exports rather than merging the XML files manually. Recent versions may also allow you to select particular questions for export, depending on permissions and the version in use. The Moodle documentation below describes the export choices and format."
+      ],
+      "bullets": [
+        "Confirm the selected category and date of the export.",
+        "Keep each export separately named so that it can be traced to its source.",
+        "Do not change the original XML to make it fit the checker."
+      ]
+    },
+    {
+      "heading": "Step 2: Compare question banks without a plugin",
+      "paragraphs": [
+        "Open the Moodle XML duplicate question checker linked below. Choose one or several authorised .xml exports. Files are processed in your browser by an isolated worker; the checker does not send the file contents or names to a server. It accepts standard UTF-8 exports up to the stated size and count limits. It rejects document type and entity declarations, and it does not interpret or download file attachments or remote URLs.",
+        "The checker examines supported multiple-choice, true/false and short-answer question entries. It normalises Unicode and whitespace, removes a small subset of simple HTML formatting and compares the resulting text case-sensitively for questions of the same type. A repeated phrase in a different question type is not automatically grouped. It skips complex formatting, images and unsupported question types rather than guess their meaning."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Step 3: Interpret the matching answer signatures",
+      "paragraphs": [
+        "A group with matching supported answer signatures has the same normalised question text and matching supported response text, fractions, response order and applicable settings. This is a prompt to inspect the questions, not a declaration of identical assessment behaviour. Moodle question records can include feedback, penalty, grading, randomisation and other settings that need review in the original question bank.",
+        "If the signatures differ, review the questions carefully. For example, a lecturer may intentionally retain an earlier version of a question with different response options. A group with a similar-looking stem and different response weights might represent a correction, or it could be an intentional variant. The checker does not determine which is correct and does not reveal the responses in the report."
+      ],
+      "bullets": [
+        "Check the file index and question category if exported.",
+        "Use question names and question ordinals to locate the original entries.",
+        "Check skipped entries separately, especially formula-based and media-rich questions."
+      ]
+    },
+    {
+      "heading": "Step 4: Download the candidate report and review manually",
+      "paragraphs": [
+        "The diagnostic CSV contains candidate groups and question locations. It is not an import file, and it contains neither the question stem nor answer values. Keep it confidential because filenames, categories and names may themselves reveal information about an assessment. Treat it as review notes to work through with authorised colleagues.",
+        "Use the report to find each candidate in your question bank. Check where the questions are used before making any changes. In some circumstances removing or replacing an existing question can affect quizzes that refer to it, so follow your institution’s procedures and use a test course when uncertain. If you cannot establish whether a duplicate is intentional, retain it until the responsible teacher has reviewed it."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Step 5: Verify the bank after your review",
+      "paragraphs": [
+        "A local duplicate check is not a substitute for a full review of the question bank and quiz settings. Take the unchanged backup, the candidate report and your review decisions through the normal import or update process. Confirm question categories and preview relevant questions with the intended Moodle configuration. If candidates remain, record why you retained them.",
+        "Run a fresh export through the checker afterwards if appropriate. A result with zero groups means only that no matching stems were detected among the entries the tool could check. It does not establish that all questions are unique or that an import will succeed. Unsupported questions and complex content still need manual review."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can I use this without a Moodle plugin?",
+      "answer": "Yes, the checker reads authorised exports in your browser; no Moodle plugin or Moodle login is needed by this tool."
+    },
+    {
+      "question": "Does it delete repeated questions?",
+      "answer": "No. It reports candidate locations only. Any edits should follow the question bank owner’s review process."
+    },
+    {
+      "question": "Can students use it to obtain quiz answers?",
+      "answer": "The tool does not retrieve restricted question banks or show answer values. It is intended for educators and course administrators with authorised exports."
+    },
+    {
+      "question": "Are all question types checked?",
+      "answer": "No. It supports text-only multiple choice, true/false and short-answer entries with simple formatting and skips unsupported and media-rich content."
+    }
+  ],
+  "references": [
+    {
+      "title": "MoodleDocs: Moodle XML format",
+      "url": "https://docs.moodle.org/501/en/XML"
+    },
+    {
+      "title": "MoodleDocs: Export questions",
+      "url": "https://docs.moodle.org/503/en/Export_questions"
+    },
+    {
+      "title": "University of Nottingham Moodle staff guide: transferring quiz questions between modules",
+      "url": "https://nottshelp.atlassian.net/wiki/spaces/moodlestaff/pages/830701/How%2Bto%2Btransfer%2Bquestions%2Bfor%2Bquizzes%2Bbetween%2BMoodle%2Bmodules"
+    }
+  ],
+  "internalLinks": [
+    {
+      "label": "Moodle XML question bank duplicate checker",
+      "href": "/tools/moodle-duplicate-question-checker"
+    }
+  ]
+}

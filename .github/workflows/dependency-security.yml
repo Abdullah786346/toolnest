@@ -39,7 +39,7 @@ jobs:
       - run: npm audit --ignore-scripts --include=dev --audit-level=high
 
   build:
-    name: Check installation, blog and OCR
+    name: Check installation, tests and OCR
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -53,7 +53,7 @@ jobs:
       - name: Check packages declaring install hooks
         run: node scripts/check-install-scripts.mjs
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: npm --ignore-scripts run test:blog
+      - run: npm --ignore-scripts test
       - run: npm --ignore-scripts run build
       - name: Verify bundled OCR assets against installed files
         run: |
