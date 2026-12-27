@@ -10,6 +10,7 @@ import { ToolFeedback } from './components/common/ToolFeedback'
 import { blogPosts } from './data/blog'
 import { workflows } from './data/workflows'
 import { HomeWorkflowSections, WorkflowPage, WorkflowsPage } from './components/workflows/WorkflowPages'
+import { BC3Page, BC3Blog } from './components/bc3/BC3Page'
 import { ScholarshipsPage } from './components/scholarships/ScholarshipsPage'
 import { BlogArticlePage, BlogIndexPage } from './components/blog/BlogPages'
 import { AboutPage, ContactPage, DisclaimerPage, PrivacyPolicyPage, SitemapPage, TermsPage } from './components/legal/LegalPages'
@@ -112,6 +113,8 @@ function App() {
   useEffect(() => {
     const { title, description, keywords, currentBlogPost } = getPageMetadata(route, searchQueryParam)
 
+    const language = route.startsWith('/es/') ? 'es' : 'en'
+    document.documentElement.lang = language
     document.title = title
 
     const metaDescElem = document.querySelector('meta[name="description"]')
@@ -126,14 +129,15 @@ function App() {
     const canonicalElem = document.querySelector('link[rel="canonical"]')
     if (canonicalElem) canonicalElem.setAttribute('href', canonicalUrl)
 
-    let hreflangElem = document.querySelector('link[rel="alternate"][hreflang="en"]')
+    let hreflangElem = document.querySelector('link[rel="alternate"][hreflang]')
     if (isIndexable) {
       if (!hreflangElem) {
         hreflangElem = document.createElement('link')
         hreflangElem.setAttribute('rel', 'alternate')
-        hreflangElem.setAttribute('hreflang', 'en')
+        hreflangElem.setAttribute('hreflang', language)
         document.head.appendChild(hreflangElem)
       }
+      hreflangElem.setAttribute('hreflang', language)
       hreflangElem.setAttribute('href', canonicalUrl)
     } else if (hreflangElem) {
       hreflangElem.remove()
@@ -155,7 +159,7 @@ function App() {
     if (metaOgDesc) metaOgDesc.setAttribute('content', description)
 
     const metaOgType = document.querySelector('meta[property="og:type"]')
-    if (metaOgType) metaOgType.setAttribute('content', currentBlogPost ? 'article' : 'website')
+    if (metaOgType) metaOgType.setAttribute('content', currentBlogPost || route.startsWith('/es/blog/') ? 'article' : 'website')
 
     const metaOgUrl = document.querySelector('meta[property="og:url"]')
     if (metaOgUrl) metaOgUrl.setAttribute('content', `${SITE_URL}${route}`)
@@ -208,6 +212,10 @@ function App() {
     page = <DisclaimerPage />
   } else if (route === '/sitemap') {
     page = <SitemapPage />
+  } else if (route === '/es/tools/comprobar-bc3') {
+    page = <BC3Page />
+  } else if (route === '/es/blog/comprobar-archivo-bc3-antes-importar') {
+    page = <BC3Blog />
   } else if (route === '/scholarships-abroad') {
     page = <ScholarshipsPage />
   } else if (route === '/blog') {
@@ -219,7 +227,7 @@ function App() {
   return (
     <ToastProvider>
       <div className="app-shell">
-        <header ref={headerRef} className="site-header">
+        <header ref={headerRef} className="site-header" lang="en">
           <div className="header-inner">
             <BrandLink onClick={() => setMenu(false)} />
             <nav id="primary-navigation" aria-label="Main navigation" className={`main-nav${menu ? ' open' : ''}`}>
@@ -442,6 +450,7 @@ function Home() {
       <HomeWorkflowSections />
 
       <FeaturedGuides />
+      <section className="section" lang="es"><div className="section-heading"><div><div className="eyebrow">HERRAMIENTAS EN ESPAÑOL</div><h2>Comprobar archivos BC3</h2></div></div><div className="blog-card"><p>Comprueba presupuestos y bases de precios FIEBDC antes de importar.</p><Link to="/es/tools/comprobar-bc3">Verificador BC3 por lotes <ArrowRight size={16} aria-hidden="true" /></Link><Link to="/es/blog/comprobar-archivo-bc3-antes-importar">Guía para comprobar archivos BC3</Link></div></section>
       <section className="section">
         <div className="section-heading"><div><div className="eyebrow">STUDENT RESOURCES</div><h2>Planning to study abroad?</h2></div></div>
         <div className="blog-card"><p>Find official scholarship programmes for Pakistani students and learn how to prepare application documents.</p><Link to="/scholarships-abroad" className="button button-ghost">Explore scholarships abroad <ArrowRight size={16} aria-hidden="true" /></Link></div>
@@ -682,7 +691,7 @@ function BrandLink({ onClick }: { onClick?: () => void }) {
 
 function Footer() {
   return (
-    <footer>
+    <footer lang="en">
       <div className="footer-inner">
         <div>
           <BrandLink />
@@ -716,6 +725,7 @@ function Footer() {
             <Link to="/sitemap">Sitemap</Link>
             <Link to="/blog">Blog</Link>
             <Link to="/scholarships-abroad">Scholarships abroad</Link>
+            <Link to="/es/tools/comprobar-bc3" lang="es">Comprobar BC3</Link>
           </div>
         </div>
       </div>

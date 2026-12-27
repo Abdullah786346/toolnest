@@ -52,6 +52,14 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
   } else if (route === '/workflows') {
     title = 'PDF, Image, Text & Dev Workflows | onlinetoolnest.tech'
     description = 'Browse workflows for preparing PDFs, resizing photos, extracting scanned text, reviewing JSON, and publishing Markdown.'
+  } else if (route === '/es/tools/comprobar-bc3') {
+    title = 'Comprobar archivos BC3 por lotes | ToolNest'
+    description = 'Comprueba archivos BC3 FIEBDC-3 antes de importar: versión, codificación, conceptos y referencias. Informe CSV local, sin modificar archivos.'
+    keywords = ''
+  } else if (route === '/es/blog/comprobar-archivo-bc3-antes-importar') {
+    title = 'Cómo comprobar un archivo BC3 antes de importar | ToolNest'
+    description = 'Aprende a revisar un presupuesto BC3, sus registros, caracteres y referencias antes de importarlo en un programa de presupuestos.'
+    keywords = ''
   } else if (route === '/scholarships-abroad') {
     title = 'Scholarships Abroad for Pakistani Students | ToolNest'
     description = 'Find official scholarship websites for Pakistani students, compare study levels and funding, and prepare your scholarship application documents.'
@@ -189,16 +197,18 @@ export function getPageStructuredData(route: string, searchQueryParam = '') {
     {
       '@type': currentBlogPost
         ? 'BlogPosting'
-        : currentTool
+        : route.startsWith('/es/blog/')
+        ? 'BlogPosting'
+        : currentTool || route === '/es/tools/comprobar-bc3'
         ? 'WebApplication'
         : isBlogIndex
         ? 'CollectionPage'
         : 'WebPage',
       name: title,
-      ...(currentBlogPost ? { headline: currentBlogPost.title } : {}),
+      ...(currentBlogPost ? { headline: currentBlogPost.title } : route.startsWith('/es/blog/') ? { headline: 'Cómo comprobar un archivo BC3 antes de importar un presupuesto', datePublished: '2026-12-27', author: { '@id': `${SITE_URL}/#organization` }, publisher: { '@id': `${SITE_URL}/#organization` }, mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}${route}` } } : {}),
       url: `${SITE_URL}${route}`,
       description,
-      inLanguage: 'en',
+      inLanguage: route.startsWith('/es/') ? 'es' : 'en',
       isPartOf: { '@id': `${SITE_URL}/#website` },
       ...(currentBlogPost
         ? {

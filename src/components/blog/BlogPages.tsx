@@ -35,6 +35,7 @@ export function BlogIndexPage() {
 
       {blogPosts.length > 0 ? (
         <div className="blog-grid">
+          <article className="blog-card" lang="es"><span className="blog-category">Construcción</span><h2><Link to="/es/blog/comprobar-archivo-bc3-antes-importar">Cómo comprobar un archivo BC3 antes de importar</Link></h2><p>Revisa registros, codificación y referencias antes de importar presupuestos FIEBDC-3.</p><Link to="/es/tools/comprobar-bc3">Comprobar BC3</Link></article>
           {blogPosts.map((post) => (
             <article className="blog-card" key={post.slug}>
               <div className="blog-card-meta">
