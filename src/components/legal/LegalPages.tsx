@@ -344,6 +344,7 @@ export function SitemapPage() {
             <Link to="/tools/shapefile-zip-checker">Shapefile ZIP checker</Link>
             <Link to="/tools/redcap-data-dictionary-compare">REDCap dictionary compare</Link>
             <Link to="/tools/iiif-manifest-checker">IIIF manifest checker</Link>
+            <Link to="/tools/marcxml-856-auditor">MARCXML 856 auditor</Link>
             <Link to="/es/blog/comprobar-archivo-bc3-antes-importar" lang="es">Guía BC3</Link>
             {workflows.map(({ slug, title }) => <Link key={slug} to={`/workflows/${slug}`}>{title}</Link>)}
             <Link to="/about">About Us</Link>

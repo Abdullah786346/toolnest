@@ -1,0 +1,103 @@
+{
+  "title": "How to Check Missing and Duplicate MARC 856 Links Before Import",
+  "slug": "check-marc-856-links-before-import",
+  "topic": "check missing and duplicate MARC 856 links before import",
+  "metaDescription": "Audit MARCXML bibliographic exports for missing 856 or $u fields, duplicate URI values and malformed HTTP links before catalog import.",
+  "summary": "A local MARCXML preflight workflow for cataloguers: find positional review flags without exposing or visiting electronic resource links.",
+  "category": "Technology News",
+  "tags": [
+    "MARCXML 856 link auditor",
+    "MARC 856 duplicate links",
+    "missing MARC 856 subfield u",
+    "MARCXML preflight"
+  ],
+  "publishedAt": "2026-12-28",
+  "sections": [
+    {
+      "heading": "Understand field 856 and subfield $u",
+      "paragraphs": [
+        "MARC 21 field 856 describes electronic location and access. The Library of Congress documentation defines the repeatable field and its subfields, including $u for the Uniform Resource Identifier. When preparing a bibliographic export, the presence of a link is not the only consideration. Indicators, access notes and the relationship of the electronic resource to the described item can matter to the catalog display. Start with the local cataloging policy and a backup of the authorized export.",
+        "For example, a printed monograph may have no electronic access location, while an electronic edition might require one under your local import rules. A missing 856 is therefore a review flag, not a universal error."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Find missing and empty URI subfields",
+      "paragraphs": [
+        "Open an authorized UTF-8 MARCXML record or collection in the MARC21 slim namespace. Look for datafields tagged 856 and their subfields coded u. A field with only an access note may be intentional, while an empty $u can indicate an incomplete mapping or interrupted export. Examine the record in its original cataloging environment before deciding how to correct it.",
+        "A fictional URI such as https://example.org/item/1 illustrates the expected shape of a simple HTTP(S) link. A missing slash, absent hostname or unescaped whitespace deserves review. Syntax does not prove that the address works, points to the intended resource or is accessible to your users. Other schemes may be valid; the ToolNest checker leaves their syntax unassessed."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Review repeated values in the same record",
+      "paragraphs": [
+        "An 856 field can repeat, and $u can repeat. A library may intentionally record distinct versions, access relationships or notes. If two URI values match exactly after trimming whitespace within one record, compare their indicators and other subfields before deciding whether the duplication was intended.",
+        "The same URI in separate bibliographic records may be appropriate. A batch audit should not infer that those different records are duplicates. Nor should it normalize query strings, strip fragments, visit links or automatically remove fields."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Run a local positional preflight",
+      "paragraphs": [
+        "Select authorized XML files in the MARCXML 856 Link Field Auditor. The checker scans each file independently in a browser worker and lists fixed findings with file, record, datafield and subfield positions. It reports no filenames, source identifiers, titles or URI text. Try the fictional sample: it contains a record without 856, a repeated URI, an empty $u, a malformed HTTP value and an access-note-only 856.",
+        "Download the positional CSV if you need to track review work, and keep your own correspondence between selection order and the original files. The tool rejects unsafe declarations, unsupported XML or oversized files and marks scan limits. Explicit non-bibliographic record types are not checked. An absent record type is not proof of bibliographic conformance."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Finish in the approved import workflow",
+      "paragraphs": [
+        "Use the Library of Congress MARCXML resources for schema validation and the MARC 856 documentation for field definitions. Your institution may also have vendor-specific mapping, import and link display checks. University of Oregon loading instructions illustrate why electronic resource records can need local workflow review. Follow your own approved procedures rather than assuming another institution uses the same rules.",
+        "Inspect proposed changes in a staging or test import, confirm indicators and record matching, then check access with authorized systems. The local audit never fetches links or changes records and cannot establish URL availability, authentication, correct resource identity or successful import. Keep original exports and review all skipped or partial files before relying on results."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does every bibliographic record need field 856?",
+      "answer": "No. Check local policy and resource type; absence is a review finding."
+    },
+    {
+      "question": "Can subfield $u or field 856 repeat?",
+      "answer": "Yes. Review identical values in context; do not remove them blindly."
+    },
+    {
+      "question": "Does the checker verify whether links work?",
+      "answer": "No. It never requests any URI. Syntax review is not an access or availability test."
+    },
+    {
+      "question": "Is it a complete MARCXML XSD validator?",
+      "answer": "No. It checks a restricted subset of MARCXML and selected 856 review points. Use an appropriate schema validator and cataloging review."
+    }
+  ],
+  "references": [
+    {
+      "title": "Library of Congress: MARC 21 field 856",
+      "url": "https://www.loc.gov/marc/bibliographic/bd856.html"
+    },
+    {
+      "title": "Library of Congress MARCXML resources",
+      "url": "https://www.loc.gov/standards/marcxml/"
+    },
+    {
+      "title": "University of Oregon record loading instructions",
+      "url": "https://pages.uoregon.edu/kelleym/NAP/records/NAP_record_loading_instructions_120925-final.pdf#page=18"
+    }
+  ],
+  "internalLinks": [
+    {
+      "label": "MARCXML 856 Link Field Auditor",
+      "href": "/tools/marcxml-856-auditor"
+    },
+    {
+      "label": "Developer Tools",
+      "href": "/category/developer-tools"
+    },
+    {
+      "label": "IIIF manifest checker",
+      "href": "/tools/iiif-manifest-checker"
+    }
+  ]
+}
