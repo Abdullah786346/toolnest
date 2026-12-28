@@ -1,0 +1,103 @@
+{
+  "title": "How to Check a Local IIIF Manifest JSON Before Publishing",
+  "slug": "check-local-iiif-manifest-json",
+  "topic": "check local IIIF Presentation 3 manifest JSON before publishing",
+  "metaDescription": "Check IIIF Presentation 3 manifest files locally for canvas IDs, dimensions, and embedded annotation target mismatches before publishing.",
+  "summary": "A practical local preflight for digital collection teams and developers, using fictional Manifest examples to identify common structural review points without opening external resources.",
+  "category": "Technology News",
+  "tags": [
+    "IIIF manifest checker",
+    "IIIF Presentation 3 manifest validation",
+    "check local IIIF manifest JSON",
+    "IIIF annotation target mismatch"
+  ],
+  "publishedAt": "2026-12-28",
+  "sections": [
+    {
+      "heading": "Confirm the Presentation API version first",
+      "paragraphs": [
+        "An IIIF Manifest describes how a digital object can be presented, often as an ordered set of Canvases. If you are preparing a new collection or checking a draft export, start by identifying which Presentation API version the application expects. Presentation 2, Presentation 3 and newer specifications have different structural rules. This guide concerns Presentation 3; it does not treat a version change as a harmless edit.",
+        "Keep an authorised copy of the source JSON. If the material is private or unpublished, use your institution’s approved environment rather than exposing the draft URL to a public validator. The local ToolNest preflight recognises the Presentation 3 Manifest and its context, but does not load external JSON-LD contexts or perform a full conformance analysis."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Check Canvas identities and spatial or temporal extent",
+      "paragraphs": [
+        "A Presentation 3 Manifest has Canvases in its items list. Check that each Canvas has its intended ID, and review repeated structural IDs within the same manifest. The same resource ID appearing in two independent manifests can be intentional reuse; a batch preflight should keep those files separate.",
+        "Spatial Canvases use positive integer width and height together. Time-based Canvases can instead use a positive duration in seconds; an audio-only Canvas does not automatically need width and height. A Canvas can also combine spatial and temporal dimensions. Check the exact dimensions expected by your resources and intended viewer, rather than inventing missing values to remove a warning."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Inspect embedded annotation targets without fetching content",
+      "paragraphs": [
+        "An embedded Annotation Page under a Canvas can contain annotation items. A simple annotation target may be the exact Canvas URI or that URI followed by a fragment indicating a region or interval. For example, an annotation on fictional https://example.org/canvas/1 that points to https://example.org/canvas/2#xywh=0,0,100,100 does not have the same base URI as its containing Canvas. Investigate whether it intentionally refers elsewhere or accidentally retained an earlier ID.",
+        "A SpecificResource target can use a source URI or a source object containing an ID, with a selector describing the relevant part. This preflight compares only simple supported sources. It does not calculate region bounds or assess the semantics of complex selectors, arrays or nested sources. An Annotation Page that is only referenced by ID may be valid; without dereferencing that resource, its targets remain unchecked. The same limitation applies to image services and annotation bodies."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Run a local batch preflight and locate the findings",
+      "paragraphs": [
+        "Select one or several authorised UTF-8 JSON manifests in the IIIF checker. It parses each file independently and reports fixed diagnostic codes and positions, not the raw URLs or labels. Expand the results or download the positional CSV. Each issue refers to the selected file, Canvas, section, page and annotation position when relevant. Large files or structures beyond the stated limits are refused or marked as partial.",
+        "Try the fictional example before inspecting your own draft: it has two Canvases, a mismatched simple target, a missing spatial dimension and a referenced external Annotation Page. Those are different types of finding. Check the original source JSON, and decide which changes belong in your data-generation workflow rather than editing blindly. A JSON Formatter may help inspect non-sensitive text locally, but formatting alone does not validate IIIF."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Use the official validator and intended viewer before publication",
+      "paragraphs": [
+        "The checker is intended to find a small set of common structural problems early. It cannot establish JSON-LD conformance, check resource availability, validate fragment or selector bounds, confirm image or media dimensions, or guarantee viewer compatibility. A clean report only indicates that the supported checks did not detect an issue.",
+        "Use the official Presentation API specification, recipe examples and suitable validation tools in your publishing workflow. The official URL validator may be appropriate for a public test manifest you are authorised to expose. For private collections, use an approved local validator or test environment. Finally, review the manifest in the intended viewer and confirm that content, navigation and annotations behave as expected."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does the checker support Presentation 2 or 4?",
+      "answer": "No. It is a limited Presentation 3 Manifest preflight and identifies unsupported versions instead of assuming they are interchangeable."
+    },
+    {
+      "question": "Is a missing width or height always an error?",
+      "answer": "Spatial width and height must be supplied together. A temporal-only Canvas may use duration without either spatial dimension."
+    },
+    {
+      "question": "Can I check referenced Annotation Pages?",
+      "answer": "The checker identifies referenced pages but does not fetch or validate their targets. Use an approved full validation workflow."
+    },
+    {
+      "question": "Does a passing preflight prove specification conformance?",
+      "answer": "No. It checks a documented subset and does not resolve JSON-LD, selectors, media or external resources."
+    }
+  ],
+  "references": [
+    {
+      "title": "IIIF Presentation API 3.0",
+      "url": "https://iiif.io/api/presentation/3.0/"
+    },
+    {
+      "title": "IIIF Cookbook: embedded or referenced annotations",
+      "url": "https://iiif.io/api/cookbook/recipe/0269-embedded-or-referenced-annotations/"
+    },
+    {
+      "title": "IIIF Cookbook: linking annotations to manifests",
+      "url": "https://iiif.io/api/cookbook/recipe/0306-linking-annotations-to-manifests/"
+    },
+    {
+      "title": "Official IIIF Presentation Validator",
+      "url": "https://presentation-validator.iiif.io/"
+    }
+  ],
+  "internalLinks": [
+    {
+      "label": "IIIF local Manifest JSON checker",
+      "href": "/tools/iiif-manifest-checker"
+    },
+    {
+      "label": "JSON Formatter for non-sensitive JSON",
+      "href": "/tools/json-formatter"
+    }
+  ]
+}

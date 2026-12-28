@@ -11,6 +11,7 @@ import { blogPosts } from './data/blog'
 import { workflows } from './data/workflows'
 import { HomeWorkflowSections, WorkflowPage, WorkflowsPage } from './components/workflows/WorkflowPages'
 import { BC3Page, BC3Blog } from './components/bc3/BC3Page'
+import { IIIFPage } from './components/iiif/IIIFPage'
 import { RedcapPage } from './components/redcap/RedcapPage'
 import { ShapefilePage } from './components/shapefile/ShapefilePage'
 import { MoodlePage } from './components/moodle/MoodlePage'
@@ -192,6 +193,8 @@ function App({ initialSearchQuery = '' }: { initialSearchQuery?: string }) {
     page = <NotFound />
   } else if (route === '/search') {
     page = <SearchPage initialQuery={location.key === 'default' ? initialSearchQuery : ''} />
+  } else if (route === '/tools/iiif-manifest-checker') {
+    page = <IIIFPage />
   } else if (route === '/tools/redcap-data-dictionary-compare') {
     page = <RedcapPage />
   } else if (route === '/tools/shapefile-zip-checker') {
@@ -455,6 +458,7 @@ function Home() {
       <HomeWorkflowSections />
 
       <FeaturedGuides />
+      <section className="section"><div className="section-heading"><div><div className="eyebrow">DIGITAL COLLECTIONS UTILITIES</div><h2>Check local IIIF manifests</h2></div></div><div className="blog-card"><p>Review Canvas dimensions and annotation targets before publishing Presentation 3 JSON.</p><Link to="/tools/iiif-manifest-checker">IIIF manifest JSON checker <ArrowRight size={16} aria-hidden="true" /></Link><Link to="/blog/check-local-iiif-manifest-json">IIIF preflight guide</Link></div></section>
       <section className="section"><div className="section-heading"><div><div className="eyebrow">METADATA UTILITIES</div><h2>Compare REDCap data dictionaries</h2></div></div><div className="blog-card"><p>Review authorized non-sensitive metadata definitions and choice-code changes before importing.</p><Link to="/tools/redcap-data-dictionary-compare">REDCap dictionary comparison tool <ArrowRight size={16} aria-hidden="true" /></Link><Link to="/blog/compare-redcap-data-dictionaries">REDCap dictionary comparison guide</Link></div></section>
       <section className="section"><div className="section-heading"><div><div className="eyebrow">GIS UTILITIES</div><h2>Check shapefile ZIP packages</h2></div></div><div className="blog-card"><p>Review missing shapefile components and archive structure locally before ArcGIS Online upload.</p><Link to="/tools/shapefile-zip-checker">Shapefile ZIP package checker <ArrowRight size={16} aria-hidden="true" /></Link><Link to="/blog/check-shapefile-zip-before-arcgis-online">Shapefile package preparation guide</Link></div></section>
       <section className="section"><div className="section-heading"><div><div className="eyebrow">TEACHER UTILITIES</div><h2>Review Moodle question banks</h2></div></div><div className="blog-card"><p>Compare authorised XML question bank exports locally and review potential duplicates.</p><Link to="/tools/moodle-duplicate-question-checker">Moodle duplicate question checker <ArrowRight size={16} aria-hidden="true" /></Link><Link to="/blog/find-duplicate-moodle-questions">Moodle question bank review guide</Link></div></section>
@@ -737,6 +741,7 @@ function Footer() {
             <Link to="/tools/moodle-duplicate-question-checker">Moodle duplicate question checker</Link>
             <Link to="/tools/shapefile-zip-checker">Shapefile ZIP checker</Link>
             <Link to="/tools/redcap-data-dictionary-compare">REDCap dictionary compare</Link>
+            <Link to="/tools/iiif-manifest-checker">IIIF manifest checker</Link>
           </div>
         </div>
       </div>
