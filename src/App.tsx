@@ -414,7 +414,7 @@ const heroToolSummaries = new Map([
   ['image-to-text', 'Copy text from photos and screenshots.'],
   ['jpg-to-pdf', 'Turn photos into a PDF.'],
   ['image-compressor', 'Reduce image file size.'],
-  ['word-counter', 'Count words and characters.'],
+  ['word-counter', 'Count words in text or a TXT or Word DOCX file.'],
   ['json-formatter', 'Make JSON easier to read.'],
 ])
 const heroTools = tools.filter(({ slug }) => heroToolSummaries.has(slug))
