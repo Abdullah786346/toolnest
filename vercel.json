@@ -1,5 +1,6 @@
 {
   "routes": [
+    {"src": "^/tools/pdf-to-ppt(?:/index\\.html|/+)?$", "status": 308, "headers": {"Location": "/tools/pdf-to-powerpoint"}},
     {"src": "^/index\\.html$", "status": 308, "headers": {"Location": "/"}},
     {"src": "^/([a-z0-9-]+(?:/[a-z0-9-]+)*)/index\\.html$", "status": 308, "headers": {"Location": "/$1"}},
     {"src": "^/([a-z0-9-]+(?:/[a-z0-9-]+)*)/+$", "status": 308, "headers": {"Location": "/$1"}},
