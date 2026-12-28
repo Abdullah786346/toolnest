@@ -10,14 +10,14 @@ export type ToolSeo = {
 
 export const toolSeo: Record<string, ToolSeo> = {
   'image-compressor': {
-    title: 'Free Image Compressor – Shrink JPG Files | ToolNest',
+    title: 'Image Compressor – JPG, PNG & WebP to JPEG | ToolNest',
     description: 'Compress JPG, PNG or WebP to JPEG online. Adjust image quality, compare file sizes and preview before downloading. No file upload to a server.',
     intro: 'Use this image compressor when a website, email or application form needs a smaller picture. It converts the selected image to JPEG at your chosen quality without changing its pixel dimensions.',
     steps: ['Choose a JPG, PNG or WebP from your device.', 'Move the quality slider until the displayed file size is acceptable. Check the preview for unreadable text or blurry details.', 'Download the compressed JPEG and check the actual file size against your upload limit.'],
     note: 'JPEG does not preserve transparency, and an already optimized image may not become smaller. If a form also specifies width or height, resize the image first.',
   },
   'word-counter': {
-    title: 'Online Word Counter & Character Counter | ToolNest',
+    title: 'Online Word Counter & Speaking Time Calculator | ToolNest',
     description: 'Count words, characters with or without spaces, sentences and paragraphs. Estimate reading and speaking time as you type or paste text.',
     intro: 'Check the length of an essay, application, article or speech before submitting it. The counters update while you edit, and the text stays in your browser.',
     steps: ['Clear the starting example and paste or type your own text.', 'Check the words and characters (with and without whitespace), then review the reading or speaking estimate.', 'Edit until you meet your target, then copy the final text.'],
