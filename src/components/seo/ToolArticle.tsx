@@ -42,6 +42,15 @@ export function ToolArticle({ tool }: { tool: Tool }) {
       </div>
 
       {seo?.note && <p><strong>What to know:</strong> {seo.note}</p>}
+      {tool.slug === 'word-counter' && <>
+        <h2>How to count words in a Word file online</h2>
+        <p>Select a .docx document in the counter above to load ordinary main-body text, or select the relevant text in Word and paste it here. For an older .doc file, open it in Word and copy the text or save it as DOCX first. Verify strict submission limits using the receiving application's own count.</p>
+        <h2>Check your essay length</h2>
+        <p>Paste only the text included by your assignment rules. Check the word count against the minimum or maximum; exclude references or headings only when the rules say to. Character counts and estimated reading or speaking time update as you edit.</p>
+        <h2>How to reduce your word count</h2>
+        <p>Remove repeated ideas, unnecessary introductions and redundant qualifiers. Combine short sentences where it improves clarity and preserve evidence and citations. Edit the text above to compare the new count. This counter does not rewrite or shorten text automatically.</p>
+      </>}
+      {tool.category === 'Text Tools' && tool.slug !== 'word-counter' && <p>Need to check your final length? <Link to="/tools/word-counter">Count words in text or a Word DOCX file</Link>.</p>}
 
       {guides.length > 0 && <>
         <h2>Related guides</h2>

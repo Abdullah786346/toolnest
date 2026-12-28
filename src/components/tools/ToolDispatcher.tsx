@@ -1,3 +1,4 @@
+import {WordCounterTool} from '../wordCounter/WordCounterTool'
 import { lazy, Suspense } from 'react'
 import { isPdfTool } from '../../data/pdfTools'
 import type { Tool } from '../../data'
@@ -19,7 +20,7 @@ const PasswordGeneratorTool = lazy(() => import('./DeveloperTools').then((m) => 
 const UuidGeneratorTool = lazy(() => import('./DeveloperTools').then((m) => ({ default: m.UuidGeneratorTool })))
 const Base64Tool = lazy(() => import('./DeveloperTools').then((m) => ({ default: m.Base64Tool })))
 const UrlEncoderTool = lazy(() => import('./DeveloperTools').then((m) => ({ default: m.UrlEncoderTool })))
-const WordCounterTool = lazy(() => import('./TextTools').then((m) => ({ default: m.WordCounterTool })))
+
 const CaseConverterTool = lazy(() => import('./TextTools').then((m) => ({ default: m.CaseConverterTool })))
 const RemoveDuplicatesTool = lazy(() => import('./TextTools').then((m) => ({ default: m.RemoveDuplicatesTool })))
 const TextSorterTool = lazy(() => import('./TextTools').then((m) => ({ default: m.TextSorterTool })))

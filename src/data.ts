@@ -41,7 +41,7 @@ export const tools: Tool[] = [
   tool('JPG to PNG Converter', 'jpg-to-png', 'Image Tools', 'Convert JPG or JPEG images to PNG while keeping the original dimensions.', FileImage),
   tool('WebP Converter', 'webp-converter', 'Image Tools', 'Convert JPG or PNG images to WebP for websites and apps.', FileImage),
   tool('Image Resizer', 'image-resizer', 'Image Tools', 'Set the width and height in pixels and download a resized PNG. Keep the original proportions with the aspect ratio lock.', Image),
-  tool('Word Counter', 'word-counter', 'Text Tools', 'Count words, characters, sentences, and reading time.', TextCursorInput, true),
+  tool('Word Counter', 'word-counter', 'Text Tools', 'Count words in text, TXT or Word DOCX files, plus characters and reading or speaking time.', TextCursorInput, true),
   tool('Remove Duplicate Lines', 'remove-duplicate-lines', 'Text Tools', 'Clean repeated lines from lists and pasted text.', Sparkles),
   tool('Text Sorter', 'text-sorter', 'Text Tools', 'Sort lines alphabetically for cleaner lists.', Scale),
   tool('Lorem Ipsum Generator', 'lorem-ipsum-generator', 'Text Tools', 'Generate placeholder copy for designs and prototypes.', Type),
