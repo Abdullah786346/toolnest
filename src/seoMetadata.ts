@@ -30,7 +30,7 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
   } else if (currentTool) {
     title = currentTool.seoTitle
     description = currentTool.seoDescription
-    if (['shapefile-zip-checker','redcap-data-dictionary-compare','iiif-manifest-checker'].includes(currentTool.slug)) keywords = ''
+    if (['shapefile-zip-checker','redcap-data-dictionary-compare','iiif-manifest-checker','marcxml-856-auditor'].includes(currentTool.slug)) keywords = ''
     if (isImageToText) keywords = 'image to text, image to text converter, extract text from image, English OCR, picture to text'
   } else if (currentBlogPost) {
     title = `${currentBlogPost.title} | onlinetoolnest.tech`
@@ -177,7 +177,7 @@ export function getPageStructuredData(route: string, searchQueryParam = '') {
   }
 
   // Only emit FAQPage schema on routes where the exact FAQs are rendered in the DOM
-  const visibleFaqs = ['shapefile-zip-checker','redcap-data-dictionary-compare','iiif-manifest-checker'].includes(currentTool?.slug ?? '')
+  const visibleFaqs = ['shapefile-zip-checker','redcap-data-dictionary-compare','iiif-manifest-checker','marcxml-856-auditor'].includes(currentTool?.slug ?? '')
     ? [] // Custom page has its own visible FAQ copy.
     : currentTool
     ? getToolFaqs(currentTool)
