@@ -11,6 +11,7 @@ import { blogPosts } from './data/blog'
 import { workflows } from './data/workflows'
 import { HomeWorkflowSections, WorkflowPage, WorkflowsPage } from './components/workflows/WorkflowPages'
 import { BC3Page, BC3Blog } from './components/bc3/BC3Page'
+import { PageLabelPage } from './components/pageLabels/PageLabelPage'
 import { MARCPage } from './components/marc/MARCPage'
 import { IIIFPage } from './components/iiif/IIIFPage'
 import { RedcapPage } from './components/redcap/RedcapPage'
@@ -194,6 +195,8 @@ function App({ initialSearchQuery = '' }: { initialSearchQuery?: string }) {
     page = <NotFound />
   } else if (route === '/search') {
     page = <SearchPage initialQuery={location.key === 'default' ? initialSearchQuery : ''} />
+  } else if (route === '/tools/pdf-page-label-range-mapper') {
+    page = <PageLabelPage />
   } else if (route === '/tools/marcxml-856-auditor') {
     page = <MARCPage />
   } else if (route === '/tools/iiif-manifest-checker') {
@@ -746,6 +749,7 @@ function Footer() {
             <Link to="/tools/redcap-data-dictionary-compare">REDCap dictionary compare</Link>
             <Link to="/tools/iiif-manifest-checker">IIIF manifest checker</Link>
             <Link to="/tools/marcxml-856-auditor">MARCXML 856 auditor</Link>
+            <Link to="/tools/pdf-page-label-range-mapper">PDF page label range mapper</Link>
           </div>
         </div>
       </div>
