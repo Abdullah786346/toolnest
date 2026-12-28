@@ -52,6 +52,8 @@ export function ToolArticle({ tool }: { tool: Tool }) {
       </>}
       {tool.category === 'Text Tools' && tool.slug !== 'word-counter' && <p>Need to check your final length? <Link to="/tools/word-counter">Count words in text or a Word DOCX file</Link>.</p>}
 
+      {tool.slug === "extract-pdf-pages" && <p>Does your PDF use Roman numerals or restarted numbering? <Link to="/tools/pdf-page-label-range-mapper">Map stored page labels to physical page positions</Link> before extracting.</p>}
+
       {guides.length > 0 && <>
         <h2>Related guides</h2>
         <ul>

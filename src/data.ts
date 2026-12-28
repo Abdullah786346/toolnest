@@ -32,6 +32,7 @@ const tool = (name: string, slug: string, category: string, description: string,
 
 export const tools: Tool[] = [
   tool('Image to Text Converter', 'image-to-text', 'Image Tools', 'Extract text from images online for free. Convert JPG, PNG, and photos into editable text with client-side OCR.', ScanText, true, 'Image to Text Converter Online Free | onlinetoolnest.tech', 'Convert image to text online for free with onlinetoolnest.tech. Extract text from JPG, PNG, and photos instantly in your browser. 100% free OCR tool with no signup required.'),
+  tool('PDF Page Label Range Mapper', 'pdf-page-label-range-mapper', 'PDF Tools', 'Map stored PDF page labels to 1-based physical page ranges before extraction.', FileText, false, 'PDF Page Label Range Mapper | ToolNest', 'Find physical PDF page positions for Roman numerals, restarted numbers and prefixed page labels before extracting or splitting a PDF.'),
   ...Object.entries(pdfTools).map(([slug, definition]) => tool(definition.name, slug, 'PDF Tools', definition.description, FileText, slug === 'pdf-compressor')),
   tool('HTML to PDF', 'html-to-pdf', 'PDF Tools', 'Turn pasted HTML into a printable document. Save it as a PDF using the browser print dialog. Supports basic HTML formatting.', FileCode),
   tool('Scan to PDF', 'scan-to-pdf', 'PDF Tools', 'Take photos of pages with a supported phone camera or upload existing scans, then save them as a PDF.', FileImage),

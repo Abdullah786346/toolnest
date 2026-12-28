@@ -1,0 +1,87 @@
+{
+  "title": "How to Find the Real PDF Page Number from Roman Numerals and Page Labels",
+  "slug": "find-pdf-page-number-from-label",
+  "topic": "find real PDF page number from stored page labels and roman numerals",
+  "metaDescription": "Convert logical PDF page labels such as iv, 1 and A-3 into physical page positions before extracting or splitting a PDF.",
+  "summary": "Map logical PDF page labels to the physical 1-based positions needed for extraction.",
+  "category": "PDF Tools",
+  "tags": [
+    "PDF page label range mapper",
+    "PDF page number from Roman numerals",
+    "PDF extract pages by label",
+    "physical PDF page number"
+  ],
+  "publishedAt": "2026-12-28",
+  "sections": [
+    {
+      "heading": "Understand the three kinds of page numbers",
+      "paragraphs": [
+        "The physical position of a page is its place in the PDF file, starting at 1. A displayed page label can be stored in PDF metadata and may use Roman numerals, Arabic numerals, prefixes or a restarted sequence. Printed page numbers are part of the artwork or text drawn on the page; they can differ from both the stored labels and physical positions. The W3C PDF17 technique describes the use of consistent page labels to help navigation.",
+        "For example, the first chapter of a report may be printed as page 1 while its PDF has a cover and front matter before that. Entering 1 in a physical-page extraction tool would select the cover rather than the chapter. Check whether your viewer shows logical labels, physical positions or both."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Map exact labels to their physical positions",
+      "paragraphs": [
+        "Try the fictional seven-page PDF in the ToolNest mapper: Cover is physical page 1, i is 2, ii is 3, 1 is 4, 2 is 5, A-1 is 6 and A-2 is 7. Selecting stored label 1 as the start and 2 as the end produces the physical range 4-5. Selecting A-1 and A-2 produces 6-7. Two distinct endpoint fields mean a dash inside a label is not interpreted as a range separator.",
+        "Labels are compared exactly, including case, whitespace and prefixes. A PDF may reuse label 1 in more than one section. If several pages match, explicitly choose the intended physical page for each endpoint. A single-page selection uses the same start and end position. The end must be at or after the start."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Use the range in an extraction tool",
+      "paragraphs": [
+        "Choose an authorized local PDF in the mapper, review the stored label table, and enter the two endpoints. Copy the resulting physical range only. Open Extract PDF Pages or PDF Splitter and select the same source document, then enter the range in the relevant page field. Check the final download against the expected section headings and original pages.",
+        "The mapper does not extract or modify the PDF itself. Extraction workflows may change or omit interactive elements, bookmarks, page labels or signatures. Do not use page extraction as a substitute for redaction; verify your output and follow your approved document-handling process. Keep the original."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "When labels are missing or ambiguous",
+      "paragraphs": [
+        "Some PDFs have no stored PageLabels metadata even when printed page numbers appear throughout. A PDF viewer might display its own default numbering. The mapper does not invent stored labels or read visible printed numbers. It instead shows the total physical page count and a separate physical endpoint input. Use your viewer to identify the intended pages and verify the result.",
+        "Malformed, unsupported or password-protected files and files beyond the limits may not be read. The tool only reads local PDF metadata, does not render pages or perform OCR, and never follows links or executes PDF scripts. For exact visible numbers, use the original viewer or an approved manual review rather than assuming labels are equivalent."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can I map Roman numeral page labels?",
+      "answer": "Yes, if the labels are stored in the PDF metadata. Exact case and spelling matter."
+    },
+    {
+      "question": "Can two pages have the same label?",
+      "answer": "Yes. Select the intended physical position for ambiguous endpoints."
+    },
+    {
+      "question": "What if a PDF has printed numbers but no labels?",
+      "answer": "The checker reports no stored labels and provides physical range input. It does not read printed numbers."
+    },
+    {
+      "question": "Can the mapper split the PDF?",
+      "answer": "No. It only returns a physical page range for use in a separate extraction or splitting tool."
+    }
+  ],
+  "references": [
+    {
+      "title": "W3C PDF17: Specifying consistent page numbering for PDF documents",
+      "url": "https://www.w3.org/WAI/WCAG21/Techniques/pdf/PDF17.html"
+    }
+  ],
+  "internalLinks": [
+    {
+      "label": "PDF Page Label Range Mapper",
+      "href": "/tools/pdf-page-label-range-mapper"
+    },
+    {
+      "label": "Extract PDF Pages",
+      "href": "/tools/extract-pdf-pages"
+    },
+    {
+      "label": "PDF Splitter",
+      "href": "/tools/pdf-splitter"
+    }
+  ]
+}
