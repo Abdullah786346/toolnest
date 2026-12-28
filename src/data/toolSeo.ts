@@ -17,11 +17,11 @@ export const toolSeo: Record<string, ToolSeo> = {
     note: 'JPEG does not preserve transparency, and an already optimized image may not become smaller. If a form also specifies width or height, resize the image first.',
   },
   'word-counter': {
-    title: 'Online Word Counter & Speaking Time Calculator | ToolNest',
-    description: 'Count words, characters with or without spaces, sentences and paragraphs. Estimate reading and speaking time as you type or paste text.',
-    intro: 'Check the length of an essay, application, article or speech before submitting it. The counters update while you edit, and the text stays in your browser.',
-    steps: ['Clear the starting example and paste or type your own text.', 'Check the words and characters (with and without whitespace), then review the reading or speaking estimate.', 'Edit until you meet your target, then copy the final text.'],
-    note: 'Reading and speaking times use approximate rates of 200 and 130 words per minute. Different platforms may count punctuation, emoji or words differently; use the receiving form’s own counter for a strict limit.',
+    title: 'Online Word Counter: Count Words in Text, TXT & DOCX',
+    description: 'Paste text or select a TXT or Word DOCX file to count words and characters online. Estimate reading and speaking time. Free, no sign-up.',
+    intro: 'Count words in text, a UTF-8 TXT file or the main body text of a Word DOCX document. Check an essay, application, article or speech before submitting it.',
+    steps: ['Type or paste your text, or select a supported TXT or DOCX file to load editable text locally.', 'Check the words and characters (with and without whitespace), then review the reading or speaking estimate.', 'Edit until you meet your target, then copy the final text.'],
+    note: 'Reading and speaking times use approximate rates of 200 and 130 words per minute. Different platforms may count punctuation, emoji or words differently. The DOCX reader extracts ordinary main-body text, not all Word features; verify exact counts in Word or the receiving form.',
   },
   'image-to-text': {
     title: 'Image to Text Converter – Free English OCR | ToolNest',

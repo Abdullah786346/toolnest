@@ -481,7 +481,7 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
     {
       question: 'How does the Word Counter calculate words and characters?',
       answer:
-        'It parses pasted text in real time to count words, characters with and without spaces, sentences, and paragraphs.',
+        'It counts whitespace-separated words, characters with and without whitespace, and approximate sentence and paragraph totals in your editable text.',
     },
     {
       question: 'How are reading time and speaking time estimated?',
@@ -489,9 +489,13 @@ export const TOOL_SPECIFIC_FAQS: Record<string, FaqItem[]> = {
         'Reading time uses an average speed of 200 words per minute (WPM), while speaking time uses 130 WPM.',
     },
     {
-      question: 'Is my pasted text private?',
+      question: 'Is my text or document private?',
       answer:
-        'Yes. All text counting executes locally in browser memory and is never sent to any server.',
+        'The counter and file reader process text locally in your browser. They do not send your document, filename or text to a server.',
+    },
+    {
+      question: 'Can I count words in a Word document online?',
+      answer: 'Select an unencrypted DOCX file up to 8 MiB or paste text copied from Word. Main body XML is limited to 2 MiB; headers, footnotes, text boxes and other content may be omitted, so totals can differ from Microsoft Word. Old DOC files and PDFs are not supported here.',
     },
   ],
   'case-converter': [

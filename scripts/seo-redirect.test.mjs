@@ -23,7 +23,7 @@ test('retired PDF to PPT path and normalized variants redirect directly to the c
 test('snippet titles are honest about tool input/output and timing features',()=>{
  assert.equal(toolSeo['image-compressor'].title,'Image Compressor – JPG, PNG & WebP to JPEG | ToolNest')
  assert.match(toolSeo['image-compressor'].description,/Compress JPG, PNG or WebP to JPEG/)
- assert.equal(toolSeo['word-counter'].title,'Online Word Counter & Speaking Time Calculator | ToolNest')
+ assert.equal(toolSeo['word-counter'].title,'Online Word Counter: Count Words in Text, TXT & DOCX')
  assert.match(toolSeo['word-counter'].description,/reading and speaking time/)
  assert.match(toolSeo['pdf-to-powerpoint'].note,/not individually editable/)
 })
