@@ -64,6 +64,10 @@ export function getPageMetadata(route: string, searchQueryParam = '') {
     title = 'Cómo comprobar un archivo BC3 antes de importar | ToolNest'
     description = 'Aprende a revisar un presupuesto BC3, sus registros, caracteres y referencias antes de importarlo en un programa de presupuestos.'
     keywords = ''
+  } else if (route === '/tools/telenor-quiz-today') {
+    title = 'Telenor Quiz Answers Today – Test Your Skills | ToolNest'
+    description = 'Explore dated public My Telenor quiz answer reports, copy reported terms and check earlier dates. Independent guide for the UfoneTelenor app in Pakistan.'
+    keywords = ''
   } else if (route === '/scholarships-abroad') {
     title = 'Scholarships Abroad for Pakistani Students | ToolNest'
     description = 'Find official scholarship websites for Pakistani students, compare study levels and funding, and prepare your scholarship application documents.'
@@ -131,6 +135,8 @@ function getBreadcrumbs(route: string, metadata: ReturnType<typeof getPageMetada
   } else if (metadata.workflow) {
     items.push({ name: 'Workflows', item: `${SITE_URL}/workflows` })
     items.push({ name: metadata.workflow.title, item: `${SITE_URL}${route}` })
+  } else if (route === '/tools/telenor-quiz-today') {
+    items.push({ name: 'Telenor Quiz Answers Today', item: `${SITE_URL}${route}` })
   } else if (route === '/workflows') {
     items.push({ name: 'Workflows', item: `${SITE_URL}/workflows` })
   } else if (route === '/popular') {

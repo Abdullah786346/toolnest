@@ -11,6 +11,7 @@ import { blogPosts } from './data/blog'
 import { workflows } from './data/workflows'
 import { HomeWorkflowSections, WorkflowPage, WorkflowsPage } from './components/workflows/WorkflowPages'
 import { BC3Page, BC3Blog } from './components/bc3/BC3Page'
+import { TelenorQuizPage } from './components/telenorQuiz/TelenorQuizPage'
 import { MARCPage } from './components/marc/MARCPage'
 import { IIIFPage } from './components/iiif/IIIFPage'
 import { RedcapPage } from './components/redcap/RedcapPage'
@@ -194,6 +195,8 @@ function App({ initialSearchQuery = '' }: { initialSearchQuery?: string }) {
     page = <NotFound />
   } else if (route === '/search') {
     page = <SearchPage initialQuery={location.key === 'default' ? initialSearchQuery : ''} />
+  } else if (route === '/tools/telenor-quiz-today') {
+    page = <TelenorQuizPage />
   } else if (route === '/tools/marcxml-856-auditor') {
     page = <MARCPage />
   } else if (route === '/tools/iiif-manifest-checker') {
@@ -312,6 +315,9 @@ function SearchPage({ initialQuery }: { initialQuery: string }) {
     return matchedTools.filter((t) => slugify(t.category) === selectedCategory)
   }, [matchedTools, selectedCategory])
 
+  const quizMatches = query.toLowerCase().trim().split(/\s+/).every(word => 'my telenor quiz answers answer today ufone telenor ufonetelenor test your skills pakistan daily guide'.includes(word))
+  const showQuiz = selectedCategory === 'all' && quizMatches
+
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     setQuery(query.trim())
@@ -352,7 +358,7 @@ function SearchPage({ initialQuery }: { initialQuery: string }) {
           className={`filter-chip ${selectedCategory === 'all' ? 'active' : ''}`}
           onClick={() => setSelectedCategory('all')}
         >
-          All ({matchedTools.length})
+          All ({matchedTools.length + (quizMatches ? 1 : 0)})
         </button>
         {categories.map((c) => (
           <button
@@ -369,10 +375,11 @@ function SearchPage({ initialQuery }: { initialQuery: string }) {
       {/* Tools Grid */}
       <section>
         <h2 style={{ fontSize: '20px', marginBottom: '16px' }}>
-          Tools & Utilities ({filteredTools.length})
+          Tools & Utilities ({filteredTools.length + (showQuiz ? 1 : 0)})
         </h2>
-        {filteredTools.length > 0 ? (
+        {filteredTools.length > 0 || showQuiz ? (
           <div className="tool-grid">
+            {showQuiz && <Link to="/tools/telenor-quiz-today" className="tool-card"><div className="card-icon"><FileSearch size={22} /></div><div><h3>Telenor Quiz Answers Today</h3><p>Independent dated public reports for Test Your Skills, with a Pakistan-date archive.</p><span className="card-link">Open guide <ArrowRight size={14} /></span></div></Link>}
             {filteredTools.map((tool) => (
               <ToolCard key={tool.slug} tool={tool} />
             ))}
@@ -457,6 +464,8 @@ function Home() {
           ))}
         </div>
       </section>
+
+      <section className="section"><div className="section-heading"><div><div className="eyebrow">PAKISTAN DAILY GUIDE</div><h2>Telenor quiz answers today</h2></div></div><div className="blog-card"><p>Check dated third-party reports for the My Telenor Test Your Skills quiz. Reports are not verified in the official app.</p><Link to="/tools/telenor-quiz-today">Open Telenor quiz guide <ArrowRight size={16} aria-hidden="true" /></Link></div></section>
 
       <HomeWorkflowSections />
 
@@ -746,6 +755,7 @@ function Footer() {
             <Link to="/tools/redcap-data-dictionary-compare">REDCap dictionary compare</Link>
             <Link to="/tools/iiif-manifest-checker">IIIF manifest checker</Link>
             <Link to="/tools/marcxml-856-auditor">MARCXML 856 auditor</Link>
+            <Link to="/tools/telenor-quiz-today">Telenor quiz answers today</Link>
           </div>
         </div>
       </div>
