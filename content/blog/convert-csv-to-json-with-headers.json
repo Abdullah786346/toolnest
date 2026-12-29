@@ -14,7 +14,8 @@
       "heading": "Check the header row",
       "paragraphs": [
         "Copy the CSV as plain text so you can see the actual separators. The first row should name every column, such as name,city,zip. Each later row should have one field for each name. Rename any duplicate header so each column has its own property in the result.",
-        "A blank field between two commas is still a field. For example, Amina,,00501 has an empty city and a ZIP code of 00501. Writing only Amina,00501 gives the converter two fields instead of three."
+        "A blank field between two commas is still a field. For example, Amina,,00501 has an empty city and a ZIP code of 00501. Writing only Amina,00501 gives the converter two fields instead of three.",
+        "For a two-column CSV with the header id,city, enter three separate data records: 00501,Lahore on the first line; a comma by itself on the second line; and 00200 followed by a comma on the third line. The converter should produce three JSON objects. The middle object is {\"id\":\"\",\"city\":\"\"}. A record containing two commas instead has three fields and must be rejected. Completely blank separator lines and a final line break are skipped; spaces and explicit empty fields are preserved. In a one-column CSV, use two double quotes with nothing between them to represent an explicit empty string, because a physically blank line is treated as a separator."
       ],
       "bullets": []
     },
@@ -22,7 +23,8 @@
       "heading": "Keep commas and line breaks inside the correct field",
       "paragraphs": [
         "If a name includes a comma, surround it with double quotes: \"Ali, Jr.\",Lahore,00501. The quotes tell the CSV parser to treat Ali, Jr. as one value. To include a literal double quote inside an already quoted value, write it twice.",
-        "Paste the header and your data into CSV to JSON and select Convert to JSON. Read the preview before downloading. After conversion the ZIP code appears as a string, which keeps the original characters intact."
+        "Paste the header and your data into CSV to JSON and select Convert to JSON. Read the preview before downloading. After conversion the ZIP code appears as a string, which keeps the original characters intact.",
+        "Use a consistent line-ending convention throughout the pasted CSV. Embedded line breaks inside quoted fields are part of that field, not extra rows. The converter only preserves characters actually present in the CSV; it cannot restore leading zeros that another program removed earlier."
       ],
       "bullets": []
     },
@@ -43,6 +45,10 @@
     {
       "question": "Why are numbers in quotation marks?",
       "answer": "The converter preserves CSV fields as text, including values such as 00501."
+    },
+    {
+      "question": "Will empty CSV records be preserved?",
+      "answer": "A row that explicitly contains delimiters or a quoted empty field is preserved if it has the expected number of fields. A completely blank separator line is skipped. Use double quotes for an explicit empty string in a one-column CSV."
     }
   ],
   "references": [
