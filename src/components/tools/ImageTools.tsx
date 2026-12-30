@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { FileUp, Download, Copy, RotateCcw, Check, Sparkles } from 'lucide-react'
 import { useToast } from '../common/Toast'
+import {createCompressionController,initialCompressionState,encodeJPEG} from './imageCompressorCore'
 
 export function ImageToTextTool() {
   const [imageSrc, setImageSrc] = useState<string | null>(null)
@@ -215,56 +216,34 @@ export function ImageToTextTool() {
 }
 
 export function ImageCompressorTool() {
-  const [imageSrc, setImageSrc] = useState<string | null>(null)
-  const [origFile, setOrigFile] = useState<File | null>(null)
-  const [quality, setQuality] = useState<number>(75)
-  const [compressedBlob, setCompressedBlob] = useState<Blob | null>(null)
-  const [compressedUrl, setCompressedUrl] = useState<string | null>(null)
+  const [state,setState]=useState(initialCompressionState)
+  const [controller]=useState(()=>createCompressionController(setState,{
+    createURL:blob=>URL.createObjectURL(blob),
+    revokeURL:url=>URL.revokeObjectURL(url),
+    encode:encodeJPEG,
+  }))
+  useEffect(()=>()=>controller.dispose(),[controller])
+  const {file:origFile,quality,status,ready}=state
+  const compressedBlob=ready?.blob
+  const compressedUrl=ready?.url
 
   const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (!file) return
-    setOrigFile(file)
-    const url = URL.createObjectURL(file)
-    setImageSrc(url)
-    processCompression(url, quality)
-  }
-
-  const processCompression = (src: string, q: number) => {
-    const img = new Image()
-    img.src = src
-    img.onload = () => {
-      const canvas = document.createElement('canvas')
-      canvas.width = img.width
-      canvas.height = img.height
-      const ctx = canvas.getContext('2d')
-      if (!ctx) return
-      ctx.drawImage(img, 0, 0)
-      canvas.toBlob(
-        (blob) => {
-          if (!blob) return
-          setCompressedBlob(blob)
-          if (compressedUrl) URL.revokeObjectURL(compressedUrl)
-          setCompressedUrl(URL.createObjectURL(blob))
-        },
-        'image/jpeg',
-        q / 100
-      )
-    }
+    const file=e.target.files?.[0]
+    e.target.value=''
+    if(file)void controller.select(file)
   }
 
   const handleQualityChange = (newQ: number) => {
-    setQuality(newQ)
-    if (imageSrc) {
-      processCompression(imageSrc, newQ)
-    }
+    void controller.quality(newQ)
   }
 
   const handleDownload = () => {
-    if (!compressedUrl || !origFile) return
-    const a = document.createElement('a')
-    a.href = compressedUrl
-    a.download = `compressed_${origFile.name.replace(/\.[^/.]+$/, '')}.jpg`
+    // Read the synchronous controller state, not a previous React render closure.
+    const result=controller.ready()
+    if(!result)return
+    const a=document.createElement('a')
+    a.href=result.url
+    a.download=result.filename
     document.body.appendChild(a)
     a.click()
     document.body.removeChild(a)
@@ -283,7 +262,7 @@ export function ImageCompressorTool() {
         <input id="img-compress-file" type="file" accept="image/*" onChange={handleFile} />
       </label>
 
-      {imageSrc && (
+      {origFile && (
         <div className="tool-settings-card">
           <div className="settings-row">
             <span className="settings-label">Quality Level: <strong>{quality}%</strong></span>
@@ -323,8 +302,10 @@ export function ImageCompressorTool() {
             </div>
           )}
 
+          {status==='working'&&<p role="status" aria-live="polite">Compressing the current image…</p>}
+          {status==='error'&&<p role="alert">Could not compress this image. Choose a valid image or try another quality setting.</p>}
           <div className="action-row">
-            <button type="button" className="button button-primary btn-lg" onClick={handleDownload}>
+            <button type="button" className="button button-primary btn-lg" onClick={handleDownload} disabled={status!=='ready'||!ready}>
               <Download size={16} /> Download Compressed Image
             </button>
           </div>
