@@ -16,5 +16,23 @@ export const reports=validateReports([
    {label:'Aaj Ka Quiz — 29 December',url:'https://aajkaquiz.pk/telenor-quiz/29-december-2026/',agrees:true},
    {label:'TeleAnswer Today — different reported set',url:'https://teleanswertoday.com.pk/',agrees:false}
   ]
+ },
+ {
+  date:'2026-12-31',reviewedOn:'2026-12-31',confidence:'reported',
+  answers:[
+   {answer:'Printer',clue:'Device that puts a digital document onto paper',reason:'A printer produces physical copies of text or images.'},
+   {answer:'Scanner',clue:'Device for turning paper documents into digital images',reason:'An optical scanner captures a page so it can be stored electronically.'},
+   {answer:'External drive',clue:'Separate storage device connected to a computer',reason:'An external drive can store files and copies for backups.'},
+   {answer:'USB hub',clue:'Accessory that expands one USB connection into several ports',reason:'A USB hub allows multiple compatible USB devices to share an upstream connection.'},
+   {answer:'SIM card',clue:'Small mobile-network subscriber card',reason:'A SIM stores subscriber identity information used to access a compatible mobile network.'}
+  ],
+  sources:[
+   {label:'Telenor Quiz Today — 31 December report',url:'https://telenorsquiztoday.pk/',agrees:true},
+   {label:'TelenorQuiz — 31 December report',url:'https://telenorquiz.com.pk/',agrees:true},
+   {label:'Aaj Ka Quiz — 31 December',url:'https://aajkaquiz.pk/telenor-quiz/31-december-2026/',agrees:true},
+   {label:'TeleAnswer Today — different safety-themed set at review',url:'https://teleanswertoday.com.pk/',agrees:false},
+   {label:'The IQ — different idioms set; earlier byline',url:'https://theiq.pk/telenor-daily-quiz-answers-today/',agrees:false},
+   {label:'The Info — different capitals set; earlier byline',url:'https://theinfo.pk/my-telenor-test-your-skills-today/',agrees:false}
+  ]
  }
 ])
