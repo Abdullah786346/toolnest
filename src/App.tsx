@@ -12,6 +12,7 @@ import { workflows } from './data/workflows'
 import { HomeWorkflowSections, WorkflowPage, WorkflowsPage } from './components/workflows/WorkflowPages'
 import { BC3Page, BC3Blog } from './components/bc3/BC3Page'
 import { TelenorQuizPage } from './components/telenorQuiz/TelenorQuizPage'
+import { CsvHeadersPage } from './components/csvHeaders/CsvHeadersPage'
 import { MARCPage } from './components/marc/MARCPage'
 import { IIIFPage } from './components/iiif/IIIFPage'
 import { RedcapPage } from './components/redcap/RedcapPage'
@@ -197,6 +198,8 @@ function App({ initialSearchQuery = '' }: { initialSearchQuery?: string }) {
     page = <SearchPage initialQuery={location.key === 'default' ? initialSearchQuery : ''} />
   } else if (route === '/tools/telenor-quiz-today') {
     page = <TelenorQuizPage />
+  } else if (route === '/tools/batch-csv-header-checker') {
+    page = <CsvHeadersPage />
   } else if (route === '/tools/marcxml-856-auditor') {
     page = <MARCPage />
   } else if (route === '/tools/iiif-manifest-checker') {
@@ -755,6 +758,7 @@ function Footer() {
             <Link to="/tools/redcap-data-dictionary-compare">REDCap dictionary compare</Link>
             <Link to="/tools/iiif-manifest-checker">IIIF manifest checker</Link>
             <Link to="/tools/marcxml-856-auditor">MARCXML 856 auditor</Link>
+            <Link to="/tools/batch-csv-header-checker">Batch CSV Header Checker</Link>
             <Link to="/tools/telenor-quiz-today">Telenor quiz answers today</Link>
           </div>
         </div>
