@@ -34,5 +34,23 @@ export const reports=validateReports([
    {label:'The IQ — different idioms set; earlier byline',url:'https://theiq.pk/telenor-daily-quiz-answers-today/',agrees:false},
    {label:'The Info — different capitals set; earlier byline',url:'https://theinfo.pk/my-telenor-test-your-skills-today/',agrees:false}
   ]
+ },
+ {
+  date:'2027-01-01',reviewedOn:'2027-01-01',confidence:'reported',
+  answers:[
+   {answer:'Solar charger',clue:'Sun-powered battery charging equipment',reason:'Photovoltaic panels supply electrical energy for charging compatible batteries.'},
+   {answer:'Electric fan',clue:'Motor-driven appliance for circulating room air',reason:'Its spinning blades create airflow.'},
+   {answer:'Dashcam',clue:'In-car recording camera',reason:'A dashboard camera captures video of the journey, including the roadway ahead.'},
+   {answer:'CCTV camera',clue:'Security video camera for observing premises',reason:'CCTV uses cameras to provide video to a monitoring or recording system. Published choices for this clue differ; match the words in your app.'},
+   {answer:'E-reader',clue:'Portable screen designed for digital books',reason:'Many e-readers use electronic paper displays to present book text.'}
+  ],
+  sources:[
+   {label:'Aaj Ka Quiz — 1 January report',url:'https://aajkaquiz.pk/',agrees:true},
+   {label:'Telenor Quiz Today — 1 January report',url:'https://telenorquiztoday.com.pk/',agrees:true},
+   {label:'Telenor Today Quiz — 1 January cards; header timestamp older',url:'https://telenortodayquiz.com.pk/',agrees:true},
+   {label:'TeleAnswer Today — repeated safety-themed set at review',url:'https://teleanswertoday.com.pk/',agrees:false},
+   {label:'The IQ — different idioms set repeated from earlier report',url:'https://theiq.pk/telenor-daily-quiz-answers-today/',agrees:false},
+   {label:'The Info — different capitals set repeated from earlier report',url:'https://theinfo.pk/my-telenor-test-your-skills-today/',agrees:false}
+  ]
  }
 ])
