@@ -71,6 +71,7 @@
   <url><loc>https://www.onlinetoolnest.tech/tools/json-formatter</loc></url>
   <url><loc>https://www.onlinetoolnest.tech/tools/json-validator</loc></url>
   <url><loc>https://www.onlinetoolnest.tech/tools/uuid-generator</loc></url>
+  <url><loc>https://www.onlinetoolnest.tech/tools/batch-csv-header-checker</loc></url>
   <url><loc>https://www.onlinetoolnest.tech/tools/csv-to-json</loc></url>
   <url><loc>https://www.onlinetoolnest.tech/tools/base64-encoder-decoder</loc></url>
   <url><loc>https://www.onlinetoolnest.tech/tools/url-encoder-decoder</loc></url>
@@ -80,7 +81,8 @@
   <url><loc>https://www.onlinetoolnest.tech/tools/redcap-data-dictionary-compare</loc></url>
   <url><loc>https://www.onlinetoolnest.tech/tools/shapefile-zip-checker</loc></url>
   <url><loc>https://www.onlinetoolnest.tech/tools/color-converter</loc></url>
-  <url><loc>https://www.onlinetoolnest.tech/blog</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://www.onlinetoolnest.tech/blog</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://www.onlinetoolnest.tech/blog/compare-csv-headers-before-merging</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://www.onlinetoolnest.tech/blog/check-local-iiif-manifest-json</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://www.onlinetoolnest.tech/blog/check-marc-856-links-before-import</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://www.onlinetoolnest.tech/blog/compare-redcap-data-dictionaries</loc><lastmod>2026-12-28</lastmod></url>

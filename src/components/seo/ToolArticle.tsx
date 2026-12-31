@@ -52,6 +52,8 @@ export function ToolArticle({ tool }: { tool: Tool }) {
       </>}
       {tool.category === 'Text Tools' && tool.slug !== 'word-counter' && <p>Need to check your final length? <Link to="/tools/word-counter">Count words in text or a Word DOCX file</Link>.</p>}
 
+      {tool.slug === "csv-to-json" && <p>Preparing multiple exports? <Link to="/tools/batch-csv-header-checker">Compare CSV header rows before merging</Link> to identify mismatched column names and order.</p>}
+
       {guides.length > 0 && <>
         <h2>Related guides</h2>
         <ul>
