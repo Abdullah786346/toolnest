@@ -1,53 +1,44 @@
-# React + TypeScript + Vite
+# ToolNest — free online PDF, image, text and developer tools
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+[**Open ToolNest**](https://www.onlinetoolnest.tech/)
 
-Currently, two official plugins are available:
+ToolNest is a collection of browser-based utilities for students, developers and people working with documents and data. Use the website to complete everyday tasks without installing a desktop application.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Try a tool
 
-## React Compiler
+| Task | Tool |
+| --- | --- |
+| Count words in pasted text, TXT or DOCX | [Word Counter](https://www.onlinetoolnest.tech/tools/word-counter) |
+| Reduce JPG, PNG or WebP files to JPEG | [Image Compressor](https://www.onlinetoolnest.tech/tools/image-compressor) |
+| Extract English text from an image | [Image to Text (OCR)](https://www.onlinetoolnest.tech/tools/image-to-text) |
+| Convert tabular CSV data to JSON | [CSV to JSON](https://www.onlinetoolnest.tech/tools/csv-to-json) |
+| Check a shapefile ZIP for missing companion files, name mismatches and nested folders | [Shapefile ZIP Package Checker](https://www.onlinetoolnest.tech/tools/shapefile-zip-checker) |
+| Find duplicate questions in supported Moodle XML question banks | [Moodle Duplicate Question Checker](https://www.onlinetoolnest.tech/tools/moodle-duplicate-question-checker) |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Find step-by-step [workflows](https://www.onlinetoolnest.tech/workflows) and [guides](https://www.onlinetoolnest.tech/blog). The individual tool pages explain their supported formats and limitations. Many file operations run in the browser; see the [privacy policy](https://www.onlinetoolnest.tech/privacy) for the website's data and third-party service practices.
 
-## Expanding the Oxlint configuration
+## Development
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+React, TypeScript, Vite and Tailwind CSS. The production build prerenders site routes for crawlable HTML. Use Node.js 22, matching the current blog workflow.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+From a reviewed, trusted checkout:
+
+```bash
+npm ci --ignore-scripts
+npm test
+npm run test:blog
+npm run lint
+npm run build
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
-# toolnest
+Use `npm run dev` for the local development server. The production build updates `public/sitemap.xml` and prerenders the listed pages.
 
-## Daily blog publishing
+## Blog publishing
 
-The blog uses structured JSON articles in `content/blog/`. The React app renders the `/blog`
-listing and each `/blog/:slug` article, and the production build updates `public/sitemap.xml`
-before prerendering all listed pages.
+The blog uses structured JSON articles in `content/blog/`. The app renders the blog listing and each article. The existing scheduled workflow `.github/workflows/daily-blog.yml` runs at 08:00 and 16:00 UTC and targets up to two articles per UTC day; generation depends on the configured repository Actions secret `OPENAI_API_KEY` and an optional variable `OPENAI_MODEL`. Without the API secret it cannot publish generated articles. The December 30, 2026 scheduled run failed during generation because the key was unavailable; build and publishing were skipped. The workflow is configured, but reliable automatic publication is not established. Review generated content and links before release. Never put credentials in source or share them in issues.
 
-The GitHub Actions workflow `.github/workflows/daily-blog.yml` runs at 08:00 and 16:00 UTC.
-It counts the current UTC day's published articles and generates only the remaining amount up to
-two, so the second run is a no-op after a successful first run. Articles are committed and pushed
-to `main` only after they pass word-count, source-citation, internal-link, duplicate, and production
-build checks.
+## Feedback
 
-To enable automation, add an `OPENAI_API_KEY` repository Actions secret. The workflow optionally
-reads the non-secret `OPENAI_MODEL` repository variable; if unset, it uses `gpt-4.1-mini`.
-The workflow needs repository Actions permission to write contents to `main`. Without the API
-secret, the scheduled job exits with a clear error and publishes nothing.
+For a reproducible issue, describe the tool, browser, steps and expected result. Use a small fictional example rather than attaching personal documents or data.
 
-Run `npm run test:blog` for the daily quota and duplicate-detection checks, and `npm run build`
-to update the sitemap, build the site, and prerender its pages.
+**Production website:** https://www.onlinetoolnest.tech/
