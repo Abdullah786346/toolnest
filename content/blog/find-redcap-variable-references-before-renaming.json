@@ -1,0 +1,102 @@
+{
+  "title": "How to Find REDCap Variable References Before Renaming a Field",
+  "slug": "find-redcap-variable-references-before-renaming",
+  "topic": "Find REDCap variable references in branching logic and calculated fields",
+  "metaDescription": "Find direct REDCap variable references in branching logic and calculations using a local data dictionary CSV before reviewing a proposed field rename.",
+  "summary": "A practical, read-only metadata review workflow for authorized REDCap designers who want to locate direct dependencies before changing a variable name.",
+  "category": "Technology News",
+  "tags": [
+    "REDCap variable references",
+    "REDCap rename variable branching logic",
+    "REDCap field dependency checker"
+  ],
+  "publishedAt": "2026-12-31",
+  "sections": [
+    {
+      "heading": "Why check references before a variable rename?",
+      "paragraphs": [
+        "A variable name identifies a field in a REDCap project. Other fields may refer to that name in branching rules or calculations. A proposed rename therefore deserves a review beyond checking the field label or its position in an instrument. University of Western Australia guidance warns that renaming variables can affect existing data and discusses searching the codebook for shared branching logic. Production changes require institutional review.",
+        "Start with the authorized non-sensitive data dictionary, never the participant record export. Keep the original dictionary untouched and ask your project administrator how your institution handles changes. The reference finder is an independent metadata inventory, not a production migration or safety check."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Understand direct branching and calculation references",
+      "paragraphs": [
+        "Imagine a fictional field called device_count. A text field may use the branching expression [device_count] > 0. A calculated field might refer to [device_count] twice in a formula. Both are direct references worth reviewing if the original field name changes. A field called device_count_backup is a different variable and must not be counted as a match just because it begins with the same letters.",
+        "Checkbox expressions can include an option code, such as [device_count(1)] in a fictional checkbox field. The checker recognizes numeric option tokens but does not determine whether the selected code exists or evaluate the expression. Quoted literals are deliberately excluded from the token scan."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Find references in one exported dictionary",
+      "paragraphs": [
+        "Open ToolNest’s REDCap data dictionary comparison page and choose the one-dictionary reference finder. Select one original English UTF-8 data dictionary CSV, confirm it contains authorized non-sensitive metadata, then load it. The file limit is 2 MiB and up to 5,000 field definitions. Duplicate variables, malformed rows and unrecognized headers are rejected. The fictional example is available without using project data.",
+        "Select the target variable from the loaded list and click Find direct references. The results list data-row positions, local form and variable names, the column, number of recognized direct tokens, and manual-review flags. A separate positional CSV report omits names, formulas, filenames and other raw definitions. Data rows are nonempty definitions after the header, not necessarily physical CSV lines."
+      ],
+      "bullets": [
+        "Review branching logic and calculated-field results separately.",
+        "Treat manual-review flags as unresolved syntax, not a confirmed direct match.",
+        "Keep the positional report with approved change notes if your institution permits."
+      ]
+    },
+    {
+      "heading": "Review what the finder cannot check",
+      "paragraphs": [
+        "Some REDCap references are more complex than a single bracketed variable name. Event qualifiers, repeating-instance references, Smart Variables or malformed expressions need manual review. The tool does not validate the full expression grammar or trace transitive dependencies through other fields. It only examines branching logic and the calculation column for calc fields.",
+        "The absence of detected tokens is not proof of safety. Labels and piping, field annotations and action tags, alerts, surveys, reports, SQL and project configuration are outside this inventory. Search the project codebook and other relevant settings using institution-approved tools. The University of Alberta Smart Variables guide illustrates why context-aware references require additional care."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Use the findings in a controlled change review",
+      "paragraphs": [
+        "Discuss each directly affected field and every unresolved expression with the administrator. Check existing data implications, saved reports and dependent workflows before making any change. Utah CTSI production-mode guidance recommends reviewing affected branching logic and calculations before a change. Work in an authorized test project where appropriate.",
+        "After the proposed edits are reviewed, you can compare current and draft dictionary exports in the original comparison mode to inspect field additions, removals and definition changes. Neither mode automatically changes REDCap, renames variables or approves an import."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can I find REDCap branching logic that uses a variable?",
+      "answer": "Yes, supported direct bracketed tokens in branching logic and calc fields are listed. Complex references require manual review."
+    },
+    {
+      "question": "Does this find all dependencies before renaming?",
+      "answer": "No. Only direct references in two supported metadata columns are scanned, not project-wide or transitive dependencies."
+    },
+    {
+      "question": "Does it change variable names or evaluate formulas?",
+      "answer": "No. It is read-only and does not connect to REDCap."
+    },
+    {
+      "question": "Can I use participant records?",
+      "answer": "No. Use authorized non-sensitive dictionary metadata only."
+    }
+  ],
+  "references": [
+    {
+      "title": "University of Western Australia: REDCap FAQs",
+      "url": "https://guides.library.uwa.edu.au/surveytools/REDCap-FAQs"
+    },
+    {
+      "title": "Utah CTSI: Best Practices in Production Mode",
+      "url": "https://utahctsi.atlassian.net/wiki/spaces/RC1/pages/2356641793/Best%2BPractices%2Bin%2BProduction%2BMode"
+    },
+    {
+      "title": "University of Alberta: Smart Variables",
+      "url": "https://help.redcap.ualberta.ca/help-and-faq/advanced-form-design/smart-variables"
+    }
+  ],
+  "internalLinks": [
+    {
+      "label": "REDCap dictionary comparison and reference finder",
+      "href": "/tools/redcap-data-dictionary-compare"
+    },
+    {
+      "label": "Compare two REDCap dictionaries before importing",
+      "href": "/blog/compare-redcap-data-dictionaries"
+    }
+  ]
+}
