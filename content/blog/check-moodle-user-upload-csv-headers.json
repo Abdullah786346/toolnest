@@ -1,0 +1,98 @@
+{
+  "title": "How to Check Moodle Upload Users CSV Headers Before Importing",
+  "slug": "check-moodle-user-upload-csv-headers",
+  "topic": "Moodle upload users CSV header review",
+  "metaDescription": "Review Moodle CSV course, group and role column numbers before uploading users. Find mismatched suffixes using a browser-only header check.",
+  "summary": "A practical header-only review for Moodle 5.1 enrolment CSV templates, with fictional examples and clear limits.",
+  "category": "Developer Tools",
+  "tags": [
+    "Moodle upload users CSV",
+    "Moodle bulk enrolment",
+    "CSV header checker"
+  ],
+  "publishedAt": "2026-12-31",
+  "sections": [
+    {
+      "heading": "Why numbered enrolment columns matter",
+      "paragraphs": [
+        "Moodle's standard Upload users workflow uses numbered course-specific headings. A course1 column identifies a course by its short name, while group1 and role1 describe related settings for that course. A second numbered course column can have its own corresponding settings. Check the template before preparing any real user records.",
+        "The Moodle 5.1 documentation describes the numbered fields, while its upload source validates special column names and normalizes their capitalization. The precise settings for courses, roles, enrolment and groups depend on the institution."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Find a mismatched column number",
+      "paragraphs": [
+        "Take a fictional header: username,course1,group2,role1. The third column has no matching course2 heading. Review whether the group was intended for the first course, or whether a second course is missing from the template.",
+        "If the first course is the intended destination, the revised header could be username,course1,group1,role1. Never replace all suffixes with 1: a multi-course import may have different groups and roles."
+      ],
+      "bullets": [
+        "A two-course header might be username,course1,role1,group1,course2,group2.",
+        "The second course has no explicit role column; check the configured default role.",
+        "Numbering gaps are not necessarily errors. The checker matches exact suffixes, including unusual leading zeros."
+      ]
+    },
+    {
+      "heading": "Use the browser-only header check",
+      "paragraphs": [
+        "Open ToolNest's CSV to JSON converter and scroll to Moodle Upload Users CSV Header Checker. Choose the appropriate delimiter and paste the first header line only. Select Check Moodle headers. You can use Try fictional example to demonstrate the mismatch without exposing any real records.",
+        "The review flags blank and duplicate headings, unnumbered special fields, numbered course-related fields without matching courses, case issues, unusual suffixes and simultaneous role/type headings. The report lists positions and numbered groups, not unrecognized column values. The checker rejects multiple lines and malformed quoting."
+      ],
+      "bullets": [
+        "Select Clear header to remove the input and findings.",
+        "Do not paste a complete roster or any row containing personal data.",
+        "Never infer a valid import from the absence of findings."
+      ]
+    },
+    {
+      "heading": "Test the import separately",
+      "paragraphs": [
+        "Compare the headings against your version of Moodle and your institution's Upload users template. The header tool does not inspect records, determine whether courses or groups exist, validate user accounts or custom profile fields, or verify role permissions.",
+        "If permitted, test a small sample using an authorized test account or course. Inspect Moodle's upload preview before confirming account or enrolment changes. For a production import, use your institution's approved process."
+      ],
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why does Moodle reject a course heading without a number?",
+      "answer": "The standard Upload users feature expects numbered course-related headings such as course1. Other upload formats can differ."
+    },
+    {
+      "question": "Can several courses be listed in one CSV?",
+      "answer": "Yes, the standard workflow supports numbered course fields and associated settings. Match each field's suffix to its intended course."
+    },
+    {
+      "question": "Is a role or group column required for every course?",
+      "answer": "Not always. Verify the default role and enrolment settings used by your Moodle site."
+    },
+    {
+      "question": "Does a header check guarantee a safe import?",
+      "answer": "No. Check actual rows, accounts, course records, permissions and the Moodle preview separately."
+    }
+  ],
+  "references": [
+    {
+      "title": "Moodle 5.1: Upload users",
+      "url": "https://docs.moodle.org/501/en/upload_users"
+    },
+    {
+      "title": "Moodle 5.1: Upload users column validation",
+      "url": "https://github.com/moodle/moodle/blob/MOODLE_501_STABLE/public/admin/tool/uploaduser/locallib.php"
+    },
+    {
+      "title": "Moodle 5.1: User upload processing",
+      "url": "https://github.com/moodle/moodle/blob/MOODLE_501_STABLE/public/admin/tool/uploaduser/classes/process.php"
+    }
+  ],
+  "internalLinks": [
+    {
+      "label": "Moodle header checker in the CSV workflow",
+      "href": "/tools/csv-to-json"
+    },
+    {
+      "label": "CSV to JSON header guide",
+      "href": "/blog/convert-csv-to-json-with-headers"
+    }
+  ]
+}

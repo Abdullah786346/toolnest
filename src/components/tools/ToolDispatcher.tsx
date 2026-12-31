@@ -27,6 +27,7 @@ const TextSorterTool = lazy(() => import('./TextTools').then((m) => ({ default: 
 const LoremIpsumTool = lazy(() => import('./TextTools').then((m) => ({ default: m.LoremIpsumTool })))
 const MarkdownTool = lazy(() => import('./MarkdownTool').then((m) => ({ default: m.MarkdownTool })))
 const ColorConverterTool = lazy(() => import('./ColorTool').then((m) => ({ default: m.ColorConverterTool })))
+const MoodleHeaderChecker = lazy(() => import('./MoodleHeaderChecker').then((m) => ({ default: m.MoodleHeaderChecker })))
 const CsvToJsonTool = lazy(() => import('./CsvToJsonTool').then((m) => ({ default: m.CsvToJsonTool })))
 const HtmlToPdfTool = lazy(() => import('./HtmlToPdfTool').then((m) => ({ default: m.HtmlToPdfTool })))
 const PdfWorkspace = lazy(() => import('./PdfWorkspace').then((m) => ({ default: m.PdfWorkspace })))
@@ -79,7 +80,7 @@ function renderTool(tool: Tool) {
     case 'loan-calculator':
       return <LoanCalculatorTool />
     case 'csv-to-json':
-      return <CsvToJsonTool />
+      return <><CsvToJsonTool /><MoodleHeaderChecker /></>
     case 'json-formatter':
       return <JsonFormatterTool />
     case 'json-validator':
