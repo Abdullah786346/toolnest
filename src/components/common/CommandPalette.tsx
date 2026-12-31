@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Search, CornerDownLeft, Sparkles, X } from 'lucide-react'
 import { tools, categories } from '../../data'
+import { activeSelection, moveSelection, resultPaths, selectedPath } from './commandSelection'
 
 export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const [query, setQuery] = useState('')
@@ -10,11 +11,11 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
   const navigate = useNavigate()
 
   useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 50)
-      setQuery('')
-      setSelectedIndex(0)
-    }
+    if (!isOpen) return
+    const timer = window.setTimeout(() => inputRef.current?.focus(), 50)
+    setQuery('')
+    setSelectedIndex(0)
+    return () => window.clearTimeout(timer)
   }, [isOpen])
 
   const filteredTools = query.trim()
@@ -30,38 +31,40 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
     ? categories.filter((c) => c.name.toLowerCase().includes(query.toLowerCase()))
     : []
 
-  const totalResults = filteredTools.length + filteredCategories.length
+  const paths = resultPaths(filteredCategories, filteredTools)
+  const totalResults = paths.length
+  const activeIndex = activeSelection(selectedIndex, totalResults)
 
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (!isOpen) return
-
-      if (e.key === 'Escape') {
-        onClose()
-      } else if (e.key === 'ArrowDown') {
-        e.preventDefault()
-        setSelectedIndex((prev) => (totalResults > 0 ? (prev + 1) % totalResults : 0))
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault()
-        setSelectedIndex((prev) => (totalResults > 0 ? (prev - 1 + totalResults) % totalResults : 0))
-      } else if (e.key === 'Enter') {
-        e.preventDefault()
-        if (totalResults > 0) {
-          if (selectedIndex < filteredTools.length) {
-            const selected = filteredTools[selectedIndex]
-            navigate(`/tools/${selected.slug}`)
-          } else {
-            const category = filteredCategories[selectedIndex - filteredTools.length]
-            navigate(`/category/${category.slug}`)
-          }
-          onClose()
-        }
-      }
+    if (!isOpen) return
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !e.isComposing && !e.defaultPrevented) onClose()
     }
+    window.addEventListener('keydown', handleEscape)
+    return () => window.removeEventListener('keydown', handleEscape)
+  }, [isOpen, onClose])
 
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isOpen, selectedIndex, totalResults, filteredTools, filteredCategories, navigate, onClose])
+  const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.nativeEvent.isComposing || e.defaultPrevented) return
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (!totalResults) return
+      e.preventDefault()
+      const step = e.key === 'ArrowDown' ? 1 : -1
+      setSelectedIndex(prev => moveSelection(prev, totalResults, step))
+    } else if (e.key === 'Enter') {
+      const path = selectedPath(paths, selectedIndex)
+      if (!path) return
+      e.preventDefault()
+      navigate(path)
+      onClose()
+    }
+  }
+
+  const handleClear = () => {
+    setQuery('')
+    setSelectedIndex(0)
+    inputRef.current?.focus()
+  }
 
   if (!isOpen) return null
 
@@ -78,11 +81,12 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
               setQuery(e.target.value)
               setSelectedIndex(0)
             }}
+            onKeyDown={handleInputKeyDown}
             placeholder="Search tools and converters..."
             aria-label="Search command palette"
           />
           {query && (
-            <button className="clear-btn" onClick={() => setQuery('')}>
+            <button type="button" className="clear-btn" aria-label="Clear search" onClick={handleClear}>
               <X size={16} />
             </button>
           )}
@@ -94,15 +98,16 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
             <div className="command-section">
               <div className="section-label">Categories</div>
               {filteredCategories.map((cat, idx) => {
-                const itemIndex = filteredTools.length + idx
+                const itemIndex = idx
                 const Icon = cat.icon
                 return (
                   <Link
                     key={cat.slug}
                     to={`/category/${cat.slug}`}
                     onClick={onClose}
-                    className={`command-item ${itemIndex === selectedIndex ? 'selected' : ''}`}
+                    className={`command-item ${itemIndex === activeIndex ? 'selected' : ''}`}
                     onMouseEnter={() => setSelectedIndex(itemIndex)}
+                    onFocus={() => setSelectedIndex(itemIndex)}
                   >
                     <div className="command-icon cat-icon">
                       <Icon size={16} />
@@ -111,7 +116,7 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
                       <strong>{cat.name}</strong>
                       <small>{cat.count} tools available</small>
                     </div>
-                    {itemIndex === selectedIndex && (
+                    {itemIndex === activeIndex && (
                       <span className="enter-badge">
                         Select <CornerDownLeft size={12} />
                       </span>
@@ -129,14 +134,16 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
             {filteredTools.length > 0 ? (
               filteredTools.map((t, idx) => {
                 const Icon = t.icon
-                const isSelected = idx === selectedIndex
+                const itemIndex = filteredCategories.length + idx
+                const isSelected = itemIndex === activeIndex
                 return (
                   <Link
                     key={t.slug}
                     to={`/tools/${t.slug}`}
                     onClick={onClose}
                     className={`command-item ${isSelected ? 'selected' : ''}`}
-                    onMouseEnter={() => setSelectedIndex(idx)}
+                    onMouseEnter={() => setSelectedIndex(itemIndex)}
+                    onFocus={() => setSelectedIndex(itemIndex)}
                   >
                     <div className="command-icon">
                       <Icon size={16} />
