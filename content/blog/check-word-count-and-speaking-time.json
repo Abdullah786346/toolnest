@@ -15,8 +15,18 @@
     {
       "heading": "Paste the portion you need to measure",
       "paragraphs": [
-        "Open the Word Counter and replace its sample text with your draft. If a form says headings or references are excluded, count the main text by itself. For two items with different limits, check and record each one separately.",
-        "The tool counts groups separated by whitespace. For example, “well-written note” counts as two words. Other editors may apply different rules to hyphens, punctuation, or languages without spaces. If you are submitting to a portal with its own counter, use that number as the final check."
+        "Open the Word Counter and type or paste your draft into the empty text area. If a form says headings or references are excluded, count the main text by itself. For two items with different limits, check and record each one separately.",
+        "The tool counts groups separated by whitespace. For example, “well-written note” counts as two words. Other editors may apply different rules to hyphens, punctuation, or languages without spaces. If you are submitting to a portal with its own counter, use that number as the final check.",
+        "Try typing “well-written note”, pressing Enter, and typing “Short speech.” without quotation marks. The counter shows 4 words, 31 characters including whitespace, 28 without whitespace, and 2 paragraphs. This example includes the hyphen, full stop and line break in the character total."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Count words in a Word document or text file",
+      "paragraphs": [
+        "Select a local Word (.docx) or UTF-8 TXT file with the file picker below the counter. The tool reads your document in the browser and loads editable text. The limits are 8 MiB for DOCX, 2 MiB for its main XML, and 2 MiB for TXT.",
+        "DOCX extraction is for ordinary main-body text. Headers, footnotes, drawings, text boxes and other parts may be omitted, so the result can differ from Word’s own count. Select and paste only the relevant passage if your assignment excludes certain sections; for a strict submission limit, verify the count in the receiving application.",
+        "Older .doc files are not supported directly. Save a copy as DOCX in Word, or copy the passage into the text box."
       ],
       "bullets": []
     },
@@ -39,6 +49,10 @@
     {
       "question": "Does reading time equal speaking time?",
       "answer": "No. onlinetoolnest.tech estimates reading at 200 words per minute and speaking at 130."
+    },
+    {
+      "question": "Can I count words in a Word file without uploading it to a server?",
+      "answer": "Choose a supported local DOCX file in the Word Counter. It extracts editable main-body text in your browser and does not upload the file. For a complete count including document features the tool may omit, check in Word."
     },
     {
       "question": "Why can a social platform show a different character count?",
